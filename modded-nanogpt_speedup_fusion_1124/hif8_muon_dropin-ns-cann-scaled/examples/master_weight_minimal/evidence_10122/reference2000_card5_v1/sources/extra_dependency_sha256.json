@@ -1,0 +1,5 @@
+{
+  "examples/master_weight_minimal/run.py": "003fd497e4e5faddfddeb29477df7505027e20776fd9c0520657361fb01492da",
+  "hif8_muon_dropin/__init__.py": "23cb464a7765746ca58f09e50c0b2f16f4054be695757def62bd8f308d818fc9",
+  "hif8_muon_dropin/hardware.py": "3471886e16c8e97b5f0724735e92cd48877bda18fd368879656ad4e56165a8e7"
+}

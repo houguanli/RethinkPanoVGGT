@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "momentum": {
+    "backend": "original",
+    "gamma": 2.5,
+    "group_size": 128,
+    "quant_mode": "pertoken",
+    "m": 15.0,
+    "warmup_steps": 0
+  },
+  "ns": {
+    "backend": "native_fused"
+  },
+  "communication": {
+    "overlap_allgather_ns": false
+  },
+  "runtime": {
+    "fallback": "native",
+    "build_dir": null,
+    "log_fallbacks": true
+  },
+  "checkpoint": {
+    "allow_legacy_compressed": false
+  },
+  "master": {
+    "storage": "fp32"
+  }
+}

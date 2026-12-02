@@ -1,0 +1,1071 @@
+{
+  "date": "2026-11-04",
+  "scope": "NPU caller/shape/coefficient contract using torch.baddbmm test double; NOT cann_ops_nn precision, performance, A5 or training-loss acceptance",
+  "contract_shim": true,
+  "actual_vendor_exercised": false,
+  "vendor_acceptance": false,
+  "complete": true,
+  "failures": [],
+  "metadata": {
+    "physical_card": 2,
+    "logical_card": 0,
+    "properties": "_NPUDeviceProperties(name='Ascend950PR_957b', total_memory=110191MB, cube_core_num=28, vector_core_num=56, uuid=0008d80a-d200-0000-0000-000011190000, L2_cache_size=112MB)",
+    "runtime_total_memory": 115543814144,
+    "npu_smi_before": "+-------------------------------------------------------------------------------------------------+\n| npu-smi 25.7.rc1                                 Version: 25.7.rc1                              |\n+--------+------------------+---------------+-----------------------------------------------------+\n| NPU ID | Name             | Health        | Power(W)    Temp(C)           Hugepages-Usage(page) |\n|        |                  | Bus-Id        | NPU Util(%) Memory-Usage(MB)  HBM-Usage(MB)         |\n+========+==================+===============+=====================================================+\n| 0      | Ascend950PR      | OK            | 215.5       69                0     / 0             |\n|        |                  | 0000:01:00.0  | 0           0    / 0          6431  / 114688        |\n+========+==================+===============+=====================================================+\n| 1      | Ascend950PR      | OK            | 254.9       62                0     / 0             |\n|        |                  | 0000:11:00.0  | 0           0    / 0          5619  / 131072        |\n+========+==================+===============+=====================================================+\n| 2      | Ascend950PR      | OK            | 185.9       59                0     / 0             |\n|        |                  | 0000:61:00.0  | 0           0    / 0          4810  / 114688        |\n+========+==================+===============+=====================================================+\n| 3      | Ascend950PR      | OK            | 252.6       63                0     / 0             |\n|        |                  | 0000:71:00.0  | 0           0    / 0          6486  / 114688        |\n+========+==================+===============+=====================================================+\n| 4      | Ascend950PR      | OK            | 245.7       61                0     / 0             |\n|        |                  | 0000:81:00.0  | 0           0    / 0          6439  / 114688        |\n+========+==================+===============+=====================================================+\n| 5      | Ascend950PR      | OK            | 197.1       63                0     / 0             |\n|        |                  | 0000:91:00.0  | 0           0    / 0          5141  / 114688        |\n+========+==================+===============+=====================================================+\n| 6      | Ascend950PR      | OK            | 203.8       66                0     / 0             |\n|        |                  | 0000:E1:00.0  | 0           0    / 0          5427  / 131072        |\n+========+==================+===============+=====================================================+\n| 7      | Ascend950PR      | OK            | 194.8       69                0     / 0             |\n|        |                  | 0000:F1:00.0  | 0           0    / 0          5408  / 131072        |\n+========+==================+===============+=====================================================+\n+---------------------------+---------------+-----------------------------------------------------+\n| NPU ID                    | Process id    | Process name             | Process memory(MB)       |\n+===========================+===============+=====================================================+\n| 0                         | 4104135       | python3                  | 640                     |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 1                                                             |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 2                                                             |\n+===========================+===============+=====================================================+\n| 3                         | 263408        | python3.13               | 844                     |\n+===========================+===============+=====================================================+\n| 4                         | 265597        | python                   | 1252                    |\n+===========================+===============+=====================================================+\n| 5                         | 227076        | python3                  | 371                     |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 6                                                             |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 7                                                             |\n+===========================+===============+=====================================================+\n",
+    "npu_smi_after_context": "+-------------------------------------------------------------------------------------------------+\n| npu-smi 25.7.rc1                                 Version: 25.7.rc1                              |\n+--------+------------------+---------------+-----------------------------------------------------+\n| NPU ID | Name             | Health        | Power(W)    Temp(C)           Hugepages-Usage(page) |\n|        |                  | Bus-Id        | NPU Util(%) Memory-Usage(MB)  HBM-Usage(MB)         |\n+========+==================+===============+=====================================================+\n| 0      | Ascend950PR      | OK            | 215.2       69                0     / 0             |\n|        |                  | 0000:01:00.0  | 0           0    / 0          6432  / 114688        |\n+========+==================+===============+=====================================================+\n| 1      | Ascend950PR      | OK            | 190.6       62                0     / 0             |\n|        |                  | 0000:11:00.0  | 0           0    / 0          5449  / 131072        |\n+========+==================+===============+=====================================================+\n| 2      | Ascend950PR      | OK            | 246.8       59                0     / 0             |\n|        |                  | 0000:61:00.0  | 0           0    / 0          5309  / 114688        |\n+========+==================+===============+=====================================================+\n| 3      | Ascend950PR      | OK            | 252.9       63                0     / 0             |\n|        |                  | 0000:71:00.0  | 0           0    / 0          6487  / 114688        |\n+========+==================+===============+=====================================================+\n| 4      | Ascend950PR      | OK            | 210.1       59                0     / 0             |\n|        |                  | 0000:81:00.0  | 0           0    / 0          4832  / 114688        |\n+========+==================+===============+=====================================================+\n| 5      | Ascend950PR      | OK            | 197.0       63                0     / 0             |\n|        |                  | 0000:91:00.0  | 0           0    / 0          5141  / 114688        |\n+========+==================+===============+=====================================================+\n| 6      | Ascend950PR      | OK            | 203.6       65                0     / 0             |\n|        |                  | 0000:E1:00.0  | 0           0    / 0          5426  / 131072        |\n+========+==================+===============+=====================================================+\n| 7      | Ascend950PR      | OK            | 194.6       69                0     / 0             |\n|        |                  | 0000:F1:00.0  | 0           0    / 0          5407  / 131072        |\n+========+==================+===============+=====================================================+\n+---------------------------+---------------+-----------------------------------------------------+\n| NPU ID                    | Process id    | Process name             | Process memory(MB)       |\n+===========================+===============+=====================================================+\n| 0                         | 4104135       | python3                  | 640                     |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 1                                                             |\n+===========================+===============+=====================================================+\n| 2                         | 272622        | python                   | 543                     |\n+===========================+===============+=====================================================+\n| 3                         | 263408        | python3.13               | 844                     |\n+===========================+===============+=====================================================+\n| 4                         | 265597        | python                   | 70                      |\n+===========================+===============+=====================================================+\n| 5                         | 227076        | python3                  | 371                     |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 6                                                             |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 7                                                             |\n+===========================+===============+=====================================================+\n",
+    "pid": 272622,
+    "torch": "2.10.0+cpu",
+    "torch_npu": "2.10.0",
+    "eviction_bytes": 268435456,
+    "stream": 107368987241624,
+    "target": "a5pr",
+    "qualification": "current device/stack only",
+    "precision_scope": "NPU backend smoke, not full Pangu/FSDP training or loss acceptance"
+  },
+  "cann": {
+    "path": "/usr/local/Ascend/cann-9.1.0",
+    "components": {
+      "share/info/runtime/version.info": {
+        "sha256": "b60c90526474b29ccb5f9077fcfbb5c1f739d57987f8d3bdab5a3599c33aa365",
+        "text": "Version=9.1.0\nversion_dir=cann\ntimestamp=20260730_231653901\n"
+      },
+      "share/info/asc-devkit/version.info": {
+        "sha256": "f20359296d5a7127f841aa35f4a788137f444dc36d72641e948cb9e39e47e4f4",
+        "text": "Version=9.1.0\nversion_dir=cann\nrequired_package_runtime_version=\"9.1\"\nrequired_package_ge-executor_version=\"9.1\"\nrequired_package_metadef_version=\"9.1\"\nrequired_package_bisheng-compiler_version=\"9.1\"\nrequired_package_tbe-tik_version=\"9.1\"\ntimestamp=20260730_231653901\n"
+      },
+      "share/info/bisheng-compiler/version.info": {
+        "sha256": "b60c90526474b29ccb5f9077fcfbb5c1f739d57987f8d3bdab5a3599c33aa365",
+        "text": "Version=9.1.0\nversion_dir=cann\ntimestamp=20260730_231653901\n"
+      }
+    }
+  },
+  "counts": {
+    "cann_scaled:capability:flush": 6,
+    "cann_scaled:capability:call": 6,
+    "contract:layout_rejection:flush": 4,
+    "contract:layout_rejection:call": 4,
+    "ns:cann_scaled:flush": 24,
+    "ns:cann_scaled:call": 24,
+    "ns:supplied_scaled:flush": 24,
+    "ns:supplied_scaled:call": 24,
+    "ns:original:flush": 24,
+    "ns:original:call": 24,
+    "ns:supplied_unfused:flush": 24,
+    "ns:supplied_unfused:call": 24,
+    "ns:fp32_reference:flush": 24,
+    "ns:fp32_reference:call": 24,
+    "ns:scaled_diagnostics:flush": 24,
+    "ns:scaled_diagnostics:call": 24,
+    "ns:metrics:flush": 570,
+    "ns:metrics:call": 570,
+    "ns:legacy_native_fused:flush": 9,
+    "ns:legacy_native_fused:call": 9
+  },
+  "flush_call_pairs_equal": true,
+  "interference_detected": false,
+  "monitor_samples": 9,
+  "monitors_all_valid_no_others": true,
+  "raw_report_sha256": "5295500d2da6b02968346e71713e1f90f02b9e8405d932ff9252332bf159f886",
+  "raw_report_remote": "/data/g84409744/hif8_muon_dropin_v021/runs/ns_contract_20261104_02/result.json",
+  "source_sha256": {
+    "__init__.py": "92292a14b8362c8a02e48a694d6b904e0e7bf031fc544ebfc9e284b71314ec20",
+    "__main__.py": "6d9bdf78ddcb50a01395d4aafd55ad3fdcc9b0b4400326d7df6d429d77a4b150",
+    "benchmark.py": "c442c0d0faad9454334b100a5beb0462cd4ba32a7052288d92d245fc44b877b6",
+    "build.py": "70f1c433d59ee1dd3ce73ad32c2c1ecd8993342843398b47856fd65e13554f80",
+    "checkpoint.py": "bc9868973fbbe6c78c74e4e47b4c41059d838965e480817f77c93f61eae2da6d",
+    "codec.py": "965f1f242b6eb7e48930127975ec0526e88969fab584aca252516c6a8d500880",
+    "config.py": "f6433ec5e2fdf13319ce1b52158021c8efab9d43f81051e81e3a52aa6462da39",
+    "diagnostic_probe.py": "15ff88744318a3e698ed9d277a1662e1314ae0f61a934aaf5e90ab1159b90b07",
+    "diagnostics.py": "0eba90d6ddea84a01a2e013e1501ff9228ffc28559d32699225d0026497053b3",
+    "hardware.py": "3471886e16c8e97b5f0724735e92cd48877bda18fd368879656ad4e56165a8e7",
+    "install.py": "56fda5d7ff407b727e1df0b0d4c1701eb09360458eb40e14dec622db5153fbe8",
+    "integration_smoke.py": "beb4e14e39fe8b313f781490e651c023eb156d52ea5b74387649c67c072d09f9",
+    "kernels/__init__.py": "049d6121dca9ceaac3318bfd71e9965d397749a813e5ab36d3136163020342b3",
+    "kernels/_api.py": "a8c0b29185fd7cb493eb2e47602a17595a71cc39d9d3bdfd8803d642c49a2a8a",
+    "kernels/muon_fp32.py": "2ed65022863a83e8584d78af6cae70e72aa3dd9b2d461e84c83fb8d3568a3857",
+    "kernels/muon_producer.py": "8467f1dbe31ab73331ade5dcd7d3093adcf351089971a99076256b98c2cb39f0",
+    "ns.py": "699adb4d4d3f1988842cf55fc9ca2aa7c5925431d4f354e1ca050d6025808ff3",
+    "ns_check.py": "b2bb6f568070ccbe18804185a37d8d79f2a19402e4e272b0850862121c43e96d",
+    "pangu_ns.py": "388b0373051ce7584830561bb860debcbb21bcb596dc908292356388e9b63f11",
+    "pipeline.py": "89dbf1163769067e400b3acbc7c486febf85480a9153d01a68b4ebe9dc94fefd",
+    "replacement/__init__.py": "034cf3e16927b8f8f9f92655d78bf589f483dea6ac562eb54dcc097753b8a7c1",
+    "replacement/moun_companding_complete.py": "953375d1f40d6076c06a685f434bad9f0344f233fb505cffee00f2556af5dbbb",
+    "replacement/pangu_scaled_ns_reference.py": "2549b67f929e37b0955ae5c0fd6ec95e5ec44f269e951ba0179640e976bd6860",
+    "runtime.py": "434813835c50d6e358923d2fd8124fb3b11fd637307b5382ce6b5caa62e96599",
+    "scaled_matmul.py": "18942527ac0dea12ecf0a274251cebbd2f208bf8310c7e8fdcf8555e1466ec3d",
+    "simulate.py": "8e410172860f8caff5f56f9114a687ca9ec89c84f5917bcf99e5cde3b6ba8c05",
+    "stress.py": "f37050dfaa8f423d41f910563d8e425899125d777026d2210c1b8ec63487dd97",
+    "validate.py": "c8aa50ea27f53a73a0e9df1d7ebffa5370aafcb5a7112f0115f8067084390fb9"
+  },
+  "capability_reports": [
+    {
+      "device": 0,
+      "soc": "Ascend950PR_957b",
+      "dtype": "torch.bfloat16",
+      "cann_ops_nn": "contract-test-shim-not-vendor",
+      "shape": [
+        2,
+        16,
+        16
+      ],
+      "alpha_beta": [
+        [
+          2.0,
+          -3.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "scope": "basic API contract only; not NS accuracy, training-loss or performance acceptance"
+    },
+    {
+      "device": 0,
+      "soc": "Ascend950PR_957b",
+      "dtype": "torch.float16",
+      "cann_ops_nn": "contract-test-shim-not-vendor",
+      "shape": [
+        2,
+        16,
+        16
+      ],
+      "alpha_beta": [
+        [
+          2.0,
+          -3.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "scope": "basic API contract only; not NS accuracy, training-loss or performance acceptance"
+    }
+  ],
+  "rejected_ignored_scaling": 2,
+  "measurements": [
+    {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "bfloat16",
+      "magnitude": 0.0001,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.020813925191760063,
+        "max_abs": 0.0162966251373291,
+        "equal": false
+      },
+      "legacy_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "legacy_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.020813925191760063,
+        "max_abs": 0.0162966251373291,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "bfloat16",
+      "magnitude": 0.01,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.02077990025281906,
+        "max_abs": 0.017021894454956055,
+        "equal": false
+      },
+      "legacy_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "legacy_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.02077990025281906,
+        "max_abs": 0.017021894454956055,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "bfloat16",
+      "magnitude": 1.0,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.021671932190656662,
+        "max_abs": 0.01801478862762451,
+        "equal": false
+      },
+      "legacy_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "legacy_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.021671932190656662,
+        "max_abs": 0.01801478862762451,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        64,
+        16
+      ],
+      "dtype": "bfloat16",
+      "magnitude": 0.0001,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.023404976353049278,
+        "max_abs": 0.012389659881591797,
+        "equal": false
+      },
+      "legacy_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "legacy_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.023404976353049278,
+        "max_abs": 0.012389659881591797,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        64,
+        16
+      ],
+      "dtype": "bfloat16",
+      "magnitude": 0.01,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.02412297949194908,
+        "max_abs": 0.015964746475219727,
+        "equal": false
+      },
+      "legacy_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "legacy_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.02412297949194908,
+        "max_abs": 0.015964746475219727,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        64,
+        16
+      ],
+      "dtype": "bfloat16",
+      "magnitude": 1.0,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.02295406349003315,
+        "max_abs": 0.012826085090637207,
+        "equal": false
+      },
+      "legacy_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "legacy_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.02295406349003315,
+        "max_abs": 0.012826085090637207,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        32
+      ],
+      "dtype": "bfloat16",
+      "magnitude": 0.0001,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.01998285762965679,
+        "max_abs": 0.013472199440002441,
+        "equal": false
+      },
+      "legacy_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "legacy_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.01998285762965679,
+        "max_abs": 0.013472199440002441,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        32
+      ],
+      "dtype": "bfloat16",
+      "magnitude": 0.01,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.021484414115548134,
+        "max_abs": 0.015870749950408936,
+        "equal": false
+      },
+      "legacy_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "legacy_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.021484414115548134,
+        "max_abs": 0.015870749950408936,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        32
+      ],
+      "dtype": "bfloat16",
+      "magnitude": 1.0,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.02108052559196949,
+        "max_abs": 0.017234325408935547,
+        "equal": false
+      },
+      "legacy_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "legacy_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.02108052559196949,
+        "max_abs": 0.017234325408935547,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        2,
+        2,
+        16,
+        32
+      ],
+      "dtype": "bfloat16",
+      "magnitude": 0.0001,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.021990539506077766,
+        "max_abs": 0.018403589725494385,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        2,
+        2,
+        16,
+        32
+      ],
+      "dtype": "bfloat16",
+      "magnitude": 0.01,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.02155592478811741,
+        "max_abs": 0.015984416007995605,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        2,
+        2,
+        16,
+        32
+      ],
+      "dtype": "bfloat16",
+      "magnitude": 1.0,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.02032267302274704,
+        "max_abs": 0.018655002117156982,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float16",
+      "magnitude": 0.0001,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.0027843620628118515,
+        "max_abs": 0.002856731414794922,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float16",
+      "magnitude": 0.01,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.0026041369419544935,
+        "max_abs": 0.0021073222160339355,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float16",
+      "magnitude": 1.0,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.0029172080103307962,
+        "max_abs": 0.0023074746131896973,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        64,
+        16
+      ],
+      "dtype": "float16",
+      "magnitude": 0.0001,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.0029835437890142202,
+        "max_abs": 0.0025142431259155273,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        64,
+        16
+      ],
+      "dtype": "float16",
+      "magnitude": 0.01,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.003314592642709613,
+        "max_abs": 0.00197678804397583,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        64,
+        16
+      ],
+      "dtype": "float16",
+      "magnitude": 1.0,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.0031701528932899237,
+        "max_abs": 0.0017088651657104492,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        32
+      ],
+      "dtype": "float16",
+      "magnitude": 0.0001,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.0026292207185178995,
+        "max_abs": 0.0020836591720581055,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        32
+      ],
+      "dtype": "float16",
+      "magnitude": 0.01,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.0027033467777073383,
+        "max_abs": 0.0021561384201049805,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        2,
+        16,
+        32
+      ],
+      "dtype": "float16",
+      "magnitude": 1.0,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.002736007096245885,
+        "max_abs": 0.0018578171730041504,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        2,
+        2,
+        16,
+        32
+      ],
+      "dtype": "float16",
+      "magnitude": 0.0001,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.002834254875779152,
+        "max_abs": 0.0027996301651000977,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        2,
+        2,
+        16,
+        32
+      ],
+      "dtype": "float16",
+      "magnitude": 0.01,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.0026315231807529926,
+        "max_abs": 0.0020534396171569824,
+        "equal": false
+      }
+    },
+    {
+      "shape": [
+        2,
+        2,
+        16,
+        32
+      ],
+      "dtype": "float16",
+      "magnitude": 1.0,
+      "steps": 5,
+      "runtime_vs_supplied": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "unfused_vs_original": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "diagnostics_vs_plain": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "original_vs_fp32": {
+        "finite": true,
+        "relative_l2": 0.0028110570274293423,
+        "max_abs": 0.002514779567718506,
+        "equal": false
+      }
+    }
+  ],
+  "shim_precision_metrics_excluded": "No baddbmm test-double error values are presented as cann_ops_nn accuracy. Original/legacy NS values are actual current-stack NPU calculations, not A5 or training-loss acceptance.",
+  "timing": [],
+  "training_loss": "NOT_RUN",
+  "A5_target": "NOT_VALIDATED"
+}

@@ -1,0 +1,8 @@
+{
+  "mode": "smoke",
+  "device": "npu",
+  "state": "fp32",
+  "muon_backend": "native",
+  "companding": false,
+  "quant_diag_every": 0
+}

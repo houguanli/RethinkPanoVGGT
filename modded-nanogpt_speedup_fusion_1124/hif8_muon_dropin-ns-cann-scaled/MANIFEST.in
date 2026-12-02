@@ -1,0 +1,8 @@
+include README.md
+include NOTICE.md
+recursive-include hif8_muon_dropin *.py *.h *.cpp *.asc *.json *.yaml *.yml *.cmake *.txt *.md *.tar.gz *.sh
+include nano_gpt/LICENSE nano_gpt/README.md nano_gpt/run.sh
+recursive-include nano_gpt/configs *.json
+recursive-include nano_gpt/archive/input_20261123 *.py
+global-exclude *.pyc
+global-exclude .DS_Store

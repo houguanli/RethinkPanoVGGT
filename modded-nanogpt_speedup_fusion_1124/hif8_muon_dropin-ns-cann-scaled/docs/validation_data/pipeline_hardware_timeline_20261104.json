@@ -1,0 +1,3450 @@
+{
+  "valid_device_timeline": true,
+  "scope": "three local actual-Muon steps, same CANN NS; no HCCL/backward; profiler timings are not latency acceptance",
+  "trace_sha256": "88642f614a3b03b147b2cb6ec9183bb9965938022dcecfd0b9eaf6b93a833660",
+  "trace_path": "/data/g84409744/cann_ops_nn_install_20261104/local_torch_trace_07/aa_1052748_20261104203555941_ascend_pt/ASCEND_PROFILER_OUTPUT/trace_view.json",
+  "capture_scope_sha256": "dab5f0ca3614602c8bd90179774748ade1a0bd81ee3f128ec3ebf9e8563d4c88",
+  "capture_scope": {
+    "complete": false,
+    "scope": "local actual Muon.step scheduling trace; no HCCL/backward; not latency acceptance",
+    "args": {
+      "physical_card": 5,
+      "output": "/data/g84409744/cann_ops_nn_install_20261104/local_torch_trace_07",
+      "backend": "fused_hif8",
+      "serial": false,
+      "iterations": 3,
+      "wait_timeout": 150
+    },
+    "source_sha256": "4c02d75dae7254c61fe833ec4bb981a01680c15e8a439366097f147b4a72049f",
+    "vendor_preflight": {
+      "host_extensions": [
+        "/data/g84409744/cann_ops_nn_install_20261104/jit920/fused_matmul/fused_matmul.so"
+      ],
+      "scope": "host import/build only; no tensors or numerical acceptance"
+    },
+    "metadata": {
+      "physical_card": 5,
+      "logical_card": 0,
+      "properties": "_NPUDeviceProperties(name='Ascend950PR_957b', total_memory=110191MB, cube_core_num=28, vector_core_num=56, uuid=0008d80a-d200-0000-0000-000011170000, L2_cache_size=112MB)",
+      "runtime_total_memory": 115543814144,
+      "npu_smi_before": "+-------------------------------------------------------------------------------------------------+\n| npu-smi 25.7.rc1                                 Version: 25.7.rc1                              |\n+--------+------------------+---------------+-----------------------------------------------------+\n| NPU ID | Name             | Health        | Power(W)    Temp(C)           Hugepages-Usage(page) |\n|        |                  | Bus-Id        | NPU Util(%) Memory-Usage(MB)  HBM-Usage(MB)         |\n+========+==================+===============+=====================================================+\n| 0      | Ascend950PR      | OK            | 215.3       69                0     / 0             |\n|        |                  | 0000:01:00.0  | 0           0    / 0          4838  / 114688        |\n+========+==================+===============+=====================================================+\n| 1      | Ascend950PR      | OK            | 191.7       64                0     / 0             |\n|        |                  | 0000:11:00.0  | 0           0    / 0          6559  / 131072        |\n+========+==================+===============+=====================================================+\n| 2      | Ascend950PR      | OK            | 252.8       64                0     / 0             |\n|        |                  | 0000:61:00.0  | 0           0    / 0          23494 / 114688        |\n+========+==================+===============+=====================================================+\n| 3      | Ascend950PR      | OK            | 252.0       62                0     / 0             |\n|        |                  | 0000:71:00.0  | 0           0    / 0          66315 / 114688        |\n+========+==================+===============+=====================================================+\n| 4      | Ascend950PR      | OK            | 182.9       60                0     / 0             |\n|        |                  | 0000:81:00.0  | 0           0    / 0          4811  / 114688        |\n+========+==================+===============+=====================================================+\n| 5      | Ascend950PR      | OK            | 197.4       62                0     / 0             |\n|        |                  | 0000:91:00.0  | 0           0    / 0          4810  / 114688        |\n+========+==================+===============+=====================================================+\n| 6      | Ascend950PR      | OK            | 269.0       67                0     / 0             |\n|        |                  | 0000:E1:00.0  | 0           0    / 0          7217  / 131072        |\n+========+==================+===============+=====================================================+\n| 7      | Ascend950PR      | OK            | 195.4       70                0     / 0             |\n|        |                  | 0000:F1:00.0  | 0           0    / 0          5827  / 131072        |\n+========+==================+===============+=====================================================+\n+---------------------------+---------------+-----------------------------------------------------+\n| NPU ID                    | Process id    | Process name             | Process memory(MB)       |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 0                                                             |\n+===========================+===============+=====================================================+\n| 1                         | 1041509       | python                   | 418                     |\n+===========================+===============+=====================================================+\n| 2                         | 850780        | python3.11               | 1521                    |\n| 2                         | 850820        | python3.11               | 10209                   |\n| 2                         | 850826        | python3.11               | 701                     |\n+===========================+===============+=====================================================+\n| 3                         | 850823        | python3.11               | 601                     |\n| 3                         | 850829        | python3.11               | 52167                   |\n| 3                         | 850785        | python3.11               | 8354                    |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 4                                                             |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 5                                                             |\n+===========================+===============+=====================================================+\n| 6                         | 1048731       | python3                  | 1093                    |\n| 6                         | 994910        | python3                  | 275                     |\n+===========================+===============+=====================================================+\n| 7                         | 1004287       | python                   | 414                     |\n+===========================+===============+=====================================================+\n",
+      "npu_smi_after_context": "+-------------------------------------------------------------------------------------------------+\n| npu-smi 25.7.rc1                                 Version: 25.7.rc1                              |\n+--------+------------------+---------------+-----------------------------------------------------+\n| NPU ID | Name             | Health        | Power(W)    Temp(C)           Hugepages-Usage(page) |\n|        |                  | Bus-Id        | NPU Util(%) Memory-Usage(MB)  HBM-Usage(MB)         |\n+========+==================+===============+=====================================================+\n| 0      | Ascend950PR      | OK            | 215.1       69                0     / 0             |\n|        |                  | 0000:01:00.0  | 0           0    / 0          4838  / 114688        |\n+========+==================+===============+=====================================================+\n| 1      | Ascend950PR      | OK            | 191.5       64                0     / 0             |\n|        |                  | 0000:11:00.0  | 0           0    / 0          5435  / 131072        |\n+========+==================+===============+=====================================================+\n| 2      | Ascend950PR      | OK            | 189.9       64                0     / 0             |\n|        |                  | 0000:61:00.0  | 0           0    / 0          21459 / 114688        |\n+========+==================+===============+=====================================================+\n| 3      | Ascend950PR      | OK            | 193.4       62                0     / 0             |\n|        |                  | 0000:71:00.0  | 0           0    / 0          67370 / 114688        |\n+========+==================+===============+=====================================================+\n| 4      | Ascend950PR      | OK            | 182.9       60                0     / 0             |\n|        |                  | 0000:81:00.0  | 0           0    / 0          4811  / 114688        |\n+========+==================+===============+=====================================================+\n| 5      | Ascend950PR      | OK            | 261.1       64                0     / 0             |\n|        |                  | 0000:91:00.0  | 0           0    / 0          5343  / 114688        |\n+========+==================+===============+=====================================================+\n| 6      | Ascend950PR      | OK            | 206.1       67                0     / 0             |\n|        |                  | 0000:E1:00.0  | 0           0    / 0          12136 / 131072        |\n+========+==================+===============+=====================================================+\n| 7      | Ascend950PR      | OK            | 196.0       70                0     / 0             |\n|        |                  | 0000:F1:00.0  | 0           0    / 0          5894  / 131072        |\n+========+==================+===============+=====================================================+\n+---------------------------+---------------+-----------------------------------------------------+\n| NPU ID                    | Process id    | Process name             | Process memory(MB)       |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 0                                                             |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 1                                                             |\n+===========================+===============+=====================================================+\n| 2                         | 850780        | python3.11               | 404                     |\n| 2                         | 850820        | python3.11               | 11491                   |\n| 2                         | 850826        | python3.11               | 701                     |\n+===========================+===============+=====================================================+\n| 3                         | 1056006       | python                   | 1175                    |\n| 3                         | 850823        | python3.11               | 601                     |\n| 3                         | 850829        | python3.11               | 52167                   |\n| 3                         | 850785        | python3.11               | 8354                    |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 4                                                             |\n+===========================+===============+=====================================================+\n| 5                         | 1052748       | python                   | 536                     |\n+===========================+===============+=====================================================+\n| 6                         | 1045190       | python                   | 5396                    |\n| 6                         | 994910        | python3                  | 275                     |\n+===========================+===============+=====================================================+\n| 7                         | 1004287       | python                   | 480                     |\n+===========================+===============+=====================================================+\n",
+      "pid": 1052748,
+      "torch": "2.10.0+cpu",
+      "torch_npu": "2.10.0",
+      "eviction_bytes": 268435456,
+      "stream": 94968558853864,
+      "allow_hf32": false,
+      "cube_math_type": "None",
+      "target": "a5pr",
+      "qualification": "current device/stack only",
+      "precision_scope": "NPU backend smoke, not full Pangu/FSDP training or loss acceptance",
+      "extra_eviction_streams": [
+        94968338518264
+      ]
+    },
+    "runtime_report": {
+      "config": {
+        "schema_version": 1,
+        "momentum": {
+          "backend": "fused_hif8",
+          "gamma": 2.5,
+          "group_size": 128,
+          "quant_mode": "pertoken",
+          "m": 15.0,
+          "warmup_steps": 0
+        },
+        "ns": {
+          "backend": "cann_scaled"
+        },
+        "communication": {
+          "overlap_allgather_ns": false,
+          "overlap_momentum": true
+        },
+        "runtime": {
+          "fallback": "error",
+          "build_dir": null,
+          "log_fallbacks": true,
+          "submit_mode": "native_queue"
+        },
+        "checkpoint": {
+          "allow_legacy_compressed": false
+        },
+        "master": {
+          "storage": "fp32"
+        },
+        "diagnostics": {
+          "enabled": false,
+          "max_steps": 10,
+          "output_dir": "runs/muon_diagnostics",
+          "save_on_error": true,
+          "path_summary_steps": 0
+        }
+      },
+      "config_sha256": "2a6f759312ab956f15e5b4062b63dfb3daece12d9810db087a0dc206a4d15b93",
+      "calls": {
+        "momentum.original": 4,
+        "momentum.encode_transition": 4,
+        "ns.cann_scaled": 24,
+        "pipeline.plain_muon.step": 6,
+        "pipeline.plain_muon.bucket": 24,
+        "momentum.fused_hif8": 20,
+        "submit.native_queue": 20
+      },
+      "fallback_reasons": [],
+      "master_storage": "framework_managed_unchanged",
+      "master_compression": false,
+      "devices": {
+        "npu:0": {
+          "name": "Ascend950PR_957b",
+          "target": "a5pr"
+        }
+      },
+      "scaled_add_capabilities": [
+        {
+          "device": 0,
+          "soc": "Ascend950PR_957b",
+          "dtype": "torch.bfloat16",
+          "cann_ops_nn": "unknown",
+          "shape": [
+            2,
+            16,
+            16
+          ],
+          "alpha_beta": [
+            [
+              2.0,
+              -3.0
+            ],
+            [
+              1.0,
+              2.0
+            ]
+          ],
+          "scope": "basic API contract only; not NS accuracy, training-loss or performance acceptance"
+        }
+      ],
+      "parameter_dtypes": [
+        "torch.float32"
+      ]
+    },
+    "capture_complete": true,
+    "device_traces": [
+      {
+        "path": "/data/g84409744/cann_ops_nn_install_20261104/local_torch_trace_07/aa_1052748_20261104203555941_ascend_pt/ASCEND_PROFILER_OUTPUT/trace_view.json",
+        "kernel_events": 0,
+        "sha256": "88642f614a3b03b147b2cb6ec9183bb9965938022dcecfd0b9eaf6b93a833660"
+      }
+    ],
+    "counts": {
+      "cann_scaled:capability:flush": 2,
+      "cann_scaled:capability:aux_flush": 2,
+      "cann_scaled:capability:call": 2,
+      "trace:warmup:flush": 3,
+      "trace:warmup:aux_flush": 3,
+      "trace:warmup:call": 3,
+      "trace:diagnostic_not_latency_acceptance:flush": 3,
+      "trace:diagnostic_not_latency_acceptance:aux_flush": 3,
+      "trace:diagnostic_not_latency_acceptance:call": 3
+    },
+    "monitors": [
+      {
+        "time": 1793795755.8361068,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1165\n\n"
+      },
+      {
+        "time": 1793795756.0143502,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1521\n\n"
+      },
+      {
+        "time": 1793795756.4684477,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795756.5976489,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795756.7285707,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795756.8685503,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795756.9936404,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795757.1372013,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795757.2683606,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795757.4262419,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795757.6596162,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795757.8978932,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795758.083788,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795758.2546332,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795758.4094229,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795758.6986773,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795758.8605623,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795758.988782,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795759.133991,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795759.2863696,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795759.487951,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795759.6668048,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      },
+      {
+        "time": 1793795759.7798526,
+        "physical_card": 5,
+        "valid": true,
+        "pids": [
+          1052748
+        ],
+        "other_pids": [],
+        "raw": "\tNPU ID                         : 5\n\tProcess id:1052748 Process name:python            Process memory(MB):1527\n\n"
+      }
+    ],
+    "interference_detected": false,
+    "flush_call_pairs_equal": true
+  },
+  "origin_timestamp_us": "1793795756002296.864",
+  "hardware_tasks": [
+    {
+      "name": "PLACE_HOLDER_SQE",
+      "stream": 65535,
+      "start_us": 0.0,
+      "duration_us": 0.007,
+      "task_type": "PLACE_HOLDER_SQE",
+      "task_id": 441
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 12292.72,
+      "duration_us": 430.8770000000004,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 442
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 59,
+      "start_us": 12327.613,
+      "duration_us": 822.2219999999998,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 443
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 12723.618,
+      "duration_us": 426.85599999999977,
+      "task_type": "EVENT WAIT",
+      "task_id": 445
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 13149.856,
+      "duration_us": 0.028000000000247383,
+      "task_type": "EVENT RECORD",
+      "task_id": 444
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 59,
+      "start_us": 13149.905,
+      "duration_us": 1.2749999999996362,
+      "task_type": "EVENT WAIT",
+      "task_id": 447
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 13150.596,
+      "duration_us": 0.028000000000247383,
+      "task_type": "EVENT RECORD",
+      "task_id": 446
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 13150.645,
+      "duration_us": 314.4879999999994,
+      "task_type": "EVENT WAIT",
+      "task_id": 452
+    },
+    {
+      "name": "momentum_easyasc_producer",
+      "stream": 59,
+      "start_us": 13151.318,
+      "duration_us": 313.1830000000009,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 448
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 13464.522,
+      "duration_us": 0.028000000000247383,
+      "task_type": "EVENT RECORD",
+      "task_id": 449
+    },
+    {
+      "name": "momentum_easyasc_producer",
+      "stream": 59,
+      "start_us": 13464.572,
+      "duration_us": 312.0069999999996,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 450
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 13465.261,
+      "duration_us": 336.60299999999916,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 453
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 13776.6,
+      "duration_us": 0.028000000000247383,
+      "task_type": "EVENT RECORD",
+      "task_id": 451
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 13776.649,
+      "duration_us": 0.006999999999607098,
+      "task_type": "EVENT RECORD",
+      "task_id": 477
+    },
+    {
+      "name": "momentum_easyasc_producer",
+      "stream": 59,
+      "start_us": 13776.678,
+      "duration_us": 327.2540000000008,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 478
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_LpNormV2_LpNormV2",
+      "stream": 61,
+      "start_us": 13801.886,
+      "duration_us": 319.009,
+      "task_type": "MIX_AIV",
+      "task_id": 454
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 14103.953,
+      "duration_us": 0.028000000000247383,
+      "task_type": "EVENT RECORD",
+      "task_id": 479
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 14120.917,
+      "duration_us": 2.300999999999476,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 455
+    },
+    {
+      "name": "aclnnDiv_RealDivAiCore_RealDiv",
+      "stream": 61,
+      "start_us": 14123.24,
+      "duration_us": 141.67300000000068,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 456
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 14225.079,
+      "duration_us": 0.006999999999607098,
+      "task_type": "EVENT RECORD",
+      "task_id": 505
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 14264.935,
+      "duration_us": 100.42699999999968,
+      "task_type": "MIX_AIC",
+      "task_id": 457
+    },
+    {
+      "name": "momentum_easyasc_producer",
+      "stream": 59,
+      "start_us": 14312.197,
+      "duration_us": 361.53800000000047,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 506
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 14365.384,
+      "duration_us": 362.96899999999914,
+      "task_type": "MIX_AIC",
+      "task_id": 458
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 14673.756,
+      "duration_us": 0.028000000000247383,
+      "task_type": "EVENT RECORD",
+      "task_id": 507
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 14728.375,
+      "duration_us": 110.66300000000047,
+      "task_type": "MIX_AIC",
+      "task_id": 459
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 14839.06,
+      "duration_us": 100.0580000000009,
+      "task_type": "MIX_AIC",
+      "task_id": 460
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 14939.14,
+      "duration_us": 57.58100000000013,
+      "task_type": "MIX_AIC",
+      "task_id": 461
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 14996.743,
+      "duration_us": 109.89500000000044,
+      "task_type": "MIX_AIC",
+      "task_id": 462
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 15106.66,
+      "duration_us": 99.71800000000076,
+      "task_type": "MIX_AIC",
+      "task_id": 463
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 15137.922,
+      "duration_us": 0.006999999999607098,
+      "task_type": "EVENT RECORD",
+      "task_id": 533
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 15206.4,
+      "duration_us": 56.71399999999994,
+      "task_type": "MIX_AIC",
+      "task_id": 464
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 15263.136,
+      "duration_us": 110.3680000000004,
+      "task_type": "MIX_AIC",
+      "task_id": 465
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 15373.526,
+      "duration_us": 100.3109999999997,
+      "task_type": "MIX_AIC",
+      "task_id": 466
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 15473.859,
+      "duration_us": 57.55899999999929,
+      "task_type": "MIX_AIC",
+      "task_id": 467
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 15531.44,
+      "duration_us": 109.75200000000041,
+      "task_type": "MIX_AIC",
+      "task_id": 468
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 15612.635,
+      "duration_us": 0.006999999999607098,
+      "task_type": "EVENT RECORD",
+      "task_id": 559
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 15617.683,
+      "duration_us": 0.028000000000247383,
+      "task_type": "EVENT RECORD",
+      "task_id": 560
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 15641.214,
+      "duration_us": 100.38899999999921,
+      "task_type": "MIX_AIC",
+      "task_id": 469
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 15741.625,
+      "duration_us": 56.4950000000008,
+      "task_type": "MIX_AIC",
+      "task_id": 470
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 15798.142,
+      "duration_us": 110.13899999999921,
+      "task_type": "MIX_AIC",
+      "task_id": 471
+    },
+    {
+      "name": "aclnnInplaceMuls_MulAiCore_Mul",
+      "stream": 61,
+      "start_us": 15908.303,
+      "duration_us": 37.22400000000016,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 472
+    },
+    {
+      "name": "aclnnAdd_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 15945.549,
+      "duration_us": 30.358000000000175,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 473
+    },
+    {
+      "name": "aclnnAdd_CastAiCore_Cast",
+      "stream": 61,
+      "start_us": 15975.929,
+      "duration_us": 22.145000000000437,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 474
+    },
+    {
+      "name": "aclnnAdd_AxpyAiCore_Axpy",
+      "stream": 61,
+      "start_us": 15998.096,
+      "duration_us": 31.459999999999127,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 475
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 16029.577,
+      "duration_us": 0.006999999999607098,
+      "task_type": "EVENT RECORD",
+      "task_id": 476
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 16029.605,
+      "duration_us": 0.027000000000043656,
+      "task_type": "EVENT WAIT",
+      "task_id": 480
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 16029.654,
+      "duration_us": 45.75799999999981,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 481
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_LpNormV2_LpNormV2",
+      "stream": 61,
+      "start_us": 16075.434,
+      "duration_us": 13.887000000000626,
+      "task_type": "MIX_AIV",
+      "task_id": 482
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 16089.343,
+      "duration_us": 2.441999999999098,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 483
+    },
+    {
+      "name": "aclnnDiv_RealDivAiCore_RealDiv",
+      "stream": 61,
+      "start_us": 16091.807,
+      "duration_us": 132.15799999999945,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 484
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 16223.987,
+      "duration_us": 101.03600000000006,
+      "task_type": "MIX_AIC",
+      "task_id": 485
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 16325.045,
+      "duration_us": 56.29900000000089,
+      "task_type": "MIX_AIC",
+      "task_id": 486
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 16381.366,
+      "duration_us": 109.85700000000179,
+      "task_type": "MIX_AIC",
+      "task_id": 487
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 16491.245,
+      "duration_us": 100.3869999999988,
+      "task_type": "MIX_AIC",
+      "task_id": 488
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 16591.654,
+      "duration_us": 57.28600000000006,
+      "task_type": "MIX_AIC",
+      "task_id": 489
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 16648.962,
+      "duration_us": 109.46500000000015,
+      "task_type": "MIX_AIC",
+      "task_id": 490
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 16758.449,
+      "duration_us": 100.15699999999924,
+      "task_type": "MIX_AIC",
+      "task_id": 491
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 16858.628,
+      "duration_us": 56.461999999999534,
+      "task_type": "MIX_AIC",
+      "task_id": 492
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 16915.112,
+      "duration_us": 109.71500000000015,
+      "task_type": "MIX_AIC",
+      "task_id": 493
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 17024.849,
+      "duration_us": 100.30400000000009,
+      "task_type": "MIX_AIC",
+      "task_id": 494
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 17125.175,
+      "duration_us": 57.04599999999846,
+      "task_type": "MIX_AIC",
+      "task_id": 495
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 17182.243,
+      "duration_us": 109.89300000000003,
+      "task_type": "MIX_AIC",
+      "task_id": 496
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 17292.158,
+      "duration_us": 100.46900000000096,
+      "task_type": "MIX_AIC",
+      "task_id": 497
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 17392.649,
+      "duration_us": 56.63999999999942,
+      "task_type": "MIX_AIC",
+      "task_id": 498
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 17449.311,
+      "duration_us": 109.57500000000073,
+      "task_type": "MIX_AIC",
+      "task_id": 499
+    },
+    {
+      "name": "aclnnInplaceMuls_MulAiCore_Mul",
+      "stream": 61,
+      "start_us": 17558.908,
+      "duration_us": 36.99799999999959,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 500
+    },
+    {
+      "name": "aclnnAdd_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 17595.928,
+      "duration_us": 28.42399999999907,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 501
+    },
+    {
+      "name": "aclnnAdd_CastAiCore_Cast",
+      "stream": 61,
+      "start_us": 17624.374,
+      "duration_us": 22.208999999998923,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 502
+    },
+    {
+      "name": "aclnnAdd_AxpyAiCore_Axpy",
+      "stream": 61,
+      "start_us": 17646.605,
+      "duration_us": 30.985000000000582,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 503
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 17677.611,
+      "duration_us": 0.007000000001426088,
+      "task_type": "EVENT RECORD",
+      "task_id": 504
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 17677.639,
+      "duration_us": 0.026999999998224666,
+      "task_type": "EVENT WAIT",
+      "task_id": 508
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 17677.688,
+      "duration_us": 45.03700000000026,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 509
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_LpNormV2_LpNormV2",
+      "stream": 61,
+      "start_us": 17722.747,
+      "duration_us": 12.817999999999302,
+      "task_type": "MIX_AIV",
+      "task_id": 510
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 17735.587,
+      "duration_us": 2.2030000000013388,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 511
+    },
+    {
+      "name": "aclnnDiv_RealDivAiCore_RealDiv",
+      "stream": 61,
+      "start_us": 17737.812,
+      "duration_us": 134.24599999999919,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 512
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 17872.08,
+      "duration_us": 100.8869999999988,
+      "task_type": "MIX_AIC",
+      "task_id": 513
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 17972.989,
+      "duration_us": 56.861000000000786,
+      "task_type": "MIX_AIC",
+      "task_id": 514
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 18029.872,
+      "duration_us": 110.14199999999983,
+      "task_type": "MIX_AIC",
+      "task_id": 515
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 18140.036,
+      "duration_us": 100.15799999999945,
+      "task_type": "MIX_AIC",
+      "task_id": 516
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 18240.216,
+      "duration_us": 56.64600000000064,
+      "task_type": "MIX_AIC",
+      "task_id": 517
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 18296.884,
+      "duration_us": 110.08599999999933,
+      "task_type": "MIX_AIC",
+      "task_id": 518
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 18406.992,
+      "duration_us": 100.41100000000006,
+      "task_type": "MIX_AIC",
+      "task_id": 519
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 18507.425,
+      "duration_us": 56.44499999999971,
+      "task_type": "MIX_AIC",
+      "task_id": 520
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 18563.892,
+      "duration_us": 110.16999999999825,
+      "task_type": "MIX_AIC",
+      "task_id": 521
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 18674.084,
+      "duration_us": 100.06499999999869,
+      "task_type": "MIX_AIC",
+      "task_id": 522
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 18774.171,
+      "duration_us": 56.84899999999834,
+      "task_type": "MIX_AIC",
+      "task_id": 523
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 18831.042,
+      "duration_us": 110.07800000000134,
+      "task_type": "MIX_AIC",
+      "task_id": 524
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 18941.142,
+      "duration_us": 100.31000000000131,
+      "task_type": "MIX_AIC",
+      "task_id": 525
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 19041.474,
+      "duration_us": 56.89600000000064,
+      "task_type": "MIX_AIC",
+      "task_id": 526
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 19098.392,
+      "duration_us": 110.06100000000151,
+      "task_type": "MIX_AIC",
+      "task_id": 527
+    },
+    {
+      "name": "aclnnInplaceMuls_MulAiCore_Mul",
+      "stream": 61,
+      "start_us": 19208.475,
+      "duration_us": 37.22999999999956,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 528
+    },
+    {
+      "name": "aclnnAdd_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 19245.727,
+      "duration_us": 28.53900000000067,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 529
+    },
+    {
+      "name": "aclnnAdd_CastAiCore_Cast",
+      "stream": 61,
+      "start_us": 19274.288,
+      "duration_us": 21.25800000000163,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 530
+    },
+    {
+      "name": "aclnnAdd_AxpyAiCore_Axpy",
+      "stream": 61,
+      "start_us": 19295.568,
+      "duration_us": 29.28399999999965,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 531
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 19324.873,
+      "duration_us": 0.007000000001426088,
+      "task_type": "EVENT RECORD",
+      "task_id": 532
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 19324.901,
+      "duration_us": 0.026999999998224666,
+      "task_type": "EVENT WAIT",
+      "task_id": 534
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 19324.95,
+      "duration_us": 45.64400000000023,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 535
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_LpNormV2_LpNormV2",
+      "stream": 61,
+      "start_us": 19370.616,
+      "duration_us": 12.549999999999272,
+      "task_type": "MIX_AIV",
+      "task_id": 536
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 19383.188,
+      "duration_us": 2.2069999999985157,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 537
+    },
+    {
+      "name": "aclnnDiv_RealDivAiCore_RealDiv",
+      "stream": 61,
+      "start_us": 19385.417,
+      "duration_us": 132.9389999999985,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 538
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 19518.378,
+      "duration_us": 100.55400000000009,
+      "task_type": "MIX_AIC",
+      "task_id": 539
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 19618.954,
+      "duration_us": 56.46900000000096,
+      "task_type": "MIX_AIC",
+      "task_id": 540
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 19675.445,
+      "duration_us": 109.58000000000175,
+      "task_type": "MIX_AIC",
+      "task_id": 541
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 19785.047,
+      "duration_us": 100.52699999999822,
+      "task_type": "MIX_AIC",
+      "task_id": 542
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 19885.596,
+      "duration_us": 56.486000000000786,
+      "task_type": "MIX_AIC",
+      "task_id": 543
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 19942.104,
+      "duration_us": 109.92900000000009,
+      "task_type": "MIX_AIC",
+      "task_id": 544
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 20052.055,
+      "duration_us": 99.81200000000172,
+      "task_type": "MIX_AIC",
+      "task_id": 545
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 20151.889,
+      "duration_us": 56.52300000000105,
+      "task_type": "MIX_AIC",
+      "task_id": 546
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 20208.434,
+      "duration_us": 109.50800000000163,
+      "task_type": "MIX_AIC",
+      "task_id": 547
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 20317.964,
+      "duration_us": 100.52400000000125,
+      "task_type": "MIX_AIC",
+      "task_id": 548
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 20418.51,
+      "duration_us": 56.58799999999974,
+      "task_type": "MIX_AIC",
+      "task_id": 549
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 20475.12,
+      "duration_us": 109.6359999999986,
+      "task_type": "MIX_AIC",
+      "task_id": 550
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 20584.778,
+      "duration_us": 99.92599999999948,
+      "task_type": "MIX_AIC",
+      "task_id": 551
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 20684.726,
+      "duration_us": 56.572000000000116,
+      "task_type": "MIX_AIC",
+      "task_id": 552
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 20741.32,
+      "duration_us": 109.74499999999898,
+      "task_type": "MIX_AIC",
+      "task_id": 553
+    },
+    {
+      "name": "aclnnInplaceMuls_MulAiCore_Mul",
+      "stream": 61,
+      "start_us": 20851.087,
+      "duration_us": 37.85699999999997,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 554
+    },
+    {
+      "name": "aclnnAdd_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 20888.966,
+      "duration_us": 28.188999999998487,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 555
+    },
+    {
+      "name": "aclnnAdd_CastAiCore_Cast",
+      "stream": 61,
+      "start_us": 20917.177,
+      "duration_us": 21.088999999999942,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 556
+    },
+    {
+      "name": "aclnnAdd_AxpyAiCore_Axpy",
+      "stream": 61,
+      "start_us": 20938.288,
+      "duration_us": 27.885999999998603,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 557
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 20966.195,
+      "duration_us": 0.007000000001426088,
+      "task_type": "EVENT RECORD",
+      "task_id": 558
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 20966.223,
+      "duration_us": 0.026999999998224666,
+      "task_type": "EVENT WAIT",
+      "task_id": 561
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 21124.553,
+      "duration_us": 428.95200000000114,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 562
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 59,
+      "start_us": 21157.128,
+      "duration_us": 818.8290000000015,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 563
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 21553.526,
+      "duration_us": 423.0819999999985,
+      "task_type": "EVENT WAIT",
+      "task_id": 565
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 21975.978,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 564
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 59,
+      "start_us": 21976.027,
+      "duration_us": 1.2799999999988358,
+      "task_type": "EVENT WAIT",
+      "task_id": 567
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 21976.726,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 566
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 21976.775,
+      "duration_us": 315.5629999999983,
+      "task_type": "EVENT WAIT",
+      "task_id": 572
+    },
+    {
+      "name": "momentum_easyasc_producer",
+      "stream": 59,
+      "start_us": 21977.431,
+      "duration_us": 314.25,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 568
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 22291.702,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 569
+    },
+    {
+      "name": "momentum_easyasc_producer",
+      "stream": 59,
+      "start_us": 22291.752,
+      "duration_us": 313.369999999999,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 570
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 22292.462,
+      "duration_us": 337.2429999999986,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 573
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 22605.143,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 571
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 22605.192,
+      "duration_us": 0.007000000001426088,
+      "task_type": "EVENT RECORD",
+      "task_id": 597
+    },
+    {
+      "name": "momentum_easyasc_producer",
+      "stream": 59,
+      "start_us": 22605.221,
+      "duration_us": 326.90799999999945,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 598
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_LpNormV2_LpNormV2",
+      "stream": 61,
+      "start_us": 22629.727,
+      "duration_us": 318.23199999999997,
+      "task_type": "MIX_AIV",
+      "task_id": 574
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 22932.15,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 599
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 22932.199,
+      "duration_us": 0.007000000001426088,
+      "task_type": "EVENT RECORD",
+      "task_id": 625
+    },
+    {
+      "name": "momentum_easyasc_producer",
+      "stream": 59,
+      "start_us": 22932.228,
+      "duration_us": 337.0550000000003,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 626
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 22947.981,
+      "duration_us": 10.626000000000204,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 575
+    },
+    {
+      "name": "aclnnDiv_RealDivAiCore_RealDiv",
+      "stream": 61,
+      "start_us": 22958.629,
+      "duration_us": 437.4300000000003,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 576
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 23269.304,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 627
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 23396.081,
+      "duration_us": 99.95000000000073,
+      "task_type": "MIX_AIC",
+      "task_id": 577
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 23496.053,
+      "duration_us": 57.099999999998545,
+      "task_type": "MIX_AIC",
+      "task_id": 578
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 23553.175,
+      "duration_us": 110.09600000000137,
+      "task_type": "MIX_AIC",
+      "task_id": 579
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 23663.293,
+      "duration_us": 100.21399999999994,
+      "task_type": "MIX_AIC",
+      "task_id": 580
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 23708.288,
+      "duration_us": 0.007000000001426088,
+      "task_type": "EVENT RECORD",
+      "task_id": 653
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 23763.529,
+      "duration_us": 56.59600000000137,
+      "task_type": "MIX_AIC",
+      "task_id": 581
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 23820.147,
+      "duration_us": 110.28299999999945,
+      "task_type": "MIX_AIC",
+      "task_id": 582
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 23930.452,
+      "duration_us": 100.09999999999854,
+      "task_type": "MIX_AIC",
+      "task_id": 583
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 24030.574,
+      "duration_us": 57.37199999999939,
+      "task_type": "MIX_AIC",
+      "task_id": 584
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 24087.968,
+      "duration_us": 109.80299999999988,
+      "task_type": "MIX_AIC",
+      "task_id": 585
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 24197.793,
+      "duration_us": 100.37199999999939,
+      "task_type": "MIX_AIC",
+      "task_id": 586
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 24266.702,
+      "duration_us": 0.007000000001426088,
+      "task_type": "EVENT RECORD",
+      "task_id": 678
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 24271.085,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 679
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 24298.187,
+      "duration_us": 57.01499999999942,
+      "task_type": "MIX_AIC",
+      "task_id": 587
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 24355.224,
+      "duration_us": 109.46600000000035,
+      "task_type": "MIX_AIC",
+      "task_id": 588
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 24464.712,
+      "duration_us": 100.35199999999895,
+      "task_type": "MIX_AIC",
+      "task_id": 589
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 24565.086,
+      "duration_us": 57.06999999999971,
+      "task_type": "MIX_AIC",
+      "task_id": 590
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 24622.178,
+      "duration_us": 109.67900000000009,
+      "task_type": "MIX_AIC",
+      "task_id": 591
+    },
+    {
+      "name": "aclnnInplaceMuls_MulAiCore_Mul",
+      "stream": 61,
+      "start_us": 24731.879,
+      "duration_us": 37.09400000000096,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 592
+    },
+    {
+      "name": "aclnnAdd_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 24768.995,
+      "duration_us": 29.825000000000728,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 593
+    },
+    {
+      "name": "aclnnAdd_CastAiCore_Cast",
+      "stream": 61,
+      "start_us": 24798.842,
+      "duration_us": 21.56999999999971,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 594
+    },
+    {
+      "name": "aclnnAdd_AxpyAiCore_Axpy",
+      "stream": 61,
+      "start_us": 24820.434,
+      "duration_us": 32.19599999999991,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 595
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 24852.651,
+      "duration_us": 0.007000000001426088,
+      "task_type": "EVENT RECORD",
+      "task_id": 596
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 24852.679,
+      "duration_us": 0.026999999998224666,
+      "task_type": "EVENT WAIT",
+      "task_id": 600
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 24852.728,
+      "duration_us": 45.86899999999878,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 601
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_LpNormV2_LpNormV2",
+      "stream": 61,
+      "start_us": 24898.619,
+      "duration_us": 13.302999999999884,
+      "task_type": "MIX_AIV",
+      "task_id": 602
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 24911.944,
+      "duration_us": 2.647000000000844,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 603
+    },
+    {
+      "name": "aclnnDiv_RealDivAiCore_RealDiv",
+      "stream": 61,
+      "start_us": 24914.613,
+      "duration_us": 132.5099999999984,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 604
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 25047.145,
+      "duration_us": 100.71900000000096,
+      "task_type": "MIX_AIC",
+      "task_id": 605
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 25147.886,
+      "duration_us": 56.449000000000524,
+      "task_type": "MIX_AIC",
+      "task_id": 606
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 25204.357,
+      "duration_us": 109.92099999999846,
+      "task_type": "MIX_AIC",
+      "task_id": 607
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 25314.3,
+      "duration_us": 100.3859999999986,
+      "task_type": "MIX_AIC",
+      "task_id": 608
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 25414.708,
+      "duration_us": 56.89600000000064,
+      "task_type": "MIX_AIC",
+      "task_id": 609
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 25471.626,
+      "duration_us": 109.98300000000017,
+      "task_type": "MIX_AIC",
+      "task_id": 610
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 25581.631,
+      "duration_us": 100.21099999999933,
+      "task_type": "MIX_AIC",
+      "task_id": 611
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 25681.864,
+      "duration_us": 56.95899999999892,
+      "task_type": "MIX_AIC",
+      "task_id": 612
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 25738.845,
+      "duration_us": 109.75400000000081,
+      "task_type": "MIX_AIC",
+      "task_id": 613
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 25848.621,
+      "duration_us": 100.19800000000032,
+      "task_type": "MIX_AIC",
+      "task_id": 614
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 25948.841,
+      "duration_us": 56.59300000000076,
+      "task_type": "MIX_AIC",
+      "task_id": 615
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 26005.456,
+      "duration_us": 110.25200000000041,
+      "task_type": "MIX_AIC",
+      "task_id": 616
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 26115.73,
+      "duration_us": 100.25500000000102,
+      "task_type": "MIX_AIC",
+      "task_id": 617
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 26216.007,
+      "duration_us": 56.84100000000035,
+      "task_type": "MIX_AIC",
+      "task_id": 618
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 26272.87,
+      "duration_us": 110.08099999999831,
+      "task_type": "MIX_AIC",
+      "task_id": 619
+    },
+    {
+      "name": "aclnnInplaceMuls_MulAiCore_Mul",
+      "stream": 61,
+      "start_us": 26382.973,
+      "duration_us": 37.56999999999971,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 620
+    },
+    {
+      "name": "aclnnAdd_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 26420.565,
+      "duration_us": 27.86699999999837,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 621
+    },
+    {
+      "name": "aclnnAdd_CastAiCore_Cast",
+      "stream": 61,
+      "start_us": 26448.454,
+      "duration_us": 21.25300000000061,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 622
+    },
+    {
+      "name": "aclnnAdd_AxpyAiCore_Axpy",
+      "stream": 61,
+      "start_us": 26469.729,
+      "duration_us": 30.4320000000007,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 623
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 26500.182,
+      "duration_us": 0.007000000001426088,
+      "task_type": "EVENT RECORD",
+      "task_id": 624
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 26500.21,
+      "duration_us": 0.026999999998224666,
+      "task_type": "EVENT WAIT",
+      "task_id": 628
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 26500.259,
+      "duration_us": 45.01299999999901,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 629
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_LpNormV2_LpNormV2",
+      "stream": 61,
+      "start_us": 26545.294,
+      "duration_us": 12.61200000000099,
+      "task_type": "MIX_AIV",
+      "task_id": 630
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 26557.928,
+      "duration_us": 2.370999999999185,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 631
+    },
+    {
+      "name": "aclnnDiv_RealDivAiCore_RealDiv",
+      "stream": 61,
+      "start_us": 26560.321,
+      "duration_us": 134.4389999999985,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 632
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 26694.782,
+      "duration_us": 100.6160000000018,
+      "task_type": "MIX_AIC",
+      "task_id": 633
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 26795.42,
+      "duration_us": 56.638999999999214,
+      "task_type": "MIX_AIC",
+      "task_id": 634
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 26852.081,
+      "duration_us": 109.70300000000134,
+      "task_type": "MIX_AIC",
+      "task_id": 635
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 26961.806,
+      "duration_us": 99.85499999999956,
+      "task_type": "MIX_AIC",
+      "task_id": 636
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 27061.683,
+      "duration_us": 56.668000000001484,
+      "task_type": "MIX_AIC",
+      "task_id": 637
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 27118.373,
+      "duration_us": 109.78299999999945,
+      "task_type": "MIX_AIC",
+      "task_id": 638
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 27228.178,
+      "duration_us": 100.11999999999898,
+      "task_type": "MIX_AIC",
+      "task_id": 639
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 27328.32,
+      "duration_us": 56.54200000000128,
+      "task_type": "MIX_AIC",
+      "task_id": 640
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 27384.884,
+      "duration_us": 109.96800000000076,
+      "task_type": "MIX_AIC",
+      "task_id": 641
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 27494.874,
+      "duration_us": 100.50800000000163,
+      "task_type": "MIX_AIC",
+      "task_id": 642
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 27595.404,
+      "duration_us": 57.3070000000007,
+      "task_type": "MIX_AIC",
+      "task_id": 643
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 27652.733,
+      "duration_us": 109.81499999999869,
+      "task_type": "MIX_AIC",
+      "task_id": 644
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 27762.57,
+      "duration_us": 99.99799999999959,
+      "task_type": "MIX_AIC",
+      "task_id": 645
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 27862.59,
+      "duration_us": 56.54699999999866,
+      "task_type": "MIX_AIC",
+      "task_id": 646
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 27919.159,
+      "duration_us": 109.55199999999968,
+      "task_type": "MIX_AIC",
+      "task_id": 647
+    },
+    {
+      "name": "aclnnInplaceMuls_MulAiCore_Mul",
+      "stream": 61,
+      "start_us": 28028.733,
+      "duration_us": 37.77600000000166,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 648
+    },
+    {
+      "name": "aclnnAdd_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 28066.531,
+      "duration_us": 28.211999999999534,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 649
+    },
+    {
+      "name": "aclnnAdd_CastAiCore_Cast",
+      "stream": 61,
+      "start_us": 28094.765,
+      "duration_us": 21.91400000000067,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 650
+    },
+    {
+      "name": "aclnnAdd_AxpyAiCore_Axpy",
+      "stream": 61,
+      "start_us": 28116.701,
+      "duration_us": 29.976999999998952,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 651
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 28146.699,
+      "duration_us": 0.007000000001426088,
+      "task_type": "EVENT RECORD",
+      "task_id": 652
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 28146.728,
+      "duration_us": 46.043000000001484,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 654
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_LpNormV2_LpNormV2",
+      "stream": 61,
+      "start_us": 28192.793,
+      "duration_us": 12.796999999998661,
+      "task_type": "MIX_AIV",
+      "task_id": 655
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 28205.612,
+      "duration_us": 2.3430000000007567,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 656
+    },
+    {
+      "name": "aclnnDiv_RealDivAiCore_RealDiv",
+      "stream": 61,
+      "start_us": 28207.977,
+      "duration_us": 133.27300000000105,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 657
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 28341.272,
+      "duration_us": 100.85299999999916,
+      "task_type": "MIX_AIC",
+      "task_id": 658
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 28442.147,
+      "duration_us": 56.73099999999977,
+      "task_type": "MIX_AIC",
+      "task_id": 659
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 28498.9,
+      "duration_us": 109.41400000000067,
+      "task_type": "MIX_AIC",
+      "task_id": 660
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 28608.336,
+      "duration_us": 100.33099999999831,
+      "task_type": "MIX_AIC",
+      "task_id": 661
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 28708.689,
+      "duration_us": 57.534999999999854,
+      "task_type": "MIX_AIC",
+      "task_id": 662
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 28766.246,
+      "duration_us": 109.69900000000052,
+      "task_type": "MIX_AIC",
+      "task_id": 663
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 28875.967,
+      "duration_us": 100.34100000000035,
+      "task_type": "MIX_AIC",
+      "task_id": 664
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 28976.33,
+      "duration_us": 56.90100000000166,
+      "task_type": "MIX_AIC",
+      "task_id": 665
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 29033.253,
+      "duration_us": 110.25,
+      "task_type": "MIX_AIC",
+      "task_id": 666
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 29143.525,
+      "duration_us": 100.48500000000058,
+      "task_type": "MIX_AIC",
+      "task_id": 667
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 29244.032,
+      "duration_us": 58.01800000000003,
+      "task_type": "MIX_AIC",
+      "task_id": 668
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 29302.072,
+      "duration_us": 109.8090000000011,
+      "task_type": "MIX_AIC",
+      "task_id": 669
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 29411.903,
+      "duration_us": 100.7390000000014,
+      "task_type": "MIX_AIC",
+      "task_id": 670
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 29512.664,
+      "duration_us": 56.491000000001804,
+      "task_type": "MIX_AIC",
+      "task_id": 671
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 29569.177,
+      "duration_us": 110.0099999999984,
+      "task_type": "MIX_AIC",
+      "task_id": 672
+    },
+    {
+      "name": "aclnnInplaceMuls_MulAiCore_Mul",
+      "stream": 61,
+      "start_us": 29679.209,
+      "duration_us": 37.970000000001164,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 673
+    },
+    {
+      "name": "aclnnAdd_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 29717.201,
+      "duration_us": 29.254000000000815,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 674
+    },
+    {
+      "name": "aclnnAdd_CastAiCore_Cast",
+      "stream": 61,
+      "start_us": 29746.477,
+      "duration_us": 20.916000000001077,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 675
+    },
+    {
+      "name": "aclnnAdd_AxpyAiCore_Axpy",
+      "stream": 61,
+      "start_us": 29767.415,
+      "duration_us": 27.243999999998778,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 676
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 29794.68,
+      "duration_us": 0.007000000001426088,
+      "task_type": "EVENT RECORD",
+      "task_id": 677
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 29794.708,
+      "duration_us": 0.026999999998224666,
+      "task_type": "EVENT WAIT",
+      "task_id": 680
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 29937.81,
+      "duration_us": 424.1080000000002,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 681
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 59,
+      "start_us": 29971.68,
+      "duration_us": 821.1739999999991,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 682
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 30361.939,
+      "duration_us": 431.5440000000017,
+      "task_type": "EVENT WAIT",
+      "task_id": 684
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 30792.875,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 683
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 59,
+      "start_us": 30792.924,
+      "duration_us": 1.2730000000010477,
+      "task_type": "EVENT WAIT",
+      "task_id": 686
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 30793.61,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 685
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 30793.659,
+      "duration_us": 314.4279999999999,
+      "task_type": "EVENT WAIT",
+      "task_id": 691
+    },
+    {
+      "name": "momentum_easyasc_producer",
+      "stream": 59,
+      "start_us": 30794.322,
+      "duration_us": 313.14700000000084,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 687
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 31107.49,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 688
+    },
+    {
+      "name": "momentum_easyasc_producer",
+      "stream": 59,
+      "start_us": 31107.54,
+      "duration_us": 312.4269999999997,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 689
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 31108.321,
+      "duration_us": 331.3179999999993,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 692
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 31419.988,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 690
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_LpNormV2_LpNormV2",
+      "stream": 61,
+      "start_us": 31439.661,
+      "duration_us": 13.169000000001688,
+      "task_type": "MIX_AIV",
+      "task_id": 693
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 31452.852,
+      "duration_us": 2.3070000000006985,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 694
+    },
+    {
+      "name": "aclnnDiv_RealDivAiCore_RealDiv",
+      "stream": 61,
+      "start_us": 31455.181,
+      "duration_us": 135.34600000000137,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 695
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 31506.471,
+      "duration_us": 0.007000000001426088,
+      "task_type": "EVENT RECORD",
+      "task_id": 716
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 31590.549,
+      "duration_us": 100.53099999999904,
+      "task_type": "MIX_AIC",
+      "task_id": 696
+    },
+    {
+      "name": "momentum_easyasc_producer",
+      "stream": 59,
+      "start_us": 31654.351,
+      "duration_us": 344.5159999999996,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 717
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 31691.102,
+      "duration_us": 363.02400000000125,
+      "task_type": "MIX_AIC",
+      "task_id": 697
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 31998.888,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 718
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 32054.148,
+      "duration_us": 109.92399999999907,
+      "task_type": "MIX_AIC",
+      "task_id": 698
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 32164.094,
+      "duration_us": 99.75400000000081,
+      "task_type": "MIX_AIC",
+      "task_id": 699
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 32263.87,
+      "duration_us": 56.93500000000131,
+      "task_type": "MIX_AIC",
+      "task_id": 700
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 32320.827,
+      "duration_us": 109.92399999999907,
+      "task_type": "MIX_AIC",
+      "task_id": 701
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 32430.773,
+      "duration_us": 99.92599999999948,
+      "task_type": "MIX_AIC",
+      "task_id": 702
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 32530.721,
+      "duration_us": 57.47999999999956,
+      "task_type": "MIX_AIC",
+      "task_id": 703
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 32588.223,
+      "duration_us": 110.1369999999988,
+      "task_type": "MIX_AIC",
+      "task_id": 704
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 32693.968,
+      "duration_us": 0.007000000001426088,
+      "task_type": "EVENT RECORD",
+      "task_id": 744
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 32698.382,
+      "duration_us": 100.17699999999968,
+      "task_type": "MIX_AIC",
+      "task_id": 705
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 32798.581,
+      "duration_us": 56.88100000000122,
+      "task_type": "MIX_AIC",
+      "task_id": 706
+    },
+    {
+      "name": "momentum_easyasc_producer",
+      "stream": 59,
+      "start_us": 32851.156,
+      "duration_us": 311.4449999999997,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 745
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 32855.484,
+      "duration_us": 413.78800000000047,
+      "task_type": "MIX_AIC",
+      "task_id": 707
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 33162.622,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 746
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 33269.294,
+      "duration_us": 99.9780000000028,
+      "task_type": "MIX_AIC",
+      "task_id": 708
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 33369.294,
+      "duration_us": 56.33999999999651,
+      "task_type": "MIX_AIC",
+      "task_id": 709
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 33425.656,
+      "duration_us": 109.7589999999982,
+      "task_type": "MIX_AIC",
+      "task_id": 710
+    },
+    {
+      "name": "aclnnInplaceMuls_MulAiCore_Mul",
+      "stream": 61,
+      "start_us": 33535.437,
+      "duration_us": 37.91599999999744,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 711
+    },
+    {
+      "name": "aclnnAdd_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 33573.375,
+      "duration_us": 31.0570000000007,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 712
+    },
+    {
+      "name": "aclnnAdd_CastAiCore_Cast",
+      "stream": 61,
+      "start_us": 33604.454,
+      "duration_us": 21.7699999999968,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 713
+    },
+    {
+      "name": "aclnnAdd_AxpyAiCore_Axpy",
+      "stream": 61,
+      "start_us": 33626.246,
+      "duration_us": 31.56999999999971,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 714
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 33657.837,
+      "duration_us": 0.006999999997788109,
+      "task_type": "EVENT RECORD",
+      "task_id": 715
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 33657.865,
+      "duration_us": 0.027000000001862645,
+      "task_type": "EVENT WAIT",
+      "task_id": 719
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 33657.914,
+      "duration_us": 46.057999999997264,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 720
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_LpNormV2_LpNormV2",
+      "stream": 61,
+      "start_us": 33703.994,
+      "duration_us": 12.624000000003434,
+      "task_type": "MIX_AIV",
+      "task_id": 721
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 33706.921,
+      "duration_us": 0.006999999997788109,
+      "task_type": "EVENT RECORD",
+      "task_id": 772
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 33716.64,
+      "duration_us": 2.411999999996624,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 722
+    },
+    {
+      "name": "aclnnDiv_RealDivAiCore_RealDiv",
+      "stream": 61,
+      "start_us": 33719.074,
+      "duration_us": 134.22200000000157,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 723
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 33853.318,
+      "duration_us": 101.5109999999986,
+      "task_type": "MIX_AIC",
+      "task_id": 724
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 33954.851,
+      "duration_us": 56.52599999999802,
+      "task_type": "MIX_AIC",
+      "task_id": 725
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 34011.399,
+      "duration_us": 109.43600000000151,
+      "task_type": "MIX_AIC",
+      "task_id": 726
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 34120.857,
+      "duration_us": 100.00299999999697,
+      "task_type": "MIX_AIC",
+      "task_id": 727
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 34220.882,
+      "duration_us": 56.41700000000128,
+      "task_type": "MIX_AIC",
+      "task_id": 728
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 34277.321,
+      "duration_us": 110.0460000000021,
+      "task_type": "MIX_AIC",
+      "task_id": 729
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 34331.853,
+      "duration_us": 0.006999999997788109,
+      "task_type": "EVENT RECORD",
+      "task_id": 798
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 59,
+      "start_us": 34340.151,
+      "duration_us": 0.027999999998428393,
+      "task_type": "EVENT RECORD",
+      "task_id": 799
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 34387.389,
+      "duration_us": 100.09100000000035,
+      "task_type": "MIX_AIC",
+      "task_id": 730
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 34487.502,
+      "duration_us": 56.559000000001106,
+      "task_type": "MIX_AIC",
+      "task_id": 731
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 34544.083,
+      "duration_us": 109.7280000000028,
+      "task_type": "MIX_AIC",
+      "task_id": 732
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 34653.833,
+      "duration_us": 99.95999999999913,
+      "task_type": "MIX_AIC",
+      "task_id": 733
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 34753.815,
+      "duration_us": 56.5480000000025,
+      "task_type": "MIX_AIC",
+      "task_id": 734
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 34810.385,
+      "duration_us": 110.08600000000297,
+      "task_type": "MIX_AIC",
+      "task_id": 735
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 34920.493,
+      "duration_us": 100.13799999999901,
+      "task_type": "MIX_AIC",
+      "task_id": 736
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 35020.653,
+      "duration_us": 56.491000000001804,
+      "task_type": "MIX_AIC",
+      "task_id": 737
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 35077.166,
+      "duration_us": 109.7019999999975,
+      "task_type": "MIX_AIC",
+      "task_id": 738
+    },
+    {
+      "name": "aclnnInplaceMuls_MulAiCore_Mul",
+      "stream": 61,
+      "start_us": 35186.89,
+      "duration_us": 37.20799999999872,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 739
+    },
+    {
+      "name": "aclnnAdd_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 35224.12,
+      "duration_us": 28.75,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 740
+    },
+    {
+      "name": "aclnnAdd_CastAiCore_Cast",
+      "stream": 61,
+      "start_us": 35252.892,
+      "duration_us": 21.93000000000029,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 741
+    },
+    {
+      "name": "aclnnAdd_AxpyAiCore_Axpy",
+      "stream": 61,
+      "start_us": 35274.844,
+      "duration_us": 30.14100000000326,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 742
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 35305.006,
+      "duration_us": 0.006999999997788109,
+      "task_type": "EVENT RECORD",
+      "task_id": 743
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 35305.034,
+      "duration_us": 0.027000000001862645,
+      "task_type": "EVENT WAIT",
+      "task_id": 747
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 35305.083,
+      "duration_us": 44.71100000000297,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 748
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_LpNormV2_LpNormV2",
+      "stream": 61,
+      "start_us": 35349.816,
+      "duration_us": 12.805999999996857,
+      "task_type": "MIX_AIV",
+      "task_id": 749
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 35362.644,
+      "duration_us": 2.3479999999981374,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 750
+    },
+    {
+      "name": "aclnnDiv_RealDivAiCore_RealDiv",
+      "stream": 61,
+      "start_us": 35365.014,
+      "duration_us": 134.61000000000058,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 751
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 35499.646,
+      "duration_us": 100.14800000000105,
+      "task_type": "MIX_AIC",
+      "task_id": 752
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 35599.816,
+      "duration_us": 56.98399999999674,
+      "task_type": "MIX_AIC",
+      "task_id": 753
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 35656.822,
+      "duration_us": 109.56399999999849,
+      "task_type": "MIX_AIC",
+      "task_id": 754
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 35766.408,
+      "duration_us": 100.50699999999779,
+      "task_type": "MIX_AIC",
+      "task_id": 755
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 35866.937,
+      "duration_us": 57.02399999999761,
+      "task_type": "MIX_AIC",
+      "task_id": 756
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 35923.983,
+      "duration_us": 109.8859999999986,
+      "task_type": "MIX_AIC",
+      "task_id": 757
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 36033.891,
+      "duration_us": 99.76200000000244,
+      "task_type": "MIX_AIC",
+      "task_id": 758
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 36133.675,
+      "duration_us": 56.987999999997555,
+      "task_type": "MIX_AIC",
+      "task_id": 759
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 36190.685,
+      "duration_us": 109.46399999999994,
+      "task_type": "MIX_AIC",
+      "task_id": 760
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 36300.171,
+      "duration_us": 100.36299999999756,
+      "task_type": "MIX_AIC",
+      "task_id": 761
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 36400.556,
+      "duration_us": 56.40099999999802,
+      "task_type": "MIX_AIC",
+      "task_id": 762
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 36456.979,
+      "duration_us": 110.27399999999761,
+      "task_type": "MIX_AIC",
+      "task_id": 763
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 36567.275,
+      "duration_us": 100.05399999999645,
+      "task_type": "MIX_AIC",
+      "task_id": 764
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 36667.351,
+      "duration_us": 57.16900000000169,
+      "task_type": "MIX_AIC",
+      "task_id": 765
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 36724.542,
+      "duration_us": 109.40299999999843,
+      "task_type": "MIX_AIC",
+      "task_id": 766
+    },
+    {
+      "name": "aclnnInplaceMuls_MulAiCore_Mul",
+      "stream": 61,
+      "start_us": 36833.967,
+      "duration_us": 36.93699999999808,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 767
+    },
+    {
+      "name": "aclnnAdd_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 36870.926,
+      "duration_us": 28.36200000000099,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 768
+    },
+    {
+      "name": "aclnnAdd_CastAiCore_Cast",
+      "stream": 61,
+      "start_us": 36899.31,
+      "duration_us": 21.112999999997555,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 769
+    },
+    {
+      "name": "aclnnAdd_AxpyAiCore_Axpy",
+      "stream": 61,
+      "start_us": 36920.445,
+      "duration_us": 29.574000000000524,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 770
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 36950.04,
+      "duration_us": 0.006999999997788109,
+      "task_type": "EVENT RECORD",
+      "task_id": 771
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 36950.068,
+      "duration_us": 0.027000000001862645,
+      "task_type": "EVENT WAIT",
+      "task_id": 773
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 36950.117,
+      "duration_us": 45.82600000000093,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 774
+    },
+    {
+      "name": "aclnnLinalgVectorNorm_LpNormV2_LpNormV2",
+      "stream": 61,
+      "start_us": 36995.965,
+      "duration_us": 12.78399999999965,
+      "task_type": "MIX_AIV",
+      "task_id": 775
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "stream": 61,
+      "start_us": 37008.771,
+      "duration_us": 2.298000000002503,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 776
+    },
+    {
+      "name": "aclnnDiv_RealDivAiCore_RealDiv",
+      "stream": 61,
+      "start_us": 37011.091,
+      "duration_us": 133.96699999999691,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 777
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 37145.08,
+      "duration_us": 100.79000000000087,
+      "task_type": "MIX_AIC",
+      "task_id": 778
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 37245.892,
+      "duration_us": 56.88199999999779,
+      "task_type": "MIX_AIC",
+      "task_id": 779
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 37302.796,
+      "duration_us": 109.33800000000338,
+      "task_type": "MIX_AIC",
+      "task_id": 780
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 37412.156,
+      "duration_us": 99.99500000000262,
+      "task_type": "MIX_AIC",
+      "task_id": 781
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 37512.173,
+      "duration_us": 56.42700000000332,
+      "task_type": "MIX_AIC",
+      "task_id": 782
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 37568.622,
+      "duration_us": 109.79499999999825,
+      "task_type": "MIX_AIC",
+      "task_id": 783
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 37678.439,
+      "duration_us": 100.33999999999651,
+      "task_type": "MIX_AIC",
+      "task_id": 784
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 37778.801,
+      "duration_us": 56.96100000000297,
+      "task_type": "MIX_AIC",
+      "task_id": 785
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 37835.784,
+      "duration_us": 109.80200000000332,
+      "task_type": "MIX_AIC",
+      "task_id": 786
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 37945.608,
+      "duration_us": 100.52900000000227,
+      "task_type": "MIX_AIC",
+      "task_id": 787
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 38046.159,
+      "duration_us": 56.34100000000035,
+      "task_type": "MIX_AIC",
+      "task_id": 788
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 38102.522,
+      "duration_us": 110.0460000000021,
+      "task_type": "MIX_AIC",
+      "task_id": 789
+    },
+    {
+      "name": "aclnnMatmul_MatMulV3Common_MatMulV3",
+      "stream": 61,
+      "start_us": 38212.59,
+      "duration_us": 100.44900000000052,
+      "task_type": "MIX_AIC",
+      "task_id": 790
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 38313.061,
+      "duration_us": 56.76900000000023,
+      "task_type": "MIX_AIC",
+      "task_id": 791
+    },
+    {
+      "name": "aclnnFusedMatmulV2_FusedMatMulWithScaleAddCommon_FusedMatMul",
+      "stream": 61,
+      "start_us": 38369.852,
+      "duration_us": 109.96600000000035,
+      "task_type": "MIX_AIC",
+      "task_id": 792
+    },
+    {
+      "name": "aclnnInplaceMuls_MulAiCore_Mul",
+      "stream": 61,
+      "start_us": 38479.84,
+      "duration_us": 37.5,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 793
+    },
+    {
+      "name": "aclnnAdd_TransposeAiCore_Transpose",
+      "stream": 61,
+      "start_us": 38517.362,
+      "duration_us": 28.686000000001513,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 794
+    },
+    {
+      "name": "aclnnAdd_CastAiCore_Cast",
+      "stream": 61,
+      "start_us": 38546.07,
+      "duration_us": 20.983000000000175,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 795
+    },
+    {
+      "name": "aclnnAdd_AxpyAiCore_Axpy",
+      "stream": 61,
+      "start_us": 38567.075,
+      "duration_us": 27.205999999998312,
+      "task_type": "AI_VECTOR_CORE",
+      "task_id": 796
+    },
+    {
+      "name": "EVENT RECORD",
+      "stream": 61,
+      "start_us": 38594.302,
+      "duration_us": 0.006999999997788109,
+      "task_type": "EVENT RECORD",
+      "task_id": 797
+    },
+    {
+      "name": "EVENT WAIT",
+      "stream": 61,
+      "start_us": 38594.33,
+      "duration_us": 0.027000000001862645,
+      "task_type": "EVENT WAIT",
+      "task_id": 800
+    },
+    {
+      "name": "PLACE_HOLDER_SQE",
+      "stream": 65535,
+      "start_us": 42400.153,
+      "duration_us": 0.006999999997788109,
+      "task_type": "PLACE_HOLDER_SQE",
+      "task_id": 801
+    }
+  ],
+  "task_type_counts": {
+    "PLACE_HOLDER_SQE": 2,
+    "AI_VECTOR_CORE": 102,
+    "EVENT WAIT": 20,
+    "EVENT RECORD": 45,
+    "MIX_AIV": 12,
+    "MIX_AIC": 180
+  },
+  "steps": [
+    {
+      "range": "MUON_COMPLETE_STEP_0",
+      "range_start_us": 12375.571,
+      "range_duration_us": 8651.295000000002,
+      "producer_start_us": 13151.318,
+      "producer_duration_sum_us": 1313.9820000000018,
+      "producer_overlap_ns_matmul_us": 361.5159999999996,
+      "producer_overlap_fraction": 0.2751301007167519,
+      "producer_streams": [
+        59
+      ],
+      "ns_streams": [
+        61
+      ],
+      "first_ns_matmul_delay_us": 1113.6170000000002,
+      "producers": [
+        {
+          "name": "momentum_easyasc_producer",
+          "stream": 59,
+          "start_us": 13151.318,
+          "duration_us": 313.1830000000009,
+          "task_type": "AI_VECTOR_CORE",
+          "task_id": 448,
+          "overlap_ns_matmul_us": 0.0
+        },
+        {
+          "name": "momentum_easyasc_producer",
+          "stream": 59,
+          "start_us": 13464.572,
+          "duration_us": 312.0069999999996,
+          "task_type": "AI_VECTOR_CORE",
+          "task_id": 450,
+          "overlap_ns_matmul_us": 0.0
+        },
+        {
+          "name": "momentum_easyasc_producer",
+          "stream": 59,
+          "start_us": 13776.678,
+          "duration_us": 327.2540000000008,
+          "task_type": "AI_VECTOR_CORE",
+          "task_id": 478,
+          "overlap_ns_matmul_us": 0.0
+        },
+        {
+          "name": "momentum_easyasc_producer",
+          "stream": 59,
+          "start_us": 14312.197,
+          "duration_us": 361.53800000000047,
+          "task_type": "AI_VECTOR_CORE",
+          "task_id": 506,
+          "overlap_ns_matmul_us": 361.5159999999996
+        }
+      ]
+    },
+    {
+      "range": "MUON_COMPLETE_STEP_1",
+      "range_start_us": 21215.359,
+      "range_duration_us": 8632.435999999998,
+      "producer_start_us": 21977.431,
+      "producer_duration_sum_us": 1291.5829999999987,
+      "producer_overlap_ns_matmul_us": 0.0,
+      "producer_overlap_fraction": 0.0,
+      "producer_streams": [
+        59
+      ],
+      "ns_streams": [
+        61
+      ],
+      "first_ns_matmul_delay_us": 1418.6499999999978,
+      "producers": [
+        {
+          "name": "momentum_easyasc_producer",
+          "stream": 59,
+          "start_us": 21977.431,
+          "duration_us": 314.25,
+          "task_type": "AI_VECTOR_CORE",
+          "task_id": 568,
+          "overlap_ns_matmul_us": 0.0
+        },
+        {
+          "name": "momentum_easyasc_producer",
+          "stream": 59,
+          "start_us": 22291.752,
+          "duration_us": 313.369999999999,
+          "task_type": "AI_VECTOR_CORE",
+          "task_id": 570,
+          "overlap_ns_matmul_us": 0.0
+        },
+        {
+          "name": "momentum_easyasc_producer",
+          "stream": 59,
+          "start_us": 22605.221,
+          "duration_us": 326.90799999999945,
+          "task_type": "AI_VECTOR_CORE",
+          "task_id": 598,
+          "overlap_ns_matmul_us": 0.0
+        },
+        {
+          "name": "momentum_easyasc_producer",
+          "stream": 59,
+          "start_us": 22932.228,
+          "duration_us": 337.0550000000003,
+          "task_type": "AI_VECTOR_CORE",
+          "task_id": 626,
+          "overlap_ns_matmul_us": 0.0
+        }
+      ]
+    },
+    {
+      "range": "MUON_COMPLETE_STEP_2",
+      "range_start_us": 30053.594,
+      "range_duration_us": 8586.677999999996,
+      "producer_start_us": 30794.322,
+      "producer_duration_sum_us": 1281.5349999999999,
+      "producer_overlap_ns_matmul_us": 655.9170000000013,
+      "producer_overlap_fraction": 0.5118213704658877,
+      "producer_streams": [
+        59
+      ],
+      "ns_streams": [
+        61
+      ],
+      "first_ns_matmul_delay_us": 796.226999999999,
+      "producers": [
+        {
+          "name": "momentum_easyasc_producer",
+          "stream": 59,
+          "start_us": 30794.322,
+          "duration_us": 313.14700000000084,
+          "task_type": "AI_VECTOR_CORE",
+          "task_id": 687,
+          "overlap_ns_matmul_us": 0.0
+        },
+        {
+          "name": "momentum_easyasc_producer",
+          "stream": 59,
+          "start_us": 31107.54,
+          "duration_us": 312.4269999999997,
+          "task_type": "AI_VECTOR_CORE",
+          "task_id": 689,
+          "overlap_ns_matmul_us": 0.0
+        },
+        {
+          "name": "momentum_easyasc_producer",
+          "stream": 59,
+          "start_us": 31654.351,
+          "duration_us": 344.5159999999996,
+          "task_type": "AI_VECTOR_CORE",
+          "task_id": 717,
+          "overlap_ns_matmul_us": 344.4939999999988
+        },
+        {
+          "name": "momentum_easyasc_producer",
+          "stream": 59,
+          "start_us": 32851.156,
+          "duration_us": 311.4449999999997,
+          "task_type": "AI_VECTOR_CORE",
+          "task_id": 745,
+          "overlap_ns_matmul_us": 311.4230000000025
+        }
+      ]
+    }
+  ],
+  "interpretation": "Temporal intersection does not establish hidden latency or free vector resources. CPU ranges may include excluded eviction in flight. CANN26.2 device events lack cat=kernel; hardware process/task metadata is used instead.",
+  "analyzer_sha256": "6a1bd9c4f5d6d7a31af4fe9a4453278740283d1f2017347468cfe817e85b505b"
+}

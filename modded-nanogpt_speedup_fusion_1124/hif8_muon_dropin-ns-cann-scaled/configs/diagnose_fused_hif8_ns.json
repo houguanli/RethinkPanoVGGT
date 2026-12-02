@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "momentum": {
+    "backend": "fused_hif8",
+    "gamma": 2.5,
+    "group_size": 128,
+    "quant_mode": "pertoken",
+    "m": 15.0,
+    "warmup_steps": 0
+  },
+  "ns": {
+    "backend": "native_fused"
+  },
+  "communication": {
+    "overlap_allgather_ns": false
+  },
+  "runtime": {
+    "fallback": "native",
+    "build_dir": null,
+    "log_fallbacks": true
+  },
+  "checkpoint": {
+    "allow_legacy_compressed": false
+  },
+  "master": {
+    "storage": "fp32"
+  },
+  "diagnostics": {
+    "enabled": true,
+    "max_steps": 10,
+    "output_dir": "runs/diagnose_fused_hif8_ns",
+    "save_on_error": true
+  }
+}

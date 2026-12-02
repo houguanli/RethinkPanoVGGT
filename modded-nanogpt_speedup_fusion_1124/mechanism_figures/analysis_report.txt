@@ -1,0 +1,35 @@
+Muon HiF8 mechanism probe analysis
+==================================
+Diagnostic steps: 10..1000 | sample points: 100
+Rank0 matrices seen: 18 | record rows: 3600
+Paired (step,tensor) comparisons: 1800
+Reference: one FP32 momentum and one gradient shared across both codecs; diagnostic runs on FP32 branch.
+A mechanism probe measures single-step perturbation, not independent HiF8 training trajectories.
+Long-term loss divergence requires separate full HiF8 training log comparison.
+Mean-by-tensor statistics are not independent-sample confidence intervals.
+
+Paired Companding wins:
+  momentum rel L2: 1800/1800
+  nesterov rel L2: 1800/1800
+  NS update rel L2: 1800/1800
+  NS update RMS diff: 1800/1800
+
+Stage-level averages (not causal identification):
+  1-100 momentum rel L2: HiF8=2.54654770e-02 Compand=9.41730357e-03 Compand/HiF8=0.370
+  1-100 NS update rel L2: HiF8=3.63859408e-01 Compand=1.87151796e-01 Compand/HiF8=0.514
+  101-375 momentum rel L2: HiF8=2.53927012e-02 Compand=9.52421521e-03 Compand/HiF8=0.375
+  101-375 NS update rel L2: HiF8=9.68832339e-02 Compand=4.21835034e-02 Compand/HiF8=0.435
+  376-700 momentum rel L2: HiF8=2.53788199e-02 Compand=9.54450614e-03 Compand/HiF8=0.376
+  376-700 NS update rel L2: HiF8=8.19980732e-02 Compand=3.54161029e-02 Compand/HiF8=0.432
+  701-1000 momentum rel L2: HiF8=2.53588834e-02 Compand=9.56211202e-03 Compand/HiF8=0.377
+  701-1000 NS update rel L2: HiF8=8.14258325e-02 Compand=3.51282333e-02 Compand/HiF8=0.431
+
+Mean absolute loss deviation per stage (%), based on shared steps:
+  HiF8 1-100: 0.597333% (n=100)
+  HiF8 101-375: 0.421177% (n=275)
+  HiF8 376-700: 0.166969% (n=325)
+  HiF8 701-1000: 0.103009% (n=300)
+  HiF8 + Companding 1-100: 0.205272% (n=100)
+  HiF8 + Companding 101-375: 0.109189% (n=275)
+  HiF8 + Companding 376-700: 0.068556% (n=325)
+  HiF8 + Companding 701-1000: 0.061155% (n=300)

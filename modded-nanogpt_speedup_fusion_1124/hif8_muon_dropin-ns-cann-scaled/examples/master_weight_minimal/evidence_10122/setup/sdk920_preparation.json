@@ -1,0 +1,33 @@
+{
+  "scope": "Pure official-payload extraction and private path setup; not NPU acceptance",
+  "sources_sha256": {
+    "/data/g84409744/hif8_master_diagnosis_10122/sdk_downloads/Ascend-cann-toolkit_9.2.0_linux-x86_64.run.part": "392abfe9d605b40ad1a4855e66f01eae5be6c3a898e27af086b737634371e775",
+    "/data/g84409744/hif8_master_diagnosis_10122/sdk_downloads/Ascend-cann-950-ops_9.2.0_linux-x86_64.run.part": "ef288ad94c15c54e5a6647197cf745ffd75f686b62ec0b8b678a8e03bd5834bf"
+  },
+  "sdk": "/data/g84409744/hif8_master_diagnosis_10122/sdk920",
+  "packages": {
+    "toolkit": [
+      "cann-npu-runtime",
+      "cann-opbase",
+      "cann-metadef",
+      "cann-ge-executor",
+      "cann-ge-compiler",
+      "cann-asc-devkit",
+      "cann-bisheng-compiler",
+      "cann-acl-extend",
+      "cann-ncs",
+      "cann-hcomm",
+      "cann-oam-tools",
+      "cann-asc-tools",
+      "cann-graph-autofusion",
+      "cann-tbe-tik"
+    ],
+    "ops": [
+      "cann-950-ops-nn",
+      "cann-950-ops-math",
+      "cann-950-ops-legacy",
+      "cann-hccl"
+    ]
+  },
+  "env_sha256": "2354308204324ea4e25294377bad17b460c119def88b7aaf6549292ad30f47ee"
+}

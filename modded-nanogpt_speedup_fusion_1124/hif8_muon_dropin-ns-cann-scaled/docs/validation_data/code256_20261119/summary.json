@@ -1,0 +1,274 @@
+{
+  "scope": "complete local momentum producer only; no NS/HCCL/backward/loss/A5 runtime acceptance",
+  "physical_card": 6,
+  "gamma": 3,
+  "m": 224,
+  "beta": 0.95,
+  "accepted": [
+    "full_m224_g128_n125829120_card6_a1",
+    "full_m224_g128_precision500_card6_a1",
+    "full_m224_g128_timing_card6_a1",
+    "full_m224_g512_n125829120_card6_a1"
+  ],
+  "rejected": [
+    "full_m224_g128_more_card6_a1",
+    "full_m224_g128_more_card6_a2",
+    "full_m224_g128_more_card6_a3",
+    "full_m224_g128_more_card6_a4"
+  ],
+  "timing": [
+    {
+      "numel": 125829120,
+      "group_size": 128,
+      "arm": "native_code256_eager_momentum",
+      "count": 93,
+      "event_mean_ms": 7.968833846430624,
+      "event_median_ms": 7.936349868774414,
+      "host_wall_mean_ms": 8.031559408602151,
+      "source": "full_m224_g128_n125829120_card6_a1/result.json"
+    },
+    {
+      "numel": 125829120,
+      "group_size": 128,
+      "arm": "split_fused_code256_eager_momentum_cached_codec",
+      "count": 93,
+      "event_mean_ms": 5.331910646089944,
+      "event_median_ms": 5.296257019042969,
+      "host_wall_mean_ms": 5.423724956989248,
+      "source": "full_m224_g128_n125829120_card6_a1/result.json"
+    },
+    {
+      "numel": 125829120,
+      "group_size": 128,
+      "arm": "full_fused_code256_including_torch_scale_root",
+      "count": 93,
+      "event_mean_ms": 0.8840491681970576,
+      "event_median_ms": 0.8417029976844788,
+      "host_wall_mean_ms": 0.980779182795699,
+      "source": "full_m224_g128_n125829120_card6_a1/result.json"
+    },
+    {
+      "numel": 125829120,
+      "group_size": 128,
+      "arm": "legacy_cube_lut_full_fusion_different_decoder",
+      "count": 93,
+      "event_mean_ms": 0.9057848921386144,
+      "event_median_ms": 0.8979529738426208,
+      "host_wall_mean_ms": 0.9585332365591398,
+      "source": "full_m224_g128_n125829120_card6_a1/result.json"
+    },
+    {
+      "numel": 125829120,
+      "group_size": 128,
+      "arm": "fp32_full_momentum_fusion",
+      "count": 93,
+      "event_mean_ms": 1.2981137652550974,
+      "event_median_ms": 1.290263056755066,
+      "host_wall_mean_ms": 1.3687782365591397,
+      "source": "full_m224_g128_n125829120_card6_a1/result.json"
+    },
+    {
+      "numel": 65536,
+      "group_size": 128,
+      "arm": "native_code256_eager_momentum",
+      "count": 93,
+      "event_mean_ms": 0.109288784805485,
+      "event_median_ms": 0.09375700354576111,
+      "host_wall_mean_ms": 0.14432097849462366,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 65536,
+      "group_size": 128,
+      "arm": "split_fused_code256_eager_momentum_cached_codec",
+      "count": 93,
+      "event_mean_ms": 0.11871430133619616,
+      "event_median_ms": 0.12613800168037415,
+      "host_wall_mean_ms": 0.15653181720430107,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 65536,
+      "group_size": 128,
+      "arm": "full_fused_code256_including_torch_scale_root",
+      "count": 93,
+      "event_mean_ms": 0.03451230108577718,
+      "event_median_ms": 0.03573700040578842,
+      "host_wall_mean_ms": 0.0681809247311828,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 65536,
+      "group_size": 128,
+      "arm": "legacy_cube_lut_full_fusion_different_decoder",
+      "count": 93,
+      "event_mean_ms": 0.0284448603308329,
+      "event_median_ms": 0.02907400019466877,
+      "host_wall_mean_ms": 0.05852913978494624,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 65536,
+      "group_size": 128,
+      "arm": "fp32_full_momentum_fusion",
+      "count": 93,
+      "event_mean_ms": 0.017033182775541656,
+      "event_median_ms": 0.01800999976694584,
+      "host_wall_mean_ms": 0.04891256989247311,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 1048576,
+      "group_size": 128,
+      "arm": "native_code256_eager_momentum",
+      "count": 93,
+      "event_mean_ms": 0.09757733312986229,
+      "event_median_ms": 0.07958099991083145,
+      "host_wall_mean_ms": 0.1612681505376344,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 1048576,
+      "group_size": 128,
+      "arm": "split_fused_code256_eager_momentum_cached_codec",
+      "count": 93,
+      "event_mean_ms": 0.12517768809551832,
+      "event_median_ms": 0.11272700130939484,
+      "host_wall_mean_ms": 0.18138379569892474,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 1048576,
+      "group_size": 128,
+      "arm": "full_fused_code256_including_torch_scale_root",
+      "count": 93,
+      "event_mean_ms": 0.04143955915044712,
+      "event_median_ms": 0.04093800112605095,
+      "host_wall_mean_ms": 0.0671051935483871,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 1048576,
+      "group_size": 128,
+      "arm": "legacy_cube_lut_full_fusion_different_decoder",
+      "count": 93,
+      "event_mean_ms": 0.0726844945381726,
+      "event_median_ms": 0.036566998809576035,
+      "host_wall_mean_ms": 0.09737862365591399,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 1048576,
+      "group_size": 128,
+      "arm": "fp32_full_momentum_fusion",
+      "count": 93,
+      "event_mean_ms": 0.03542156970148446,
+      "event_median_ms": 0.02844100072979927,
+      "host_wall_mean_ms": 0.07904239784946236,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 62914560,
+      "group_size": 128,
+      "arm": "native_code256_eager_momentum",
+      "count": 93,
+      "event_mean_ms": 3.9451894401222147,
+      "event_median_ms": 3.9447999000549316,
+      "host_wall_mean_ms": 3.9891797741935484,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 62914560,
+      "group_size": 128,
+      "arm": "split_fused_code256_eager_momentum_cached_codec",
+      "count": 93,
+      "event_mean_ms": 2.609969790263843,
+      "event_median_ms": 2.608630895614624,
+      "host_wall_mean_ms": 2.64933011827957,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 62914560,
+      "group_size": 128,
+      "arm": "full_fused_code256_including_torch_scale_root",
+      "count": 93,
+      "event_mean_ms": 0.4415416134301053,
+      "event_median_ms": 0.4397439956665039,
+      "host_wall_mean_ms": 0.4744545376344086,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 62914560,
+      "group_size": 128,
+      "arm": "legacy_cube_lut_full_fusion_different_decoder",
+      "count": 93,
+      "event_mean_ms": 0.46432210841486526,
+      "event_median_ms": 0.4635320007801056,
+      "host_wall_mean_ms": 0.497275064516129,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 62914560,
+      "group_size": 128,
+      "arm": "fp32_full_momentum_fusion",
+      "count": 93,
+      "event_mean_ms": 0.6575103036818967,
+      "event_median_ms": 0.6573100090026855,
+      "host_wall_mean_ms": 0.6904397204301075,
+      "source": "full_m224_g128_timing_card6_a1/result.json"
+    },
+    {
+      "numel": 125829120,
+      "group_size": 512,
+      "arm": "native_code256_eager_momentum",
+      "count": 93,
+      "event_mean_ms": 7.892637447644305,
+      "event_median_ms": 7.890809059143066,
+      "host_wall_mean_ms": 7.930158838709677,
+      "source": "full_m224_g512_n125829120_card6_a1/result.json"
+    },
+    {
+      "numel": 125829120,
+      "group_size": 512,
+      "arm": "split_fused_code256_eager_momentum_cached_codec",
+      "count": 93,
+      "event_mean_ms": 4.816309498202416,
+      "event_median_ms": 4.806437969207764,
+      "host_wall_mean_ms": 4.864824494623655,
+      "source": "full_m224_g512_n125829120_card6_a1/result.json"
+    },
+    {
+      "numel": 125829120,
+      "group_size": 512,
+      "arm": "full_fused_code256_including_torch_scale_root",
+      "count": 93,
+      "event_mean_ms": 0.8032330434809448,
+      "event_median_ms": 0.794838011264801,
+      "host_wall_mean_ms": 0.8371244086021505,
+      "source": "full_m224_g512_n125829120_card6_a1/result.json"
+    },
+    {
+      "numel": 125829120,
+      "group_size": 512,
+      "arm": "legacy_cube_lut_full_fusion_different_decoder",
+      "count": 93,
+      "event_mean_ms": 0.879429841554293,
+      "event_median_ms": 0.8750889897346497,
+      "host_wall_mean_ms": 0.9087669677419354,
+      "source": "full_m224_g512_n125829120_card6_a1/result.json"
+    },
+    {
+      "numel": 125829120,
+      "group_size": 512,
+      "arm": "fp32_full_momentum_fusion",
+      "count": 93,
+      "event_mean_ms": 1.2911361750736032,
+      "event_median_ms": 1.2685250043869019,
+      "host_wall_mean_ms": 1.3473190107526882,
+      "source": "full_m224_g512_n125829120_card6_a1/result.json"
+    }
+  ],
+  "continuous_checks": 26,
+  "flushes": 5255,
+  "calls": 5255
+}

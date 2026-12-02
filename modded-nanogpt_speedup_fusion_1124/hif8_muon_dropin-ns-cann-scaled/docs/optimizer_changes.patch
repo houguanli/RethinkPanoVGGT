@@ -1,0 +1,776 @@
+--- a/moun_companding_complete.py
++++ b/moun_companding_complete.py
+@@ -19,45 +19,22 @@
+ 
+ import os
+ 
+-from .hif8_optimizer_state_companding import (
+-    quantize_hif8_momentum,
+-    dequantize_hif8_momentum,
+-)
++from hif8_muon_dropin import MuonRuntime, OptimizerStateMixin
++from hif8_muon_dropin.checkpoint import synchronize_replica_momentum
++from hif8_muon_dropin.pipeline import allgather_ns_pipeline, momentum_bucket_pipeline
++from hif8_muon_dropin.pangu_ns import zeropower_via_newtonschulz5 as _pangu_ns
++
++
++def _muon_local_device(optimizer):
++    for group in optimizer.param_groups:
++        for parameter in group["params"]:
++            return to_local_if_dtensor(parameter).device
++    return torch.device("cpu")
+ 
+ # copy from https://github.com/KellerJordan/Muon/tree/master
+-def zeropower_via_newtonschulz5(G, steps):
+-    """
+-    Matrix orthogonalization using Newton-Schulz iteration (matrix zeroth power).
+-    Derived from optimized iterative coefficients for numerical stability and convergence.
+-
+-    Args:
+-        G: Input matrix/tensor to orthogonalize
+-        steps: Number of Newton-Schulz iteration steps to run
+-
+-    Returns:
+-        Orthogonalized tensor with the same shape as input
+-    """
+-    X = G
+-    if G.size(-2) > G.size(-1):
+-        X = X.mT
+-
+-    X = X / (torch.norm(X, dim=[-2, -1], keepdim=True) + 1e-7)
+-
+-    coeffs = [
+-        (4.0848, -6.8946, 2.9270),
+-        (3.9505, -6.3029, 2.6377),
+-        (3.7418, -5.5913, 2.3037),
+-        (2.8769, -3.1427, 1.2046),
+-        (2.8366, -3.0525, 1.2012),
+-    ]
+-    for a, b, c in coeffs[:steps]:
+-        A = X @ X.mT
+-        B = b * A + c * A @ A
+-        X = a * X + B @ X
+-
+-    if G.size(-2) > G.size(-1):
+-        X = X.mT
+-    return X
++def zeropower_via_newtonschulz5(G, steps, scaled_add_matmul=None):
++    """Original two-argument NS, or the supplied PanGu scaled-add path."""
++    return _pangu_ns(G, steps, scaled_add_matmul)
+ 
+ 
+ class MuonDistMeta:
+@@ -114,7 +91,7 @@
+         self.async_op = async_op
+ 
+ 
+-class Muon(torch.optim.Optimizer):
++class Muon(OptimizerStateMixin, torch.optim.Optimizer):
+     """
+     Muon - MomentUm Orthogonalized by Newton-schulz
+     Muon internally runs standard SGD-momentum, and then performs an orthogonalization post-
+@@ -138,36 +115,17 @@
+         self.dist_metas = None
+         self.gbuf_bucket_boundary_map = None
+         self.virtual_allocator = virtual_allocator
+-
+-        # ============================================================
+-        # HiF8 Muon persistent-state quantization
+-        # 不改变 gradient / momentum / Nesterov 的计算 dtype。
+-        # ============================================================
+-
+-        def _env_flag(name: str, default: str = "0") -> bool:
+-            return os.getenv(name, default).strip().lower() in (
+-                "1", "true", "yes", "on"
+-            )
+-
+-
+-        self.use_hif8_muon_state = _env_flag(
+-            "HIF8_MUON_STATE",
+-            "0",
+-        )
+-
+-        self.hif8_muon_group_size = int(
+-            os.getenv(
+-                "HIF8_MUON_GROUP_SIZE",
+-                "32",
+-            )
+-        )
+-
+-        self.hif8_muon_warmup_steps = int(
+-            os.getenv(
+-                "HIF8_MUON_WARMUP_STEPS",
+-                "0",
+-            )
+-        )
++        self._hif8_runtime = MuonRuntime(ns_reference=zeropower_via_newtonschulz5)
++        self.use_hif8_muon_state = self._hif8_runtime.compressed
++        self.hif8_muon_group_size = self._hif8_runtime.config["momentum"]["group_size"]
++        self.hif8_muon_warmup_steps = self._hif8_runtime.config["momentum"]["warmup_steps"]
++        if self.use_hif8_muon_state and virtual_allocator is not None:
++            raise ValueError("compressed momentum does not support virtual_allocator")
++        if self._hif8_runtime.config["communication"]["overlap_allgather_ns"]:
++            raise ValueError("overlap_allgather_ns applies only to FsdpMuon all_gather with TP=1")
++        if self._hif8_runtime.config["communication"]["overlap_momentum"] and virtual_allocator is not None:
++            raise ValueError("momentum overlap does not support virtual_allocator")
++        self._hif8_setup_diagnostics()
+ 
+     def enable_distributed_mode(self, tp_group, dist_metas, gbuf_bucket_boundary_map):
+         """Initialize Muon parallel info"""
+@@ -176,399 +134,31 @@
+         self.dist_metas = dist_metas
+         self.gbuf_bucket_boundary_map = gbuf_bucket_boundary_map
+ 
+-    def _update_muon_momentum(
+-        self,
+-    ) -> Dict[
+-        Tuple[int, int],
+-        Dict[torch.nn.Parameter, torch.Tensor]
+-    ]:
+-        """
+-        Build Muon Newton-Schulz inputs locally.
+-
+-        HiF8 mode ONLY changes persistent momentum storage:
+-
+-            baseline:
+-                muon_buffer
+-
+-            HiF8:
+-                muon_buffer_q
+-                muon_buffer_scale
+-
+-        Momentum / Nesterov arithmetic keeps the original Muon dtype.
+-        """
+-
+-        # ============================================================
+-        # 原版逻辑：distributed / non-distributed
+-        # ============================================================
+-        if self.distributed_mode:
+-            gbuf_bucket_p_ns_map = {
+-                key: {}
+-                for key in self.gbuf_bucket_boundary_map.keys()
+-            }
+-        else:
+-            gbuf_bucket_p_ns_map = {
+-                "Full": {}
+-            }
+-
+-        # ============================================================
+-        # Parameter groups
+-        # ============================================================
+-        for group in self.param_groups:
+-
++    def _update_muon_momentum(self):
++        """Preserve bucket routing; delegate only local momentum/NS-input work."""
++        outputs = ({key: {} for key in self.gbuf_bucket_boundary_map}
++                   if self.distributed_mode else {"Full": {}})
++        for group_index, group in enumerate(self.param_groups):
+             if not group.get("use_muon", False):
+                 continue
+-
+-            # --------------------------------------------------------
+-            # 直接使用原版已有的 optimizer-group step。
+-            #
+-            # 不再额外维护 self._hif8_muon_step。
+-            # --------------------------------------------------------
+             step = group.get("step", 0) + 1
+             group["step"] = step
+-
+-            momentum = group["momentum"]
+-            params = group["params"]
+-
+-            for p in params:
+-
+-                g = p.grad
+-
+-                if g is None:
+-                    raise ValueError(
+-                        "Gradient cannot be None"
+-                    )
+-
+-                if not (
+-                    self.distributed_mode
+-                    or g.dim() >= 2
+-                ):
+-                    raise ValueError(
+-                        "In non-distributed mode, "
+-                        "gradient must have dimension >= 2"
+-                    )
+-
+-                state = self.state[p]
+-
+-                in_hif8_warmup = (
+-                    self.use_hif8_muon_state
+-                    and step <= self.hif8_muon_warmup_steps
+-                )
+-
+-                # ====================================================
+-                # Case 1
+-                #
+-                # HiF8 开启，但还处于 warmup。
+-                # ====================================================
+-                if in_hif8_warmup:
+-
+-                    if self.virtual_allocator is not None:
+-                        raise RuntimeError(
+-                            "HiF8 Muon state currently does not support "
+-                            "virtual_allocator."
+-                        )
+-
+-                    # -----------------------------------------------
+-                    # 完全保持 baseline：
+-                    #
+-                    # state dtype = g.dtype
+-                    # -----------------------------------------------
+-                    if "muon_buffer" not in state:
+-                        state["muon_buffer"] = torch.zeros_like(g)
+-
+-                    buf = state["muon_buffer"]
+-
+-                    # -----------------------------------------------
+-                    # 完全保持 baseline momentum
+-                    # -----------------------------------------------
+-                    buf.mul_(momentum).add_(g)
+-
+-                    # -----------------------------------------------
+-                    # 完全保持 baseline Nesterov
+-                    # -----------------------------------------------
+-                    g_for_ns = (
+-                        g.add(buf, alpha=momentum)
+-                        if group["nesterov"]
+-                        else buf
+-                    )
+-
+-                    # baseline 本来就是这里转 BF16
+-                    ns_input = g_for_ns.bfloat16()
+-
+-                    # -----------------------------------------------
+-                    # 最后一个 warmup step 完成后：
+-                    #
+-                    # baseline muon_buffer
+-                    #          ↓
+-                    # HiF8 q + scale
+-                    # -----------------------------------------------
+-                    if step == self.hif8_muon_warmup_steps:
+-                        
+-                        # ============================================================
+-                        # DEBUG: 只选一个较大的 Muon tensor 保存 baseline shadow
+-                        #
+-                        # shadow 此时是量化前真正的 baseline momentum B_t。
+-                        # 它以后只用于比较，不参与真实训练。
+-                        # ============================================================
+-                        if (
+-                            not hasattr(self, "_hif8_shadow_param")
+-                            and p.numel() >= 1_000_000
+-                        ):
+-                            self._hif8_shadow_param = p
+-                            self._hif8_shadow_buf = buf.detach().clone()
+-                    
+-                            print(
+-                                "[HIF8 SHADOW INIT]",
+-                                f"step={step}",
+-                                f"shape={tuple(buf.shape)}",
+-                                f"numel={buf.numel()}",
+-                                f"dtype={buf.dtype}",
+-                                flush=True,
+-                            )
+-                        
+-                        q, scale = quantize_hif8_momentum(
+-                            buf,
+-                            group_size=self.hif8_muon_group_size,
+-                        )
+-
+-                        state["muon_buffer_q"] = q
+-                        state["muon_buffer_scale"] = scale
+-
+-                        # 下一 step 不再长期保存原始 buffer
+-                        del state["muon_buffer"]
+-
+-                # ====================================================
+-                # Case 2
+-                #
+-                # HiF8 steady state
+-                #
+-                # persistent:
+-                #     q + scale
+-                #
+-                # compute:
+-                #     仍恢复成 baseline dtype 后，
+-                #     按原始 Muon 做 momentum / Nesterov。
+-                # ====================================================
+-                elif self.use_hif8_muon_state:
+-
+-                    if self.virtual_allocator is not None:
+-                        raise RuntimeError(
+-                            "HiF8 Muon state currently does not support "
+-                            "virtual_allocator."
+-                        )
+-
+-                    # -----------------------------------------------
+-                    # warmup_steps == 0 的情况
+-                    #
+-                    # 原版第一次 state 是 zeros_like(g)
+-                    # 所以这里也必须从同样的 zero state 开始。
+-                    # -----------------------------------------------
+-                    if "muon_buffer_q" not in state:
+-
+-                        init_buf = torch.zeros_like(g)
+-
+-                        q, scale = quantize_hif8_momentum(
+-                            init_buf,
+-                            group_size=self.hif8_muon_group_size,
+-                        )
+-
+-                        state["muon_buffer_q"] = q
+-                        state["muon_buffer_scale"] = scale
+-
+-                        del init_buf
+-
+-                    # -----------------------------------------------
+-                    # persistent HiF8 state
+-                    #         ↓
+-                    # reconstructed momentum
+-                    # -----------------------------------------------
+-                    buf = dequantize_hif8_momentum(
+-                        state["muon_buffer_q"],
+-                        state["muon_buffer_scale"],
+-                        g.shape,
+-                    )
+-
+-                    # =================================================
+-                    # 只允许“state storage”发生变化。
+-                    # =================================================
+-                    if buf.dtype != g.dtype:
+-                        buf = buf.to(dtype=g.dtype)
+-
+-                    buf.mul_(momentum).add_(g)
+-
+-                    # ============================================================
+-                    # DEBUG: 跟踪一个 tensor 的 HiF8 momentum drift
+-                    # ============================================================
+-                    if (
+-                        hasattr(self, "_hif8_shadow_param")
+-                        and p is self._hif8_shadow_param
+-                    ):
+-                    
+-                        # --------------------------------------------------------
+-                        # shadow 永远按原版 baseline Muon 更新：
+-                        #
+-                        # B_t = momentum * B_{t-1} + g_t
+-                        #
+-                        # 不 quantize，不 dequantize。
+-                        # --------------------------------------------------------
+-                        shadow = self._hif8_shadow_buf
+-                        shadow.mul_(momentum).add_(g)
+-                    
+-                        ref = shadow.float()
+-                        cur = buf.float()
+-                    
+-                        diff = cur - ref
+-                    
+-                        rel_l2 = (
+-                            diff.norm()
+-                            / (ref.norm() + 1e-12)
+-                        )
+-                    
+-                        norm_ratio = (
+-                            cur.norm()
+-                            / (ref.norm() + 1e-12)
+-                        )
+-                    
+-                        cosine = torch.nn.functional.cosine_similarity(
+-                            cur.reshape(-1),
+-                            ref.reshape(-1),
+-                            dim=0,
+-                        )
+-                    
+-                        radial_bias = (
+-                            (diff * ref).sum()
+-                            / (ref.square().sum() + 1e-12)
+-                        )
+-                    
+-                            
+-                    g_for_ns = (
+-                        g.add(buf, alpha=momentum)
+-                        if group["nesterov"]
+-                        else buf
+-                    )
+-
+-                    # ============================================================
+-                    # DEBUG: 比较真正进入 Newton-Schulz 之前的 Nesterov input
+-                    # ============================================================
+-                    if (
+-                        hasattr(self, "_hif8_shadow_param")
+-                        and p is self._hif8_shadow_param
+-                    ):
+-                    
+-                        shadow = self._hif8_shadow_buf
+-                    
+-                        # baseline 对应的 Nesterov input
+-                        shadow_g_for_ns = (
+-                            g.add(shadow, alpha=momentum)
+-                            if group["nesterov"]
+-                            else shadow
+-                        )
+-                    
+-                        cur_ns = g_for_ns.float()
+-                        ref_ns = shadow_g_for_ns.float()
+-                    
+-                        ns_diff = cur_ns - ref_ns
+-                    
+-                        ns_rel_l2 = (
+-                            ns_diff.norm()
+-                            / (ref_ns.norm() + 1e-12)
+-                        )
+-                    
+-                        ns_cosine = torch.nn.functional.cosine_similarity(
+-                            cur_ns.reshape(-1),
+-                            ref_ns.reshape(-1),
+-                            dim=0,
+-                        )
+-                    
+-                        if (
+-                            step <= self.hif8_muon_warmup_steps + 10
+-                            or step % 50 == 0
+-                        ):
+-                            print(
+-                                "[HIF8 NS DRIFT]",
+-                                f"step={step}",
+-                                f"rel_l2={ns_rel_l2.item():.8e}",
+-                                f"cosine={ns_cosine.item():.8e}",
+-                                flush=True,
+-                            )
+-
+-                    ns_input = g_for_ns.bfloat16()
+-
+-                    # -----------------------------------------------
+-                    # 只把 UPDATED momentum state 压回 HiF8
+-                    #
+-                    # NS input 不量化
+-                    # gradient 不量化
+-                    # parameter 不量化
+-                    # -----------------------------------------------
+-                    new_q, new_scale = quantize_hif8_momentum(
+-                        buf,
+-                        group_size=self.hif8_muon_group_size,
+-                    )
+-
+-                    # group_size 固定，因此 shape 固定
+-                    state["muon_buffer_q"].copy_(new_q)
+-                    state["muon_buffer_scale"].copy_(new_scale)
+-
+-                    # 当前 FP state 只是计算 temporary
+-                    del buf
+-                    del g_for_ns
+-                    del new_q
+-                    del new_scale
+-
+-                # ====================================================
+-                # Case 3
+-                #
+-                # HiF8 完全关闭。
+-                #
+-                # ====================================================
+-                else:
+-
+-                    if "muon_buffer" not in state:
+-
+-                        if self.virtual_allocator is not None:
+-                            state["muon_buffer"] = (
+-                                self.virtual_allocator.create(g)
+-                            )
+-                        else:
+-                            state["muon_buffer"] = (
+-                                torch.zeros_like(g)
+-                            )
+-
+-                    buf = state["muon_buffer"]
+-
+-                    buf.mul_(momentum).add_(g)
+-
+-                    g_for_ns = (
+-                        g.add(buf, alpha=momentum)
+-                        if group["nesterov"]
+-                        else buf
+-                    )
+-
+-                    ns_input = g_for_ns.bfloat16()
+-
+-                # ====================================================
+-                # 以下全部原版逻辑，一个字都不要改变
+-                # ====================================================
++            for parameter_index, parameter in enumerate(group["params"]):
++                gradient = parameter.grad
++                if gradient is None:
++                    raise ValueError("Gradient cannot be None")
++                if not (self.distributed_mode or gradient.dim() >= 2):
++                    raise ValueError("In non-distributed mode, gradient must have dimension >= 2")
++                ns_input = self._hif8_runtime.prepare_momentum(
++                    self.state[parameter], gradient, beta=group["momentum"],
++                    nesterov=group["nesterov"], step=step, allocator=self.virtual_allocator,
++                    context={"optimizer": "Muon", "group": group_index, "parameter": parameter_index})
+                 key = "Full"
+-
+                 if self.distributed_mode:
+-
+-                    meta = self.dist_metas[p]
+-
+-                    gbuf_idx = meta.gbuf_index
+-                    bucket_idx = meta.bucket_index
+-
+-                    key = (
+-                        gbuf_idx,
+-                        bucket_idx,
+-                    )
+-
+-                if key not in gbuf_bucket_p_ns_map:
+-                    gbuf_bucket_p_ns_map[key] = {}
+-
+-                gbuf_bucket_p_ns_map[key][p] = ns_input
+-
+-        return gbuf_bucket_p_ns_map
++                    meta = self.dist_metas[parameter]
++                    key = (meta.gbuf_index, meta.bucket_index)
++                outputs.setdefault(key, {})[parameter] = ns_input
++        return outputs
+  
+ 
+     def _prepare_comm_context(self, buffer_key: Tuple[int, int],
+@@ -593,7 +183,7 @@
+         """Launch async AllGather communication."""
+         bucket_boundary_infos = ctx.bucket_boundary_infos
+         dtype = torch.bfloat16
+-        device = torch.cuda.current_device()
++        device = _muon_local_device(self)
+ 
+         # Prepare tensor
+         total_bucket_numel = bucket_boundary_infos['total_bucket_numel']
+@@ -621,7 +211,7 @@
+ 
+         bucket_boundary_infos = ctx.bucket_boundary_infos
+         dtype = torch.bfloat16
+-        device = torch.cuda.current_device()
++        device = _muon_local_device(self)
+ 
+         # Prepare input/output tensor from boundary parameters
+         cur_rank_in_dp = torch.distributed.get_rank(bucket_boundary_infos['gbuf_bucket_dp_group'])
+@@ -743,10 +333,10 @@
+ 
+                 # Newton-Schulz update
+                 if len(ns_input.shape) == 3 and ns_input.shape[1] == 1:
+-                    update = zeropower_via_newtonschulz5(ns_input.squeeze(1), steps=ns_steps).unsqueeze(1)
++                    update = self._hif8_runtime.newton_schulz(ns_input.squeeze(1), steps=ns_steps).unsqueeze(1)
+                     adjusted_lr = adjust_lr_wd_for_muon_conv(lr, matched_adamw_rms, ns_input.shape)
+                 else:
+-                    update = zeropower_via_newtonschulz5(ns_input, steps=ns_steps)
++                    update = self._hif8_runtime.newton_schulz(ns_input, steps=ns_steps)
+                     adjusted_lr = adjust_lr_wd_for_muon(lr, matched_adamw_rms, ns_input.shape)
+ 
+                 if ns_shape is not None:
+@@ -805,6 +395,8 @@
+ 
+     def step(self) -> None:
+         """Perform one optimization step with async communication pipeline."""
++        if self._hif8_runtime.config["communication"]["overlap_momentum"]:
++            return momentum_bucket_pipeline(self)
+         # Step 1: Build Muon NS inputs locally
+         gbuf_bucket_p_ns_map = self._update_muon_momentum()
+ 
+@@ -878,7 +470,7 @@
+             self.virtual_allocator.print_swap_size(self.print_swap_flag)
+ 
+ 
+-class FsdpMuon(torch.optim.Optimizer):
++class FsdpMuon(OptimizerStateMixin, torch.optim.Optimizer):
+     """
+     Muon - MomentUm Orthogonalized by Newton-schulz
+     Optimized: Batched LR synchronization to remove broadcast latency loop.
+@@ -894,6 +486,7 @@
+                         adamw_betas=adamw_betas, adamw_eps=adamw_eps)
+         super().__init__(param_groups, defaults)
+         self.mode = mode
++        self._hif8_runtime = MuonRuntime(ns_reference=zeropower_via_newtonschulz5)
+         self.dp_group = data_parallel_group
+         self.tp_group = tp_group
+         self.dp_size = self.dp_group.size()
+@@ -916,6 +509,13 @@
+ 
+         log_single_rank(logging.INFO,
+             f"The communication strategy of the FsdpMuon optimizer is {self.comm_strategy}", rank=0)
++
++        if self._hif8_runtime.config["communication"]["overlap_allgather_ns"]:
++            if self.comm_strategy != "all_gather" or dist.get_world_size(self.tp_group) != 1:
++                raise ValueError("overlap_allgather_ns requires FsdpMuon all_gather and TP=1")
++        if self._hif8_runtime.config["communication"]["overlap_momentum"]:
++            raise ValueError("overlap_momentum currently applies only to plain Muon")
++        self._hif8_setup_diagnostics()
+ 
+     def _init_mixed_groups(self):
+         import pangu.distributed.parallel_state as pangu_ps
+@@ -1017,49 +617,39 @@
+                     return True
+         return False
+ 
+-    def _update_muon_momentum(self) -> Dict[int, Dict[torch.nn.Parameter, torch.Tensor]]:
++    def _update_muon_momentum(self):
++        """Keep HSDP ownership and FSDP routing; compress only local state."""
+         un_shard_group_p_ns_map = defaultdict(dict)
+         fsdp_group_p_ns_map = defaultdict(dict)
+         for group_key, group in enumerate(self.param_groups):
+             if not group.get("use_muon", False):
+                 continue
+-            step = group.get('step', 0) + 1
+-            group['step'] = step
+-            momentum = group['momentum']
++            step = group.get("step", 0) + 1
++            group["step"] = step
+             params = group["params"]
+-
+-            # Distribute params across replicate group for HSDP optimization
+             if self.replicate_size > 1:
+-                # Filter to only process params assigned to current rank
+                 assignment = self.replicate_param_assignment[group_key]
+                 params = [p for p in params if assignment.get(p, -1) == self.replicate_rank]
+-
+-            for p in params:
+-                g = p.grad
+-                if g is None:
++            for parameter_index, p in enumerate(params):
++                if p.grad is None:
+                     continue
+-                state = self.state[p]
+-                if "muon_buffer" not in state:
+-                    state["muon_buffer"] = torch.zeros_like(g)
+-                buf = state["muon_buffer"]
+-                buf.mul_(momentum).add_(g)
+-                g = g.add(buf, alpha=momentum) if group['nesterov'] else buf
+-                ns_input = g.bfloat16()
++                ns_input = self._hif8_runtime.prepare_momentum(
++                    self.state[p], p.grad, beta=group["momentum"], nesterov=group["nesterov"], step=step,
++                    context={"optimizer": "FsdpMuon", "group": group_key, "parameter": parameter_index})
+                 ns_input = to_local_if_dtensor(ns_input)
+                 is_sharded = self.is_dim0_sharded_by_dp(p, self.dp_group)
+-                not_allgather = getattr(p, 'not_allgather', False)
++                not_allgather = getattr(p, "not_allgather", False)
+                 if not is_sharded or not_allgather:
+                     un_shard_group_p_ns_map[group_key][p] = ns_input
+                 else:
+                     fsdp_group_p_ns_map[group_key][p] = ns_input
+-
+         return un_shard_group_p_ns_map, fsdp_group_p_ns_map
+ 
+     def _sync_lrs_batched(self, group_params, p_update_map, p_rank_map, comm_group):
+         """
+         Synchronize Adjusted LRs using a batched AllReduce (SUM).
+         """
+-        device = torch.cuda.current_device()
++        device = _muon_local_device(self)
+         target_params = [p for p in group_params if p in p_rank_map]
+ 
+         if not target_params:
+@@ -1107,7 +697,7 @@
+         if self.replicate_size <= 1:
+             return
+ 
+-        device = torch.cuda.current_device()
++        device = _muon_local_device(self)
+         ALIGNMENT = 512  # bytes
+ 
+         for group_key, group in enumerate(self.param_groups):
+@@ -1215,10 +805,14 @@
+         Args:
+             is_muon: True for muon state (muon_buffer), False for adamw state (adamw_exp_avg, adamw_exp_avg_sq)
+         """
++        if is_muon and self._hif8_runtime.compressed:
++            if self.replicate_size > 1:
++                synchronize_replica_momentum(self)
++            return
+         if self.replicate_size <= 1:
+             return
+ 
+-        device = torch.cuda.current_device()
++        device = _muon_local_device(self)
+         ALIGNMENT = 512  # bytes
+ 
+         # State keys for each type
+@@ -1511,6 +1105,8 @@
+         2. Selectively compute Newton-Schulz for assigned batches only
+         3. Use broad_cast to aggregate updates and apply to parameters
+         """
++        if self._hif8_runtime.config["communication"]["overlap_allgather_ns"]:
++            return allgather_ns_pipeline(self, param_batches, dp_groups, group_key)
+         num_batches = len(param_batches)
+         if num_batches == 0:
+             return
+@@ -1569,7 +1165,7 @@
+     def _launch_muon_allgather_comm(self, group_inputs, dp_groups, async_op=False):
+         """Allgather ns_inputs by Batch"""
+         dtype = torch.bfloat16
+-        device = torch.cuda.current_device()
++        device = _muon_local_device(self)
+         ns_full_tensor = {}
+         param_gather_handles = []
+         cur_rank_in_dp = torch.distributed.get_rank(self.dp_group)
+@@ -1625,7 +1221,7 @@
+         weight_decay = group["weight_decay"]
+         ns_steps = group["ns_steps"]
+         matched_adamw_rms = group["matched_adamw_rms"]
+-        device = torch.cuda.current_device()
++        device = _muon_local_device(self)
+ 
+         # Determine if we need to compute local slices for sharded parameters
+         cur_rank_in_dp = torch.distributed.get_rank(self.dp_group) if not no_shard else None
+@@ -1732,7 +1328,7 @@
+             merged_input = torch.cat(ns_inputs_list, dim=0)  # (N*A, B, C)
+ 
+             # 2. Batch Newton-Schulz
+-            merged_update = zeropower_via_newtonschulz5(merged_input, steps=ns_steps)
++            merged_update = self._hif8_runtime.newton_schulz(merged_input, steps=ns_steps)
+ 
+             # 3. Split and apply results
+             for i, (p, _, origin_shape, is_conv, pre_ns_shape) in enumerate(param_list):
+@@ -1817,7 +1413,7 @@
+         group = self.param_groups[group_key]
+         lr = group["lr"]
+         weight_decay = group["weight_decay"]
+-        device = torch.cuda.current_device()
++        device = _muon_local_device(self)
+ 
+         # Collect all unique parameters across all batches
+         all_params = list((p for batch_dict in param_batches for p in batch_dict))
+@@ -1930,7 +1526,7 @@
+     def _launch_muon_all_to_all_comm(self, group_inputs, group_key, async_op=False):
+         """Delegating Fwd communication and preprocessing entirely to a dedicated communication stream."""
+         dtype = torch.bfloat16
+-        device = torch.cuda.current_device()
++        device = _muon_local_device(self)
+         cur_rank_in_dp = dist.get_rank(self.dp_group)
+         p_key_list = list(group_inputs.keys())
+         dp_size = self.dp_size
+@@ -2004,7 +1600,7 @@
+     def _update_muon_param_all_to_all(self, group_key: str, original_group_key: int, p_update_map, async_op=False):
+         """Allows communication streams to intelligently wait for computation streams without disturbing the CPU."""
+         dtype = torch.bfloat16
+-        device = torch.cuda.current_device()
++        device = _muon_local_device(self)
+         group = self.param_groups[original_group_key]
+         cur_rank_in_dp = dist.get_rank(self.dp_group)
+         if not group.get("use_muon", False):
+@@ -2056,7 +1652,7 @@
+ 
+     def _launch_muon_mixed_allgather_all_to_all_comm(self, group_inputs, group_key, async_op=False):
+         dtype = torch.bfloat16
+-        device = torch.cuda.current_device()
++        device = _muon_local_device(self)
+         cur_rank_in_intra_dp = dist.get_rank(self.muon_inner_dp_group)
+         cur_rank_in_inter_dp = dist.get_rank(self.muon_outer_dp_group)
+ 
+@@ -2164,7 +1760,7 @@
+ 
+     def _update_muon_mixed_param_all_to_all(self, group_key: int, p_update_map, async_op=False):
+         dtype = torch.bfloat16
+-        device = torch.cuda.current_device()
++        device = _muon_local_device(self)
+         group = self.param_groups[group_key]
+ 
+         cur_rank_in_dp = dist.get_rank(self.dp_group)

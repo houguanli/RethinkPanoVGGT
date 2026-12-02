@@ -1,0 +1,5826 @@
+{
+  "complete": true,
+  "hostname": "aa",
+  "args": {
+    "physical_card": 1,
+    "build_dir": "build_v8",
+    "output": "/data/g84409744/master_native_codec_20261118/evidence/paper_master_accuracy_v8_card1",
+    "steps": 2000,
+    "chunk_elements": 16777216,
+    "benchmark": false,
+    "time_reference": false,
+    "numels": [
+      62914560,
+      125829120
+    ],
+    "samples": 31,
+    "warmup": 10,
+    "rounds": 3
+  },
+  "scope": "native HiF8 master codec only; no whole-network loss or communication acceptance",
+  "source_sha256": {
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/master_kernels.py": "53b28c75ccb763e8347e5b709d564f481af79fc29faf587fc6ab0978fd8185db",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/master_codec.py": "a695ad84dce02d8daea9d313a24827e5d1ddbbc4172dfeabc4d12429e80610f1",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/master_reference.py": "96d3946bdc5b179604b679ba47e173f28f10ee039e6177055b734edf18b1fe49",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/master_validate.py": "bced46a31bdc865fb559361c55c82c30d32ac722ea9ad1e46e37fab7c67bed3c",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/master_build.py": "a5acc7f878de9452c1430177bb9d21451ee5d5db509413956ca674fe8cf42c3b",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/delayed_scaling.py": "25b48d268c6400e6c7d62e1fcf05b220cce2ac8df943f54b0691dd83ade4b3ca",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/validate.py": "af4feb4fadfa7fc25c9ab71f3a818da77229ffc41468bf02471f5b8993ebf0ed",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/hardware.py": "3471886e16c8e97b5f0724735e92cd48877bda18fd368879656ad4e56165a8e7"
+  },
+  "metadata": {
+    "physical_card": 1,
+    "logical_card": 0,
+    "properties": "_NPUDeviceProperties(name='Ascend950PR_957b', total_memory=125977MB, cube_core_num=28, vector_core_num=56, uuid=0008d80a-d200-0000-0000-000300010000, L2_cache_size=112MB)",
+    "runtime_total_memory": 132096634880,
+    "npu_smi_before": "+-------------------------------------------------------------------------------------------------+\n| npu-smi 25.7.rc1                                 Version: 25.7.rc1                              |\n+--------+------------------+---------------+-----------------------------------------------------+\n| NPU ID | Name             | Health        | Power(W)    Temp(C)           Hugepages-Usage(page) |\n|        |                  | Bus-Id        | NPU Util(%) Memory-Usage(MB)  HBM-Usage(MB)         |\n+========+==================+===============+=====================================================+\n| 0      | Ascend950PR      | OK            | 225.5       73                0     / 0             |\n|        |                  | 0000:01:00.0  | 0           0    / 0          4843  / 114688        |\n+========+==================+===============+=====================================================+\n| 1      | Ascend950PR      | OK            | 189.8       61                0     / 0             |\n|        |                  | 0000:11:00.0  | 0           0    / 0          5447  / 131072        |\n+========+==================+===============+=====================================================+\n| 2      | Ascend950PR      | OK            | 187.7       61                0     / 0             |\n|        |                  | 0000:61:00.0  | 0           0    / 0          18089 / 114688        |\n+========+==================+===============+=====================================================+\n| 3      | Ascend950PR      | OK            | 250.9       61                0     / 0             |\n|        |                  | 0000:71:00.0  | 0           0    / 0          64138 / 114688        |\n+========+==================+===============+=====================================================+\n| 4      | Ascend950PR      | OK            | 183.1       58                0     / 0             |\n|        |                  | 0000:81:00.0  | 0           0    / 0          5221  / 114688        |\n+========+==================+===============+=====================================================+\n| 5      | Ascend950PR      | OK            | 195.1       61                0     / 0             |\n|        |                  | 0000:91:00.0  | 0           0    / 0          4830  / 114688        |\n+========+==================+===============+=====================================================+\n| 6      | Ascend950PR      | OK            | 597.9       95                0     / 0             |\n|        |                  | 0000:E1:00.0  | 100         0    / 0          40769 / 131072        |\n+========+==================+===============+=====================================================+\n| 7      | Ascend950PR      | Alarm         | 216.4       94                0     / 0             |\n|        |                  | 0000:F1:00.0  | 0           0    / 0          11846 / 131072        |\n+========+==================+===============+=====================================================+\n+---------------------------+---------------+-----------------------------------------------------+\n| NPU ID                    | Process id    | Process name             | Process memory(MB)       |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 0                                                             |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 1                                                             |\n+===========================+===============+=====================================================+\n| 2                         | 1718960       | python3.11               | 2807                    |\n| 2                         | 1718966       | python3.11               | 601                     |\n| 2                         | 1718948       | python3.11               | 467                     |\n+===========================+===============+=====================================================+\n| 3                         | 1718963       | python3.11               | 511                     |\n| 3                         | 1718969       | python3.11               | 52208                   |\n| 3                         | 1718951       | python3.11               | 4123                    |\n+===========================+===============+=====================================================+\n| 4                         | 3999440       | python3                  | 279                     |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 5                                                             |\n+===========================+===============+=====================================================+\n| 6                         | 3866316       | python                   | 34180                   |\n+===========================+===============+=====================================================+\n| 7                         | 3490062       | python                   | 582                     |\n+===========================+===============+=====================================================+\n",
+    "npu_smi_after_context": "+-------------------------------------------------------------------------------------------------+\n| npu-smi 25.7.rc1                                 Version: 25.7.rc1                              |\n+--------+------------------+---------------+-----------------------------------------------------+\n| NPU ID | Name             | Health        | Power(W)    Temp(C)           Hugepages-Usage(page) |\n|        |                  | Bus-Id        | NPU Util(%) Memory-Usage(MB)  HBM-Usage(MB)         |\n+========+==================+===============+=====================================================+\n| 0      | Ascend950PR      | OK            | 224.8       75                0     / 0             |\n|        |                  | 0000:01:00.0  | 0           0    / 0          4843  / 114688        |\n+========+==================+===============+=====================================================+\n| 1      | Ascend950PR      | OK            | 254.6       61                0     / 0             |\n|        |                  | 0000:11:00.0  | 0           0    / 0          5950  / 131072        |\n+========+==================+===============+=====================================================+\n| 2      | Ascend950PR      | OK            | 248.7       61                0     / 0             |\n|        |                  | 0000:61:00.0  | 0           0    / 0          18089 / 114688        |\n+========+==================+===============+=====================================================+\n| 3      | Ascend950PR      | OK            | 251.0       62                0     / 0             |\n|        |                  | 0000:71:00.0  | 0           0    / 0          64138 / 114688        |\n+========+==================+===============+=====================================================+\n| 4      | Ascend950PR      | OK            | 182.7       58                0     / 0             |\n|        |                  | 0000:81:00.0  | 0           0    / 0          5212  / 114688        |\n+========+==================+===============+=====================================================+\n| 5      | Ascend950PR      | OK            | 195.3       61                0     / 0             |\n|        |                  | 0000:91:00.0  | 0           0    / 0          4830  / 114688        |\n+========+==================+===============+=====================================================+\n| 6      | Ascend950PR      | OK            | 599.0       95                0     / 0             |\n|        |                  | 0000:E1:00.0  | 100         0    / 0          40768 / 131072        |\n+========+==================+===============+=====================================================+\n| 7      | Ascend950PR      | Alarm         | 215.4       92                0     / 0             |\n|        |                  | 0000:F1:00.0  | 0           0    / 0          5420  / 131072        |\n+========+==================+===============+=====================================================+\n+---------------------------+---------------+-----------------------------------------------------+\n| NPU ID                    | Process id    | Process name             | Process memory(MB)       |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 0                                                             |\n+===========================+===============+=====================================================+\n| 1                         | 4044110       | python                   | 536                     |\n+===========================+===============+=====================================================+\n| 2                         | 1718960       | python3.11               | 2807                    |\n| 2                         | 1718966       | python3.11               | 601                     |\n| 2                         | 1718948       | python3.11               | 467                     |\n+===========================+===============+=====================================================+\n| 3                         | 1718963       | python3.11               | 511                     |\n| 3                         | 1718969       | python3.11               | 52208                   |\n| 3                         | 1718951       | python3.11               | 4123                    |\n+===========================+===============+=====================================================+\n| 4                         | 3999440       | python3                  | 279                     |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 5                                                             |\n+===========================+===============+=====================================================+\n| 6                         | 3866316       | python                   | 34160                   |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 7                                                             |\n+===========================+===============+=====================================================+\n",
+    "pid": 4044110,
+    "torch": "2.10.0+cpu",
+    "torch_npu": "2.10.0",
+    "eviction_bytes": 268435456,
+    "stream": 109563014070824,
+    "allow_hf32": false,
+    "cube_math_type": "None",
+    "target": "a5pr",
+    "qualification": "current device/stack only",
+    "precision_scope": "NPU backend smoke, not full Pangu/FSDP training or loss acceptance"
+  },
+  "delayed_policies": [
+    {
+      "name": "period10_history1_power1",
+      "samples": 512,
+      "checks": [
+        {
+          "step": 1,
+          "equal": true,
+          "count": 0,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 10,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 20,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 127,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 128,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 129,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 137,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 256,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 512,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        }
+      ],
+      "scope": "controller arithmetic/timing semantics; not backward GEMM or training loss"
+    },
+    {
+      "name": "period20_history1_power1",
+      "samples": 512,
+      "checks": [
+        {
+          "step": 1,
+          "equal": true,
+          "count": 0,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 10,
+          "equal": true,
+          "count": 0,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 20,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 127,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 128,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 129,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 137,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 256,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 512,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        }
+      ],
+      "scope": "controller arithmetic/timing semantics; not backward GEMM or training loss"
+    },
+    {
+      "name": "period10_history1_power0",
+      "samples": 512,
+      "checks": [
+        {
+          "step": 1,
+          "equal": true,
+          "count": 0,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 10,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 20,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 127,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 128,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 129,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 137,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 256,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 512,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        }
+      ],
+      "scope": "controller arithmetic/timing semantics; not backward GEMM or training loss"
+    },
+    {
+      "name": "period1_history128_power0",
+      "samples": 512,
+      "checks": [
+        {
+          "step": 1,
+          "equal": true,
+          "count": 1,
+          "cursor": 1,
+          "needs_current_next": true
+        },
+        {
+          "step": 10,
+          "equal": true,
+          "count": 10,
+          "cursor": 10,
+          "needs_current_next": true
+        },
+        {
+          "step": 20,
+          "equal": true,
+          "count": 20,
+          "cursor": 20,
+          "needs_current_next": true
+        },
+        {
+          "step": 127,
+          "equal": true,
+          "count": 127,
+          "cursor": 127,
+          "needs_current_next": true
+        },
+        {
+          "step": 128,
+          "equal": true,
+          "count": 128,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 129,
+          "equal": true,
+          "count": 128,
+          "cursor": 1,
+          "needs_current_next": false
+        },
+        {
+          "step": 137,
+          "equal": true,
+          "count": 128,
+          "cursor": 9,
+          "needs_current_next": false
+        },
+        {
+          "step": 256,
+          "equal": true,
+          "count": 128,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 512,
+          "equal": true,
+          "count": 128,
+          "cursor": 0,
+          "needs_current_next": false
+        }
+      ],
+      "scope": "controller arithmetic/timing semantics; not backward GEMM or training loss"
+    }
+  ],
+  "margin_search": [
+    {
+      "policy": "period10_history1_power0",
+      "observation": 100,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period10_history1_power0",
+      "observation": 200,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period10_history1_power0",
+      "observation": 300,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period10_history1_power0",
+      "observation": 400,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period10_history1_power0",
+      "observation": 500,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period1_history128_power0",
+      "observation": 100,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period1_history128_power0",
+      "observation": 200,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period1_history128_power0",
+      "observation": 300,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period1_history128_power0",
+      "observation": 400,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period1_history128_power0",
+      "observation": 500,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    }
+  ],
+  "accuracy": [
+    {
+      "kind": "tail",
+      "numel": 0,
+      "state": {
+        "q": {
+          "equal": true,
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "rho": {
+          "equal": true,
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "equal": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 1,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 7,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 63,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 64,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 65,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 127,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 128,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 129,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 8191,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 8192,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 8193,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 16385,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "native_midpoint_golden",
+      "numel": 1016,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    }
+  ],
+  "domain_rejections": [
+    {
+      "input": "40960.0",
+      "rejected": true
+    },
+    {
+      "input": "inf",
+      "rejected": true
+    },
+    {
+      "input": "nan",
+      "rejected": true
+    }
+  ],
+  "trajectory": [
+    {
+      "step": 1,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "amax_equal": true
+    },
+    {
+      "step": 2,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "amax_equal": true
+    },
+    {
+      "step": 3,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "amax_equal": true
+    },
+    {
+      "step": 20,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "amax_equal": true
+    }
+  ],
+  "checkpoint": {
+    "q": {
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "equal": true
+    },
+    "rho": {
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "equal": true
+    },
+    "scale": {
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "equal": true
+    }
+  },
+  "scaling_trajectories": {
+    "current": [
+      {
+        "step": 1,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 5.709104016204947e-07,
+          "max_abs": 1.043081283569336e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02636917307972908,
+          "max_abs": 0.0038990750908851624,
+          "equal": false
+        }
+      },
+      {
+        "step": 2,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 6.975312771828612e-07,
+          "max_abs": 1.1920928955078125e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026325779035687447,
+          "max_abs": 0.003796488046646118,
+          "equal": false
+        }
+      },
+      {
+        "step": 3,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 8.148113579409255e-07,
+          "max_abs": 1.7136335372924805e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026306621730327606,
+          "max_abs": 0.0038091838359832764,
+          "equal": false
+        }
+      },
+      {
+        "step": 50,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 2.939480737040867e-06,
+          "max_abs": 6.854534149169922e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026449598371982574,
+          "max_abs": 0.001948568969964981,
+          "equal": false
+        }
+      },
+      {
+        "step": 100,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 4.101827016711468e-06,
+          "max_abs": 6.780028343200684e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02666575461626053,
+          "max_abs": 0.0021074488759040833,
+          "equal": false
+        }
+      },
+      {
+        "step": 150,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 5.0254952839168254e-06,
+          "max_abs": 7.413327693939209e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026714695617556572,
+          "max_abs": 0.0019489265978336334,
+          "equal": false
+        }
+      },
+      {
+        "step": 200,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 5.829092515341472e-06,
+          "max_abs": 6.854534149169922e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026635050773620605,
+          "max_abs": 0.0019520111382007599,
+          "equal": false
+        }
+      },
+      {
+        "step": 250,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 6.458845291490434e-06,
+          "max_abs": 7.636845111846924e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02630164660513401,
+          "max_abs": 0.0019260086119174957,
+          "equal": false
+        }
+      },
+      {
+        "step": 300,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 7.084279786795378e-06,
+          "max_abs": 7.487833499908447e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026437627151608467,
+          "max_abs": 0.0019523948431015015,
+          "equal": false
+        }
+      },
+      {
+        "step": 350,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 7.679948794248048e-06,
+          "max_abs": 6.426125764846802e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026338500902056694,
+          "max_abs": 0.0019041560590267181,
+          "equal": false
+        }
+      },
+      {
+        "step": 400,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 8.17711952549871e-06,
+          "max_abs": 5.457550287246704e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.0264555886387825,
+          "max_abs": 0.0010358057916164398,
+          "equal": false
+        }
+      },
+      {
+        "step": 450,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 8.629501280665863e-06,
+          "max_abs": 5.401670932769775e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02659415453672409,
+          "max_abs": 0.0009747091680765152,
+          "equal": false
+        }
+      },
+      {
+        "step": 500,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 9.091133506444748e-06,
+          "max_abs": 5.550682544708252e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02672223001718521,
+          "max_abs": 0.00097612664103508,
+          "equal": false
+        }
+      },
+      {
+        "step": 550,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 9.544624845148064e-06,
+          "max_abs": 5.364418029785156e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026645231992006302,
+          "max_abs": 0.0009748302400112152,
+          "equal": false
+        }
+      },
+      {
+        "step": 600,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 9.932080502039753e-06,
+          "max_abs": 4.917383193969727e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026354707777500153,
+          "max_abs": 0.0009704064577817917,
+          "equal": false
+        }
+      },
+      {
+        "step": 650,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.0286271390214097e-05,
+          "max_abs": 4.55416738986969e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026546431705355644,
+          "max_abs": 0.0009672008454799652,
+          "equal": false
+        }
+      },
+      {
+        "step": 700,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.0612599908199627e-05,
+          "max_abs": 4.1816383600234985e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026479976251721382,
+          "max_abs": 0.0009740982204675674,
+          "equal": false
+        }
+      },
+      {
+        "step": 750,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.0972452400892507e-05,
+          "max_abs": 4.3213367462158203e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026565011590719223,
+          "max_abs": 0.0008560866117477417,
+          "equal": false
+        }
+      },
+      {
+        "step": 800,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.128684471041197e-05,
+          "max_abs": 3.91155481338501e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.0265441183000803,
+          "max_abs": 0.0006007328629493713,
+          "equal": false
+        }
+      },
+      {
+        "step": 850,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.1656881724775303e-05,
+          "max_abs": 3.5669654607772827e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02655019611120224,
+          "max_abs": 0.00048802606761455536,
+          "equal": false
+        }
+      },
+      {
+        "step": 900,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.2031432561343536e-05,
+          "max_abs": 3.2689422369003296e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026456091552972794,
+          "max_abs": 0.00048780161887407303,
+          "equal": false
+        }
+      },
+      {
+        "step": 950,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.2356094885035418e-05,
+          "max_abs": 3.0081719160079956e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02639816328883171,
+          "max_abs": 0.0004882216453552246,
+          "equal": false
+        }
+      },
+      {
+        "step": 1000,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.271906694455538e-05,
+          "max_abs": 2.7799978852272034e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02631331793963909,
+          "max_abs": 0.00048561859875917435,
+          "equal": false
+        }
+      },
+      {
+        "step": 1050,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.303991211898392e-05,
+          "max_abs": 2.845190465450287e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02660720981657505,
+          "max_abs": 0.0004866756498813629,
+          "equal": false
+        }
+      },
+      {
+        "step": 1100,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.3366071470954921e-05,
+          "max_abs": 2.477318048477173e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02682761289179325,
+          "max_abs": 0.00040121376514434814,
+          "equal": false
+        }
+      },
+      {
+        "step": 1150,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.3686778402188793e-05,
+          "max_abs": 2.2957101464271545e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026636548340320587,
+          "max_abs": 0.00036768335849046707,
+          "equal": false
+        }
+      },
+      {
+        "step": 1200,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.3958977433503605e-05,
+          "max_abs": 2.2351741790771484e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026550205424427986,
+          "max_abs": 0.00024402514100074768,
+          "equal": false
+        }
+      },
+      {
+        "step": 1250,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.420763146597892e-05,
+          "max_abs": 2.0954757928848267e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026618538424372673,
+          "max_abs": 0.0002426188439130783,
+          "equal": false
+        }
+      },
+      {
+        "step": 1300,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.4506753359455615e-05,
+          "max_abs": 1.8998980522155762e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02622923254966736,
+          "max_abs": 0.00024291547015309334,
+          "equal": false
+        }
+      },
+      {
+        "step": 1350,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.4775302588532213e-05,
+          "max_abs": 1.6065314412117004e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026402385905385017,
+          "max_abs": 0.00023265695199370384,
+          "equal": false
+        }
+      },
+      {
+        "step": 1400,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.500328926340444e-05,
+          "max_abs": 1.3923272490501404e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02654707431793213,
+          "max_abs": 0.00023845210671424866,
+          "equal": false
+        }
+      },
+      {
+        "step": 1450,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.523627906863112e-05,
+          "max_abs": 1.3015232980251312e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026435934007167816,
+          "max_abs": 0.0002072933129966259,
+          "equal": false
+        }
+      },
+      {
+        "step": 1500,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.5512374375248328e-05,
+          "max_abs": 1.2549571692943573e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02641979232430458,
+          "max_abs": 0.0001220072153955698,
+          "equal": false
+        }
+      },
+      {
+        "step": 1550,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.5754125342937186e-05,
+          "max_abs": 1.1245720088481903e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026465021073818207,
+          "max_abs": 0.00012175575830042362,
+          "equal": false
+        }
+      },
+      {
+        "step": 1600,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.5969841115293093e-05,
+          "max_abs": 8.800998330116272e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026596752926707268,
+          "max_abs": 0.00012201862409710884,
+          "equal": false
+        }
+      },
+      {
+        "step": 1650,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.6169386071851477e-05,
+          "max_abs": 8.544884622097015e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026523085311055183,
+          "max_abs": 0.00012205797247588634,
+          "equal": false
+        }
+      },
+      {
+        "step": 1700,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.630626866244711e-05,
+          "max_abs": 7.962808012962341e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02632453292608261,
+          "max_abs": 0.00012023863382637501,
+          "equal": false
+        }
+      },
+      {
+        "step": 1750,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.636860179132782e-05,
+          "max_abs": 7.28759914636612e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026454849168658257,
+          "max_abs": 0.00011893385089933872,
+          "equal": false
+        }
+      },
+      {
+        "step": 1800,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.653477011132054e-05,
+          "max_abs": 6.682239472866058e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.0264180488884449,
+          "max_abs": 0.00011473987251520157,
+          "equal": false
+        }
+      },
+      {
+        "step": 1850,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.66413992701564e-05,
+          "max_abs": 5.9138983488082886e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02650250494480133,
+          "max_abs": 0.00010590488091111183,
+          "equal": false
+        }
+      },
+      {
+        "step": 1900,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.6716878235456534e-05,
+          "max_abs": 5.6694261729717255e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026652729138731956,
+          "max_abs": 6.092991679906845e-05,
+          "equal": false
+        }
+      },
+      {
+        "step": 1950,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.6728918126318604e-05,
+          "max_abs": 5.21540641784668e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02617694064974785,
+          "max_abs": 6.100407335907221e-05,
+          "equal": false
+        }
+      },
+      {
+        "step": 2000,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.672540747676976e-05,
+          "max_abs": 5.0640664994716644e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026211829856038094,
+          "max_abs": 6.100698374211788e-05,
+          "equal": false
+        }
+      }
+    ],
+    "delayed": [
+      {
+        "step": 1,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 5.709104016204947e-07,
+          "max_abs": 1.043081283569336e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02636917307972908,
+          "max_abs": 0.0038990750908851624,
+          "equal": false
+        }
+      },
+      {
+        "step": 2,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 6.975312771828612e-07,
+          "max_abs": 1.1920928955078125e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026325779035687447,
+          "max_abs": 0.003796488046646118,
+          "equal": false
+        }
+      },
+      {
+        "step": 3,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 8.148113579409255e-07,
+          "max_abs": 1.7136335372924805e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026306621730327606,
+          "max_abs": 0.0038091838359832764,
+          "equal": false
+        }
+      },
+      {
+        "step": 50,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 2.939480737040867e-06,
+          "max_abs": 6.854534149169922e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026449598371982574,
+          "max_abs": 0.001948568969964981,
+          "equal": false
+        }
+      },
+      {
+        "step": 100,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 4.101827016711468e-06,
+          "max_abs": 6.780028343200684e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02666575461626053,
+          "max_abs": 0.0021074488759040833,
+          "equal": false
+        }
+      },
+      {
+        "step": 150,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 5.0254952839168254e-06,
+          "max_abs": 7.413327693939209e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026714695617556572,
+          "max_abs": 0.0019489265978336334,
+          "equal": false
+        }
+      },
+      {
+        "step": 200,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 5.829095243825577e-06,
+          "max_abs": 6.854534149169922e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026635050773620605,
+          "max_abs": 0.0019520111382007599,
+          "equal": false
+        }
+      },
+      {
+        "step": 250,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 6.458844836743083e-06,
+          "max_abs": 7.636845111846924e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02630164660513401,
+          "max_abs": 0.0019260086119174957,
+          "equal": false
+        }
+      },
+      {
+        "step": 300,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 7.084274784574518e-06,
+          "max_abs": 7.487833499908447e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026437627151608467,
+          "max_abs": 0.0019523948431015015,
+          "equal": false
+        }
+      },
+      {
+        "step": 350,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 7.679951522732154e-06,
+          "max_abs": 6.426125764846802e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026338500902056694,
+          "max_abs": 0.0019041560590267181,
+          "equal": false
+        }
+      },
+      {
+        "step": 400,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 8.177120434993412e-06,
+          "max_abs": 5.457550287246704e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.0264555886387825,
+          "max_abs": 0.0010358057916164398,
+          "equal": false
+        }
+      },
+      {
+        "step": 450,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 8.629496733192354e-06,
+          "max_abs": 5.401670932769775e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02659415453672409,
+          "max_abs": 0.0009747091680765152,
+          "equal": false
+        }
+      },
+      {
+        "step": 500,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 9.091123502003029e-06,
+          "max_abs": 5.550682544708252e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02672223001718521,
+          "max_abs": 0.00097612664103508,
+          "equal": false
+        }
+      },
+      {
+        "step": 550,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 9.544600288791116e-06,
+          "max_abs": 5.364418029785156e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026645231992006302,
+          "max_abs": 0.0009748302400112152,
+          "equal": false
+        }
+      },
+      {
+        "step": 600,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 9.932055036188103e-06,
+          "max_abs": 4.917383193969727e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026354707777500153,
+          "max_abs": 0.0009704064577817917,
+          "equal": false
+        }
+      },
+      {
+        "step": 650,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.0286245014867745e-05,
+          "max_abs": 4.55416738986969e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026546431705355644,
+          "max_abs": 0.0009672008454799652,
+          "equal": false
+        }
+      },
+      {
+        "step": 700,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.0612577170832083e-05,
+          "max_abs": 4.1816383600234985e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026479976251721382,
+          "max_abs": 0.0009740982204675674,
+          "equal": false
+        }
+      },
+      {
+        "step": 750,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.0972428754030261e-05,
+          "max_abs": 4.3213367462158203e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026565011590719223,
+          "max_abs": 0.0008560866117477417,
+          "equal": false
+        }
+      },
+      {
+        "step": 800,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.1286822882539127e-05,
+          "max_abs": 3.91155481338501e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.0265441183000803,
+          "max_abs": 0.0006007328629493713,
+          "equal": false
+        }
+      },
+      {
+        "step": 850,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.1656861715891864e-05,
+          "max_abs": 3.5669654607772827e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02655019611120224,
+          "max_abs": 0.00048802606761455536,
+          "equal": false
+        }
+      },
+      {
+        "step": 900,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.203141891892301e-05,
+          "max_abs": 3.2689422369003296e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026456091552972794,
+          "max_abs": 0.00048780161887407303,
+          "equal": false
+        }
+      },
+      {
+        "step": 950,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.2356076695141383e-05,
+          "max_abs": 3.0081719160079956e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02639816328883171,
+          "max_abs": 0.0004882216453552246,
+          "equal": false
+        }
+      },
+      {
+        "step": 1000,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.2719046026177239e-05,
+          "max_abs": 2.7799978852272034e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02631331793963909,
+          "max_abs": 0.00048561859875917435,
+          "equal": false
+        }
+      },
+      {
+        "step": 1050,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.3039894838584587e-05,
+          "max_abs": 2.845190465450287e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02660720981657505,
+          "max_abs": 0.0004866756498813629,
+          "equal": false
+        }
+      },
+      {
+        "step": 1100,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.3366053281060886e-05,
+          "max_abs": 2.477318048477173e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02682761289179325,
+          "max_abs": 0.00040121376514434814,
+          "equal": false
+        }
+      },
+      {
+        "step": 1150,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.3686764759768266e-05,
+          "max_abs": 2.2957101464271545e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026636548340320587,
+          "max_abs": 0.00036768335849046707,
+          "equal": false
+        }
+      },
+      {
+        "step": 1200,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.395896924805129e-05,
+          "max_abs": 2.2351741790771484e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026550205424427986,
+          "max_abs": 0.00024402514100074768,
+          "equal": false
+        }
+      },
+      {
+        "step": 1250,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.420764147042064e-05,
+          "max_abs": 2.0954757928848267e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026618538424372673,
+          "max_abs": 0.0002426188439130783,
+          "equal": false
+        }
+      },
+      {
+        "step": 1300,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.4506785191770177e-05,
+          "max_abs": 1.8998980522155762e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02622923254966736,
+          "max_abs": 0.00024291547015309334,
+          "equal": false
+        }
+      },
+      {
+        "step": 1350,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.4775325325899757e-05,
+          "max_abs": 1.6065314412117004e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026402385905385017,
+          "max_abs": 0.00023265695199370384,
+          "equal": false
+        }
+      },
+      {
+        "step": 1400,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.5003331100160722e-05,
+          "max_abs": 1.3923272490501404e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02654707431793213,
+          "max_abs": 0.00023845210671424866,
+          "equal": false
+        }
+      },
+      {
+        "step": 1450,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.5236354556691367e-05,
+          "max_abs": 1.3015232980251312e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026435934007167816,
+          "max_abs": 0.0002072933129966259,
+          "equal": false
+        }
+      },
+      {
+        "step": 1500,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.5512423487962224e-05,
+          "max_abs": 1.2549571692943573e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02641979232430458,
+          "max_abs": 0.0001220072153955698,
+          "equal": false
+        }
+      },
+      {
+        "step": 1550,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.5754174455651082e-05,
+          "max_abs": 1.1245720088481903e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026465021073818207,
+          "max_abs": 0.00012175575830042362,
+          "equal": false
+        }
+      },
+      {
+        "step": 1600,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.596986476215534e-05,
+          "max_abs": 8.800998330116272e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026596752926707268,
+          "max_abs": 0.00012201862409710884,
+          "equal": false
+        }
+      },
+      {
+        "step": 1650,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.6169411537703127e-05,
+          "max_abs": 8.544884622097015e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026523085311055183,
+          "max_abs": 0.00012205797247588634,
+          "equal": false
+        }
+      },
+      {
+        "step": 1700,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.630631959415041e-05,
+          "max_abs": 7.962808012962341e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02632453292608261,
+          "max_abs": 0.00012023863382637501,
+          "equal": false
+        }
+      },
+      {
+        "step": 1750,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.6368667274946347e-05,
+          "max_abs": 7.28759914636612e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026454849168658257,
+          "max_abs": 0.00011893385089933872,
+          "equal": false
+        }
+      },
+      {
+        "step": 1800,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.65348010341404e-05,
+          "max_abs": 6.682239472866058e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.0264180488884449,
+          "max_abs": 0.00011473987251520157,
+          "equal": false
+        }
+      },
+      {
+        "step": 1850,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.6641412003082223e-05,
+          "max_abs": 5.9138983488082886e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02650250494480133,
+          "max_abs": 0.00010590488091111183,
+          "equal": false
+        }
+      },
+      {
+        "step": 1900,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.6716898244339973e-05,
+          "max_abs": 5.6694261729717255e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026652729138731956,
+          "max_abs": 6.092991679906845e-05,
+          "equal": false
+        }
+      },
+      {
+        "step": 1950,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.6728836271795444e-05,
+          "max_abs": 5.21540641784668e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02617694064974785,
+          "max_abs": 6.100407335907221e-05,
+          "equal": false
+        }
+      },
+      {
+        "step": 2000,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 1.672543294262141e-05,
+          "max_abs": 5.0640664994716644e-08,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026211829856038094,
+          "max_abs": 6.100698374211788e-05,
+          "equal": false
+        }
+      }
+    ]
+  },
+  "runtime": {
+    "format": "hif8-int16-s1-native-v1",
+    "hardware": {
+      "name": "Ascend950PR_957b",
+      "target": "a5pr"
+    },
+    "calls": {
+      "master_history_scale": 639,
+      "scaling.margin_search": 10,
+      "scaling.margin_search.native_quantize": 70,
+      "master_next_scale": 4128,
+      "torch_npu.npu_quantize": 8079,
+      "master_rho": 8079,
+      "master_merge": 104,
+      "master_merge_update": 8060,
+      "update_chunks": 6060,
+      "scaling.current": 2,
+      "scaling.current_update": 2000,
+      "scaling.delayed_update": 2000
+    },
+    "quantizer": "torch_npu.npu_quantize(FP32,scale,None,hifloat8,axis=-1,div_mode=False)",
+    "chunk_elements": 8192,
+    "qualification": "codec only; framework master ownership/q publication remain caller-owned"
+  },
+  "trajectory_numel": 16385,
+  "counts": {
+    "policy:init:flush": 4,
+    "policy:init:call": 4,
+    "policy:encoding_scale:flush": 2048,
+    "policy:encoding_scale:call": 2048,
+    "policy:encoding_check:flush": 2048,
+    "policy:encoding_check:call": 2048,
+    "policy:observe:flush": 2048,
+    "policy:observe:call": 2048,
+    "policy:future_check:flush": 2048,
+    "policy:future_check:call": 2048,
+    "policy:history_mean_reference:flush": 639,
+    "policy:history_mean_reference:call": 639,
+    "policy:future_reference:flush": 639,
+    "policy:future_reference:call": 639,
+    "policy:checkpoint_save:flush": 4,
+    "policy:checkpoint_save:call": 4,
+    "policy:checkpoint_load:flush": 4,
+    "policy:checkpoint_load:call": 4,
+    "policy:checkpoint_check:flush": 4,
+    "policy:checkpoint_check:call": 4,
+    "policy:margin_search:flush": 10,
+    "policy:margin_search:call": 10,
+    "policy:margin_search_check:flush": 10,
+    "policy:margin_search_check:call": 10,
+    "policy:post_margin_future_reference:flush": 10,
+    "policy:post_margin_future_reference:call": 10,
+    "policy:post_margin_future_check:flush": 10,
+    "policy:post_margin_future_check:call": 10,
+    "policy:warmup_reference:flush": 128,
+    "policy:warmup_reference:call": 128,
+    "master:tail_reference:flush": 13,
+    "master:tail_reference:call": 13,
+    "master:tail_fused:flush": 13,
+    "master:tail_fused:call": 13,
+    "master:tail:q:flush": 13,
+    "master:tail:q:call": 13,
+    "master:tail:rho:flush": 13,
+    "master:tail:rho:call": 13,
+    "master:tail:scale:flush": 13,
+    "master:tail:scale:call": 13,
+    "master:tail_merge:flush": 13,
+    "master:tail_merge:call": 13,
+    "master:tail_merge_reference:flush": 13,
+    "master:tail_merge_reference:call": 13,
+    "master:tail_merge_equal:flush": 13,
+    "master:tail_merge_equal:call": 13,
+    "master:golden_input:flush": 1,
+    "master:golden_input:call": 1,
+    "master:golden_reference:flush": 1,
+    "master:golden_reference:call": 1,
+    "master:golden_fused:flush": 1,
+    "master:golden_fused:call": 1,
+    "master:golden:q:flush": 1,
+    "master:golden:q:call": 1,
+    "master:golden:rho:flush": 1,
+    "master:golden:rho:call": 1,
+    "master:golden:scale:flush": 1,
+    "master:golden:scale:call": 1,
+    "master:golden_merge_ref:flush": 1,
+    "master:golden_merge_ref:call": 1,
+    "master:golden_merge:flush": 1,
+    "master:golden_merge:call": 1,
+    "master:golden_merge_equal:flush": 1,
+    "master:golden_merge_equal:call": 1,
+    "master:invalid_domain:flush": 3,
+    "master:invalid_domain:call": 3,
+    "master:state_scale:flush": 1,
+    "master:state_scale:call": 1,
+    "master:state_init:flush": 1,
+    "master:state_init:call": 1,
+    "master:state_reference_init:flush": 1,
+    "master:state_reference_init:call": 1,
+    "master:state_reference:flush": 20,
+    "master:state_reference:call": 20,
+    "master:state_fused:flush": 20,
+    "master:state_fused:call": 20,
+    "master:state:q:flush": 4,
+    "master:state:q:call": 4,
+    "master:state:rho:flush": 4,
+    "master:state:rho:call": 4,
+    "master:state:scale:flush": 4,
+    "master:state:scale:call": 4,
+    "master:state_merge:flush": 4,
+    "master:state_merge:call": 4,
+    "master:state_merge_ref:flush": 4,
+    "master:state_merge_ref:call": 4,
+    "master:state_merge_equal:flush": 4,
+    "master:state_merge_equal:call": 4,
+    "master:state_amax:flush": 4,
+    "master:state_amax:call": 4,
+    "master:checkpoint_clone:flush": 1,
+    "master:checkpoint_clone:call": 1,
+    "master:checkpoint_restore:flush": 1,
+    "master:checkpoint_restore:call": 1,
+    "master:checkpoint:q:flush": 1,
+    "master:checkpoint:q:call": 1,
+    "master:checkpoint:rho:flush": 1,
+    "master:checkpoint:rho:call": 1,
+    "master:checkpoint:scale:flush": 1,
+    "master:checkpoint:scale:call": 1,
+    "master:current:init:flush": 1,
+    "master:current:init:call": 1,
+    "master:current:reference_init:flush": 1,
+    "master:current:reference_init:call": 1,
+    "master:current:fp32_master_update:flush": 2000,
+    "master:current:fp32_master_update:call": 2000,
+    "master:current:reference:flush": 2000,
+    "master:current:reference:call": 2000,
+    "master:current:fused:flush": 2000,
+    "master:current:fused:call": 2000,
+    "master:current:state:q:flush": 43,
+    "master:current:state:q:call": 43,
+    "master:current:state:rho:flush": 43,
+    "master:current:state:rho:call": 43,
+    "master:current:state:scale:flush": 43,
+    "master:current:state:scale:call": 43,
+    "master:current:merge:flush": 43,
+    "master:current:merge:call": 43,
+    "master:current:merge_reference:flush": 43,
+    "master:current:merge_reference:call": 43,
+    "master:current:merge_equal:flush": 43,
+    "master:current:merge_equal:call": 43,
+    "master:current:rho_vs_fp32:flush": 43,
+    "master:current:rho_vs_fp32:call": 43,
+    "master:current:q_only:flush": 43,
+    "master:current:q_only:call": 43,
+    "master:current:q_only_vs_fp32:flush": 43,
+    "master:current:q_only_vs_fp32:call": 43,
+    "master:delayed:init:flush": 1,
+    "master:delayed:init:call": 1,
+    "master:delayed:reference_init:flush": 1,
+    "master:delayed:reference_init:call": 1,
+    "master:delayed:fp32_master_update:flush": 2000,
+    "master:delayed:fp32_master_update:call": 2000,
+    "master:delayed:reference:flush": 2000,
+    "master:delayed:reference:call": 2000,
+    "master:delayed:fused:flush": 2000,
+    "master:delayed:fused:call": 2000,
+    "master:delayed:future_reference:flush": 2000,
+    "master:delayed:future_reference:call": 2000,
+    "master:delayed:future_fused:flush": 2000,
+    "master:delayed:future_fused:call": 2000,
+    "master:delayed:state:q:flush": 43,
+    "master:delayed:state:q:call": 43,
+    "master:delayed:state:rho:flush": 43,
+    "master:delayed:state:rho:call": 43,
+    "master:delayed:state:scale:flush": 43,
+    "master:delayed:state:scale:call": 43,
+    "master:delayed:future_equal:flush": 43,
+    "master:delayed:future_equal:call": 43,
+    "master:delayed:merge:flush": 43,
+    "master:delayed:merge:call": 43,
+    "master:delayed:merge_reference:flush": 43,
+    "master:delayed:merge_reference:call": 43,
+    "master:delayed:merge_equal:flush": 43,
+    "master:delayed:merge_equal:call": 43,
+    "master:delayed:rho_vs_fp32:flush": 43,
+    "master:delayed:rho_vs_fp32:call": 43,
+    "master:delayed:q_only:flush": 43,
+    "master:delayed:q_only:call": 43,
+    "master:delayed:q_only_vs_fp32:flush": 43,
+    "master:delayed:q_only_vs_fp32:call": 43
+  },
+  "monitors": [
+    {
+      "time": 1794974810.9962533,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):556\n\n"
+    },
+    {
+      "time": 1794974811.164119,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):590\n\n"
+    },
+    {
+      "time": 1794974811.3058953,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794974811.4350944,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794974811.565627,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794974811.6967163,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794974811.8347576,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794974812.017203,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794974812.2115529,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794974812.3650138,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794974812.4993854,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794974813.398886,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794974813.5253353,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794974813.712448,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794974813.9826827,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794974814.111142,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794974814.2439368,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794974814.3713005,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794974814.4976447,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794974814.62383,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794974814.7637174,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794974814.8948262,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794974815.0256002,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794974815.1582563,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794974815.28794,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):624\n\n"
+    },
+    {
+      "time": 1794974815.4105127,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974815.54028,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974815.6739504,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974815.8029597,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974815.9303389,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974816.056531,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974816.2030559,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974816.332237,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974816.4543822,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974816.5745232,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974816.7119186,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974816.8391857,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974816.9692533,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974817.096996,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974817.2172277,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974817.3444824,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974817.471932,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974817.5895665,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974817.7083738,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974817.8339756,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974818.0093977,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974818.1407106,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974818.2672582,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974818.401721,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974818.5280373,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974818.6501083,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974818.7738607,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974818.8931303,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974819.015699,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974819.1457212,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974819.2841122,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974819.4197617,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974819.5476658,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974819.692316,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974819.817925,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974819.9456244,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974820.0705218,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974820.1964493,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974820.3223016,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974820.4523325,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974820.6009886,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974820.7394245,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974820.8686612,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974820.9944117,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974821.1184356,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974821.2423136,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974821.3886724,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974821.5438178,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974821.6711345,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974821.7966557,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974821.9380894,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974822.0647523,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974822.193223,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974822.3226366,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974822.4488604,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974822.5807762,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974822.7024539,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974822.8345585,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974822.9688158,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974823.0928206,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974823.219016,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974823.3437512,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974823.4840245,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974823.6066217,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974823.733597,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974823.871141,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974823.990369,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974824.1172824,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974824.2311504,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974824.3523932,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974824.4728177,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974824.5990467,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974824.740737,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974824.8626165,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974824.987536,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974825.1225574,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974825.2498112,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974825.375938,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974825.5052805,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974825.6253033,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974825.8197768,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974825.9428213,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974826.0748804,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974826.1985679,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974826.3248525,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794974826.4842904,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4044110
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4044110 Process name:python            Process memory(MB):633\n\n"
+    }
+  ],
+  "interference_detected": false,
+  "flush_call_pairs_equal": true
+}

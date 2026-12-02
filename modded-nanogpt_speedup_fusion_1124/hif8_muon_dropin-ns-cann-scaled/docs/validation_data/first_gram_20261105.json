@@ -1,0 +1,2955 @@
+{
+  "complete": true,
+  "args": {
+    "physical_card": 5,
+    "output": "runs/first_gram_20261105_01",
+    "shapes": [
+      [
+        128,
+        512
+      ],
+      [
+        512,
+        128
+      ],
+      [
+        2,
+        128,
+        512
+      ]
+    ],
+    "chunk_columns": 128,
+    "wait_timeout": 45
+  },
+  "scope": "NPU first-Gram rounding exploration; no fused kernel, timing, HCCL, companding or A5 training-loss acceptance",
+  "source_sha256": {
+    "experimental/gram_check.py": "8ba70caaec3cb33947d4dc49db5eb6c0670d71cbc24969590d007c74f2c0ef53",
+    "experimental/gram_reference.py": "898ae4613aa878d53fcca6f09442379db0c05a7569b1523d1f40f1bd48407c33",
+    "pangu_ns.py": "130973b3ab9218501a81ca7f23f30c81405e1b494dbb99a9625e5f0a9e3fb069",
+    "ns.py": "699adb4d4d3f1988842cf55fc9ca2aa7c5925431d4f354e1ca050d6025808ff3",
+    "scaled_matmul.py": "18942527ac0dea12ecf0a274251cebbd2f208bf8310c7e8fdcf8555e1466ec3d",
+    "validate.py": "af4feb4fadfa7fc25c9ab71f3a818da77229ffc41468bf02471f5b8993ebf0ed"
+  },
+  "vendor_preflight": {
+    "host_extensions": [
+      "/data/g84409744/cann_ops_nn_install_20261104/jit920/fused_matmul/fused_matmul.so"
+    ],
+    "scope": "host import/build only; no tensors or numerical acceptance"
+  },
+  "metadata": {
+    "physical_card": 5,
+    "logical_card": 0,
+    "properties": "_NPUDeviceProperties(name='Ascend950PR_957b', total_memory=110191MB, cube_core_num=28, vector_core_num=56, uuid=0008d80a-d200-0000-0000-000011170000, L2_cache_size=112MB)",
+    "runtime_total_memory": 115543814144,
+    "npu_smi_before": "+-------------------------------------------------------------------------------------------------+\n| npu-smi 25.7.rc1                                 Version: 25.7.rc1                              |\n+--------+------------------+---------------+-----------------------------------------------------+\n| NPU ID | Name             | Health        | Power(W)    Temp(C)           Hugepages-Usage(page) |\n|        |                  | Bus-Id        | NPU Util(%) Memory-Usage(MB)  HBM-Usage(MB)         |\n+========+==================+===============+=====================================================+\n| 0      | Ascend950PR      | OK            | 290.0       78                0     / 0             |\n|        |                  | 0000:01:00.0  | 0           0    / 0          19809 / 114688        |\n+========+==================+===============+=====================================================+\n| 1      | Ascend950PR      | OK            | 190.5       61                0     / 0             |\n|        |                  | 0000:11:00.0  | 0           0    / 0          5450  / 131072        |\n+========+==================+===============+=====================================================+\n| 2      | Ascend950PR      | OK            | 252.3       65                0     / 0             |\n|        |                  | 0000:61:00.0  | 0           0    / 0          83116 / 114688        |\n+========+==================+===============+=====================================================+\n| 3      | Ascend950PR      | OK            | 233.5       64                0     / 0             |\n|        |                  | 0000:71:00.0  | 100         0    / 0          12830 / 114688        |\n+========+==================+===============+=====================================================+\n| 4      | Ascend950PR      | OK            | 184.5       62                0     / 0             |\n|        |                  | 0000:81:00.0  | 0           0    / 0          4799  / 114688        |\n+========+==================+===============+=====================================================+\n| 5      | Ascend950PR      | OK            | 197.8       64                0     / 0             |\n|        |                  | 0000:91:00.0  | 0           0    / 0          4809  / 114688        |\n+========+==================+===============+=====================================================+\n| 6      | Ascend950PR      | OK            | 204.1       63                0     / 0             |\n|        |                  | 0000:E1:00.0  | 0           0    / 0          5574  / 131072        |\n+========+==================+===============+=====================================================+\n| 7      | Ascend950PR      | OK            | 196.3       70                0     / 0             |\n|        |                  | 0000:F1:00.0  | 0           0    / 0          7444  / 131072        |\n+========+==================+===============+=====================================================+\n+---------------------------+---------------+-----------------------------------------------------+\n| NPU ID                    | Process id    | Process name             | Process memory(MB)       |\n+===========================+===============+=====================================================+\n| 0                         | 4113635       | pytest                   | 438                     |\n| 0                         | 1837663       | python                   | 275                     |\n| 0                         | 1206018       | python                   | 8802                    |\n| 0                         | 1210393       | python                   | 2192                    |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 1                                                             |\n+===========================+===============+=====================================================+\n| 2                         | 1811717       | python3.11               | 23376                   |\n| 2                         | 1811734       | python3.11               | 1069                    |\n| 2                         | 1811724       | python3.11               | 52151                   |\n+===========================+===============+=====================================================+\n| 3                         | 1954896       | python3                  | 435                     |\n| 3                         | 1811721       | python3.11               | 1259                    |\n| 3                         | 1811729       | python3.11               | 5595                    |\n| 3                         | 1811737       | python3.11               | 505                     |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 4                                                             |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 5                                                             |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 6                                                             |\n+===========================+===============+=====================================================+\n| 7                         | 1860022       | python                   | 275                     |\n| 7                         | 1999179       | python                   | 323                     |\n| 7                         | 1880227       | python                   | 330                     |\n+===========================+===============+=====================================================+\n",
+    "npu_smi_after_context": "+-------------------------------------------------------------------------------------------------+\n| npu-smi 25.7.rc1                                 Version: 25.7.rc1                              |\n+--------+------------------+---------------+-----------------------------------------------------+\n| NPU ID | Name             | Health        | Power(W)    Temp(C)           Hugepages-Usage(page) |\n|        |                  | Bus-Id        | NPU Util(%) Memory-Usage(MB)  HBM-Usage(MB)         |\n+========+==================+===============+=====================================================+\n| 0      | Ascend950PR      | OK            | 269.8       75                0     / 0             |\n|        |                  | 0000:01:00.0  | 0           0    / 0          19669 / 114688        |\n+========+==================+===============+=====================================================+\n| 1      | Ascend950PR      | OK            | 190.3       61                0     / 0             |\n|        |                  | 0000:11:00.0  | 0           0    / 0          5418  / 131072        |\n+========+==================+===============+=====================================================+\n| 2      | Ascend950PR      | OK            | 251.6       63                0     / 0             |\n|        |                  | 0000:61:00.0  | 0           0    / 0          84715 / 114688        |\n+========+==================+===============+=====================================================+\n| 3      | Ascend950PR      | OK            | 222.6       63                0     / 0             |\n|        |                  | 0000:71:00.0  | 0           0    / 0          11789 / 114688        |\n+========+==================+===============+=====================================================+\n| 4      | Ascend950PR      | OK            | 184.4       59                0     / 0             |\n|        |                  | 0000:81:00.0  | 0           0    / 0          4798  / 114688        |\n+========+==================+===============+=====================================================+\n| 5      | Ascend950PR      | OK            | 261.2       62                0     / 0             |\n|        |                  | 0000:91:00.0  | 0           0    / 0          5341  / 114688        |\n+========+==================+===============+=====================================================+\n| 6      | Ascend950PR      | OK            | 203.5       63                0     / 0             |\n|        |                  | 0000:E1:00.0  | 0           0    / 0          5761  / 131072        |\n+========+==================+===============+=====================================================+\n| 7      | Ascend950PR      | OK            | 195.9       69                0     / 0             |\n|        |                  | 0000:F1:00.0  | 0           0    / 0          7155  / 131072        |\n+========+==================+===============+=====================================================+\n+---------------------------+---------------+-----------------------------------------------------+\n| NPU ID                    | Process id    | Process name             | Process memory(MB)       |\n+===========================+===============+=====================================================+\n| 0                         | 4113635       | pytest                   | 438                     |\n| 0                         | 1837663       | python                   | 275                     |\n| 0                         | 1206018       | python                   | 8802                    |\n| 0                         | 1210393       | python                   | 2192                    |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 1                                                             |\n+===========================+===============+=====================================================+\n| 2                         | 1811717       | python3.11               | 23376                   |\n| 2                         | 1811734       | python3.11               | 2735                    |\n| 2                         | 1811724       | python3.11               | 52151                   |\n+===========================+===============+=====================================================+\n| 3                         | 1811721       | python3.11               | 1521                    |\n| 3                         | 1811729       | python3.11               | 759                     |\n| 3                         | 1811737       | python3.11               | 523                     |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 4                                                             |\n+===========================+===============+=====================================================+\n| 5                         | 1999763       | python                   | 536                     |\n+===========================+===============+=====================================================+\n| 6                         | 2002668       | python                   | 287                     |\n+===========================+===============+=====================================================+\n| 7                         | 1860022       | python                   | 275                     |\n| 7                         | 1880227       | python                   | 330                     |\n| 7                         | 2006453       | python                   | 12                      |\n+===========================+===============+=====================================================+\n",
+    "pid": 1999763,
+    "torch": "2.10.0+cpu",
+    "torch_npu": "2.10.0",
+    "eviction_bytes": 268435456,
+    "stream": 105698770373928,
+    "allow_hf32": false,
+    "cube_math_type": "None",
+    "target": "a5pr",
+    "qualification": "current device/stack only",
+    "precision_scope": "NPU backend smoke, not full Pangu/FSDP training or loss acceptance"
+  },
+  "vendor_capability": {
+    "device": 0,
+    "soc": "Ascend950PR_957b",
+    "dtype": "torch.bfloat16",
+    "cann_ops_nn": "unknown",
+    "shape": [
+      2,
+      16,
+      16
+    ],
+    "alpha_beta": [
+      [
+        2.0,
+        -3.0
+      ],
+      [
+        1.0,
+        2.0
+      ]
+    ],
+    "scope": "basic API contract only; not NS accuracy, training-loss or performance acceptance"
+  },
+  "rounding_screen": {
+    "limit": 0.005,
+    "full_pass": true,
+    "chunked_pass": true,
+    "scope": "NS output relative L2 screen only; not cumulative parameters or training loss"
+  },
+  "cases": [
+    {
+      "shape": [
+        128,
+        512
+      ],
+      "amplitude": 0.0,
+      "metrics": {
+        "full": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            }
+          }
+        },
+        "chunked": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        128,
+        512
+      ],
+      "amplitude": 0.001,
+      "metrics": {
+        "full": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.002681492595002055,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.003293357789516449,
+              "max_abs": 0.0001220703125,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0037345357704907656,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.00019300953135825694,
+              "max_abs": 0.000244140625,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.00020293041598051786,
+              "max_abs": 6.103515625e-05,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0002396714553469792,
+              "max_abs": 0.00048828125,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.00032511597964912653,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0007111798622645438,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0002966698375530541,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.001472249161452055,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0017566555179655552,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.001671618432737887,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0020031847525388002,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.002657285425812006,
+              "max_abs": 0.01171875,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0011962337885051966,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.002681492595002055,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        },
+        "chunked": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.002681492595002055,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.003293357789516449,
+              "max_abs": 0.0001220703125,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0037345360033214092,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.00019300953135825694,
+              "max_abs": 0.000244140625,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.00020293041598051786,
+              "max_abs": 6.103515625e-05,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0002396714553469792,
+              "max_abs": 0.00048828125,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.00032511597964912653,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0007111798622645438,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0002966698375530541,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.001472249161452055,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0017566555179655552,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.001671618432737887,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0020031847525388002,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.002657285425812006,
+              "max_abs": 0.01171875,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0011962337885051966,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.002681492595002055,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        128,
+        512
+      ],
+      "amplitude": 1.0,
+      "metrics": {
+        "full": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.0027750395238399506,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.004361716099083424,
+              "max_abs": 0.000244140625,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.004910917952656746,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0005421494133770466,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0003113820857834071,
+              "max_abs": 0.0001220703125,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00032328313682228327,
+              "max_abs": 0.00048828125,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0005129338824190199,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0007586777210235596,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.000454339460702613,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0017867374699562788,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.002748167607933283,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0017309130635112524,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0023808798287063837,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.0038330317474901676,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0011093473294749856,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.0027750395238399506,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        },
+        "chunked": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.0027750395238399506,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0043617174960672855,
+              "max_abs": 0.000244140625,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.004910919815301895,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0005421494133770466,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0003113820857834071,
+              "max_abs": 0.0001220703125,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00032328313682228327,
+              "max_abs": 0.00048828125,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0005129338824190199,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0007586777210235596,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.000454339460702613,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0017867374699562788,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.002748167607933283,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0017309130635112524,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0023808798287063837,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.0038330317474901676,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0011093473294749856,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.0027750395238399506,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        128,
+        512
+      ],
+      "amplitude": 1000.0,
+      "metrics": {
+        "full": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.002846961608156562,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0038137389346957207,
+              "max_abs": 0.000244140625,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.004365835338830948,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.00021176754671614617,
+              "max_abs": 0.0001220703125,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.00023098588280845433,
+              "max_abs": 6.103515625e-05,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00026694501866586506,
+              "max_abs": 0.00048828125,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.00038391814450733364,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0008692745468579233,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0005916439113207161,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.002425506478175521,
+              "max_abs": 0.013671875,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0030150122474879026,
+              "max_abs": 0.01953125,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0032987799495458603,
+              "max_abs": 0.04296875,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.002399692079052329,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.0037942088674753904,
+              "max_abs": 0.0234375,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0014146994799375534,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.002846961608156562,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        },
+        "chunked": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.002846961608156562,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0038137389346957207,
+              "max_abs": 0.000244140625,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.004365835338830948,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.00021176754671614617,
+              "max_abs": 0.0001220703125,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.00023098588280845433,
+              "max_abs": 6.103515625e-05,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00026694501866586506,
+              "max_abs": 0.00048828125,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.00038391814450733364,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0008692745468579233,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0005916439113207161,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.002425506478175521,
+              "max_abs": 0.013671875,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0030150122474879026,
+              "max_abs": 0.01953125,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0032987799495458603,
+              "max_abs": 0.04296875,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.002399692079052329,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.0037942088674753904,
+              "max_abs": 0.0234375,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0014146994799375534,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.002846961608156562,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        512,
+        128
+      ],
+      "amplitude": 0.0,
+      "metrics": {
+        "full": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            }
+          }
+        },
+        "chunked": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        512,
+        128
+      ],
+      "amplitude": 0.001,
+      "metrics": {
+        "full": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.002928911242634058,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0034557455219328403,
+              "max_abs": 0.000244140625,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0036724202800542116,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0011371583677828312,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0023871816229075193,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00178518146276474,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0010267762700095773,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0012190716806799173,
+              "max_abs": 0.01171875,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0012384988367557526,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.003345067612826824,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0046944268979132175,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.003929507452994585,
+              "max_abs": 0.0390625,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0031614014878869057,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.005344787612557411,
+              "max_abs": 0.0390625,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0022105106618255377,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.002928911242634058,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        },
+        "chunked": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.002928911242634058,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.003455747850239277,
+              "max_abs": 0.000244140625,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.003672422841191292,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0011371583677828312,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0023871816229075193,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00178518146276474,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0010267762700095773,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0012190716806799173,
+              "max_abs": 0.01171875,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0012384988367557526,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.003345067612826824,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0046944268979132175,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.003929507452994585,
+              "max_abs": 0.0390625,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0031614014878869057,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.005344787612557411,
+              "max_abs": 0.0390625,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0022105106618255377,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.002928911242634058,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        512,
+        128
+      ],
+      "amplitude": 1.0,
+      "metrics": {
+        "full": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.002234885236248374,
+            "max_abs": 0.00390625,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.003008984262123704,
+              "max_abs": 0.0001220703125,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0034335709642618895,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0003078270819969475,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0003629415587056428,
+              "max_abs": 0.00048828125,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00033718094346113503,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.00048735548625700176,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0004901123465970159,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00030627689557150006,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0015541964676231146,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0017155202804133296,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0016017615562304854,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.002069641835987568,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.002745232079178095,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0008625427726656199,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.002234885236248374,
+              "max_abs": 0.00390625,
+              "equal": false
+            }
+          }
+        },
+        "chunked": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.002234885236248374,
+            "max_abs": 0.00390625,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.003008984262123704,
+              "max_abs": 0.0001220703125,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0034335709642618895,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0003078270819969475,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0003629415587056428,
+              "max_abs": 0.00048828125,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00033718094346113503,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.00048735548625700176,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0004901123465970159,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00030627689557150006,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0015541964676231146,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0017155202804133296,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0016017615562304854,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.002069641835987568,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.002745232079178095,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0008625427726656199,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.002234885236248374,
+              "max_abs": 0.00390625,
+              "equal": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        512,
+        128
+      ],
+      "amplitude": 1000.0,
+      "metrics": {
+        "full": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.002981259487569332,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.003554002847522497,
+              "max_abs": 0.000244140625,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.003609723411500454,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0011103949509561062,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0021870520431548357,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0016056104796007276,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0008896414074115455,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0010321693262085319,
+              "max_abs": 0.01171875,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0010496285976842046,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0024177704472094774,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.004438941366970539,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0022904931101948023,
+              "max_abs": 0.0234375,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0024519613943994045,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.003563482780009508,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0013396261492744088,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.002981259487569332,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        },
+        "chunked": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.002981259487569332,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.003554002847522497,
+              "max_abs": 0.000244140625,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.003609723411500454,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0011103949509561062,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0021870520431548357,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0016056104796007276,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0008896414074115455,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0010321693262085319,
+              "max_abs": 0.01171875,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0010496285976842046,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0024177704472094774,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.004438941366970539,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0022904931101948023,
+              "max_abs": 0.0234375,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0024519613943994045,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.003563482780009508,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0013396261492744088,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.002981259487569332,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "amplitude": 0.0,
+      "metrics": {
+        "full": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            }
+          }
+        },
+        "chunked": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "amplitude": 0.001,
+      "metrics": {
+        "full": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.0026568369939923286,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.003567940555512905,
+              "max_abs": 0.000244140625,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.003613591892644763,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.00040021768654696643,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0008235319401137531,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0011461208341643214,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.00045538609265349805,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0007368201622739434,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00046943093184381723,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.002413246314972639,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0036361580714583397,
+              "max_abs": 0.03515625,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0028295062948018312,
+              "max_abs": 0.046875,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0024977517314255238,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.003851161804050207,
+              "max_abs": 0.0390625,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0013598004588857293,
+              "max_abs": 0.0234375,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.0026568369939923286,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        },
+        "chunked": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.0026568369939923286,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0035679407883435488,
+              "max_abs": 0.000244140625,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.003613592591136694,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.00040021768654696643,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0008235319401137531,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0011461208341643214,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.00045538609265349805,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0007368201622739434,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00046943093184381723,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.002413246314972639,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0036361580714583397,
+              "max_abs": 0.03515625,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0028295062948018312,
+              "max_abs": 0.046875,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0024977517314255238,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.003851161804050207,
+              "max_abs": 0.0390625,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0013598004588857293,
+              "max_abs": 0.0234375,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.0026568369939923286,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "amplitude": 1.0,
+      "metrics": {
+        "full": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.0029313729610294104,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0031587607227265835,
+              "max_abs": 0.0001220703125,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0035608182661235332,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0005277216550894082,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0006226814002729952,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0006920170271769166,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0004647594760172069,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0006821692222729325,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0004661042767111212,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0018838272662833333,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0033259582705795765,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.001965748146176338,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0025066733360290527,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.003678923239931464,
+              "max_abs": 0.0234375,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.001216007978655398,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.0029313729610294104,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        },
+        "chunked": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.0029313729610294104,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0031587607227265835,
+              "max_abs": 0.0001220703125,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0035608182661235332,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.0005277216550894082,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0006226814002729952,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0006920170271769166,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0004647594760172069,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0006821692222729325,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0004661042767111212,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0018838272662833333,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.0033259582705795765,
+              "max_abs": 0.03125,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.001965748146176338,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0025066733360290527,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.003678923239931464,
+              "max_abs": 0.0234375,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.001216007978655398,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.0029313729610294104,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "amplitude": 1000.0,
+      "metrics": {
+        "full": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.002565078204497695,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.003445450682193041,
+              "max_abs": 0.0001220703125,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0037824695464223623,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.00043974455911666155,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0005152929225005209,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00040051271207630634,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0006114417337812483,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0009504427434876561,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00047038967022672296,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0024551483802497387,
+              "max_abs": 0.017578125,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.003190539078786969,
+              "max_abs": 0.02734375,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0034848719369620085,
+              "max_abs": 0.0625,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0022961245849728584,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.0031816139817237854,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0009619436459615827,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.002565078204497695,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        },
+        "chunked": {
+          "output": {
+            "finite": true,
+            "relative_l2": 0.002565078204497695,
+            "max_abs": 0.0078125,
+            "equal": false
+          },
+          "stages": {
+            "ns.entry": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.normalized": {
+              "finite": true,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "equal": true
+            },
+            "ns.0.gram": {
+              "finite": true,
+              "relative_l2": 0.0034454488195478916,
+              "max_abs": 0.0001220703125,
+              "equal": false
+            },
+            "ns.0.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0037824688479304314,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.0.output": {
+              "finite": true,
+              "relative_l2": 0.00043974455911666155,
+              "max_abs": 0.001953125,
+              "equal": false
+            },
+            "ns.1.gram": {
+              "finite": true,
+              "relative_l2": 0.0005152929225005209,
+              "max_abs": 0.0009765625,
+              "equal": false
+            },
+            "ns.1.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00040051271207630634,
+              "max_abs": 0.00390625,
+              "equal": false
+            },
+            "ns.1.output": {
+              "finite": true,
+              "relative_l2": 0.0006114417337812483,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.2.gram": {
+              "finite": true,
+              "relative_l2": 0.0009504427434876561,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.2.polynomial": {
+              "finite": true,
+              "relative_l2": 0.00047038967022672296,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.2.output": {
+              "finite": true,
+              "relative_l2": 0.0024551483802497387,
+              "max_abs": 0.017578125,
+              "equal": false
+            },
+            "ns.3.gram": {
+              "finite": true,
+              "relative_l2": 0.003190539078786969,
+              "max_abs": 0.02734375,
+              "equal": false
+            },
+            "ns.3.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0034848719369620085,
+              "max_abs": 0.0625,
+              "equal": false
+            },
+            "ns.3.output": {
+              "finite": true,
+              "relative_l2": 0.0022961245849728584,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.gram": {
+              "finite": true,
+              "relative_l2": 0.0031816139817237854,
+              "max_abs": 0.015625,
+              "equal": false
+            },
+            "ns.4.polynomial": {
+              "finite": true,
+              "relative_l2": 0.0009619436459615827,
+              "max_abs": 0.0078125,
+              "equal": false
+            },
+            "ns.4.output": {
+              "finite": true,
+              "relative_l2": 0.002565078204497695,
+              "max_abs": 0.0078125,
+              "equal": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "counts": {
+    "cann_scaled:capability:flush": 2,
+    "cann_scaled:capability:call": 2,
+    "gram:baseline:flush": 12,
+    "gram:baseline:call": 12,
+    "gram:full:flush": 12,
+    "gram:full:call": 12,
+    "gram:chunked:flush": 12,
+    "gram:chunked:call": 12,
+    "gram:output_metrics:flush": 24,
+    "gram:output_metrics:call": 24,
+    "gram:stage_metrics:flush": 408,
+    "gram:stage_metrics:call": 408
+  },
+  "monitors": [
+    {
+      "time": 1793847244.97584,
+      "physical_card": 5,
+      "valid": true,
+      "pids": [
+        1999763
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 5\n\tProcess id:1999763 Process name:python            Process memory(MB):560\n\n"
+    },
+    {
+      "time": 1793847245.1127033,
+      "physical_card": 5,
+      "valid": true,
+      "pids": [
+        1999763
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 5\n\tProcess id:1999763 Process name:python            Process memory(MB):626\n\n"
+    },
+    {
+      "time": 1793847245.275177,
+      "physical_card": 5,
+      "valid": true,
+      "pids": [
+        1999763
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 5\n\tProcess id:1999763 Process name:python            Process memory(MB):626\n\n"
+    },
+    {
+      "time": 1793847245.4359808,
+      "physical_card": 5,
+      "valid": true,
+      "pids": [
+        1999763
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 5\n\tProcess id:1999763 Process name:python            Process memory(MB):634\n\n"
+    },
+    {
+      "time": 1793847245.5437248,
+      "physical_card": 5,
+      "valid": true,
+      "pids": [
+        1999763
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 5\n\tProcess id:1999763 Process name:python            Process memory(MB):634\n\n"
+    }
+  ],
+  "interference_detected": false,
+  "flush_call_pairs_equal": true
+}

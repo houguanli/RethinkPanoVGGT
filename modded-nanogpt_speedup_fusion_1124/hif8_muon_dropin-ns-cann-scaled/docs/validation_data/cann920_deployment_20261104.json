@@ -1,0 +1,36 @@
+{
+  "scope": "process-local official CANN9.2 + bundled cann_ops_nn; no system/default CANN switch; 950PR proxy only",
+  "cann_root": "/data/g84409744/cann_ops_nn_install_20261104/cann920",
+  "python": "/data/g84409744/cann_ops_nn_install_20261104/venv920/bin/python",
+  "default_cann_target": "/usr/local/Ascend/cann-9.1.0",
+  "source_urls": [
+    "https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.2.0/Ascend-cann-950-ops_9.2.0_linux-x86_64.run",
+    "https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.2.0/Ascend-cann-toolkit_9.2.0_linux-x86_64.run"
+  ],
+  "files": {
+    "/data/g84409744/cann_ops_nn_install_20261104/env920.sh": {
+      "bytes": 1336,
+      "sha256": "3e612d80b3d5f523609b80dd7fd83fdd3187b5b2b5a5d2b904ca9cf257e8a47b"
+    },
+    "/data/g84409744/cann_ops_nn_install_20261104/cann920/set_env.sh": {
+      "bytes": 5136,
+      "sha256": "c969100c44e08872dd86ffde3b4f4a00359038dc864ffb4fcdd80b892597253d"
+    },
+    "/data/g84409744/cann_ops_nn_install_20261104/cann920/x86_64-linux/lib64/libopapi_nn.so": {
+      "bytes": 19240696,
+      "sha256": "fbbd92168b4e205766e0bcb56df8e0c177b6eb3a970c0b78357e533b63a10525"
+    },
+    "/data/g84409744/cann_ops_nn_install_20261104/downloads/Ascend-cann-950-ops_9.2.0_linux-x86_64.run": {
+      "bytes": 2942870822,
+      "sha256": "ef288ad94c15c54e5a6647197cf745ffd75f686b62ec0b8b678a8e03bd5834bf"
+    },
+    "/data/g84409744/cann_ops_nn_install_20261104/downloads/Ascend-cann-toolkit_9.2.0_linux-x86_64.run": {
+      "bytes": 1362158004,
+      "sha256": "392abfe9d605b40ad1a4855e66f01eae5be6c3a898e27af086b737634371e775"
+    },
+    "/data/g84409744/cann_ops_nn_install_20261104/cann920/python/site-packages/cann_ops_nn-1.0.1-py3-none-any.whl": {
+      "bytes": 180986,
+      "sha256": "157104ab835a0da394bd88f0737e744f00ce54e577f9c3a5e31c8582d2e4c3b1"
+    }
+  }
+}

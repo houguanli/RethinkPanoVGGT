@@ -1,0 +1,233 @@
+--- a/PanGu/optimizer/muon.py
++++ b/PanGu/optimizer/muon.py
+@@ -7,10 +7,13 @@
+ import math
+ import numpy as np
+ from collections import defaultdict
++from functools import lru_cache
++from importlib import import_module
+ import torch.distributed as dist
+ from PanGu.training.global_vars import get_args
+ from PanGu.utils.core_utils import to_local_if_dtensor
+ from PanGu.monitor.logger import log_single_rank
++from PanGu.optimizer import hif8_optimizer_state
+ from PanGu.optimizer.optimizer import zeros_like_state
+ from PanGu.optimizer.hif8_optimizer_state import (
+     quantize_hif8_momentum,
+@@ -237,6 +240,27 @@
+             )
+         self._hif8_muon_step = 0
+         self._hif8_warmup_switch_logged = False
++        if self.use_hif8_muon_state and os.environ.get("HIF8_MUON_FUSED_CODE256", "0").strip() == "1":
++            getter = getattr(hif8_optimizer_state, "_get_fused_codec", None)
++            if callable(getter) and not hasattr(getter, "cache_info"):
++                hif8_optimizer_state._get_fused_codec = lru_cache(maxsize=16)(getter)
++        self._code256_producer_dir = os.environ.get("HIF8_MUON_CODE256_PRODUCER_DIR", "").strip()
++        self._code256_producers = {}
++        reference_name = os.environ.get("HIF8_MUON_CODE256_REFERENCE_MODULE", "").strip()
++        if (self._code256_producer_dir or reference_name) and (
++            not self.use_hif8_muon_state
++            or not self.hif8_muon_companding
++            or self.hif8_muon_companding_gamma != 3.0
++            or self.hif8_muon_group_size != 128
++            or os.environ.get("MUON_COMPANDING_IMPL", "pow").strip().lower() != "code256_int32"
++            or getattr(hif8_optimizer_state, "HIF8_INPUT_WEIGHT_MAX", None) != 224.0
++        ):
++            raise ValueError(
++                "Code256 momentum requires HiF8 state, code256_int32, gamma=3, group_size=128 and m=224"
++            )
++        self._code256_reference = import_module(reference_name) if reference_name else None
++        if self._code256_reference is not None and self._code256_reference.implementation() != "code256_int32":
++            raise ValueError("Code256 reference module must use MUON_COMPANDING_IMPL=code256_int32")
+         if self.use_hif8_muon_state and (not dist.is_initialized() or dist.get_rank() == 0):
+             print(
+                 "[HiF8 Muon] enabled=1 "
+@@ -253,6 +277,93 @@
+         self.tp_group = tp_group
+         self.dist_metas = dist_metas
+         self.gbuf_bucket_boundary_map = gbuf_bucket_boundary_map
++
++    def load_state_dict(self, state_dict):
++        if not self.use_hif8_muon_state:
++            return super().load_state_dict(state_dict)
++
++        protected = {}
++
++        def protect_momentum(optimizer, checkpoint):
++            states = checkpoint["state"].copy()
++            q_key, scale_key = "muon_buffer_q", "muon_buffer_scale"
++            for saved, current in zip(checkpoint["param_groups"], optimizer.param_groups):
++                if not saved.get("use_muon", current.get("use_muon", False)):
++                    continue
++                for index, parameter in zip(saved["params"], current["params"]):
++                    state = states.get(index, {})
++                    if q_key in state or scale_key in state:
++                        if q_key not in state or scale_key not in state:
++                            raise ValueError("HiF8 Muon checkpoint requires both codes and scale")
++                        q, scale = (to_local_if_dtensor(state[key]) for key in (q_key, scale_key))
++                        if q.dtype != torch.uint8 or scale.dtype != torch.float32:
++                            raise TypeError("HiF8 Muon checkpoint requires uint8 codes and FP32 scale")
++                        tensors = {q_key: q, scale_key: scale}
++                    elif "muon_buffer" in state:
++                        tensors = {"muon_buffer": to_local_if_dtensor(state["muon_buffer"]).float()}
++                    else:
++                        continue
++                    device = to_local_if_dtensor(parameter).device
++                    protected[parameter] = {
++                        key: value.to(device=device, copy=True) for key, value in tensors.items()
++                    }
++                    states[index] = {key: value for key, value in state.items() if key not in tensors}
++            return {**checkpoint, "state": states}
++
++        def restore_momentum(optimizer):
++            for parameter, state in protected.items():
++                optimizer.state[parameter].update(state)
++
++        # Protect momentum from PyTorch's parameter-dtype casting during checkpoint load.
++        pre = self.register_load_state_dict_pre_hook(protect_momentum)
++        post = self.register_load_state_dict_post_hook(restore_momentum, prepend=True)
++        try:
++            return super().load_state_dict(state_dict)
++        finally:
++            pre.remove()
++            post.remove()
++
++    def _try_code256_producer(self, state, gradient, momentum):
++        q = state["muon_buffer_q"]
++        scale = state.get("muon_buffer_scale")
++        if scale is None or gradient.device.type != "npu" or q.numel() != gradient.numel():
++            return None
++        producer = self._code256_producers.get(gradient.device)
++        if producer is None:
++            from hif8_muon_dropin.experimental.code256_native_quant import Code256NativeQuantProducer
++
++            if self._code256_reference is None:
++                table = hif8_optimizer_state._code256_table(gradient.device)
++            else:
++                table = self._code256_reference.code_table_for(gradient.device)
++            producer = Code256NativeQuantProducer(
++                self._code256_producer_dir,
++                device=gradient.device,
++                table=table,
++            )
++            self._code256_producers[gradient.device] = producer
++        return producer.maybe_update_(q, scale, gradient, beta=momentum)
++
++    def _encode_hif8_momentum(self, buffer):
++        if self._code256_reference is not None or self._code256_producer_dir:
++            from hif8_muon_dropin.experimental.code256_native_quant import encode_native_momentum
++
++            return encode_native_momentum(buffer)
++        return quantize_hif8_momentum(
++            buffer, group_size=self.hif8_muon_group_size,
++            companding=self.hif8_muon_companding, gamma=self.hif8_muon_companding_gamma,
++        )
++
++    def _decode_hif8_momentum(self, q, scale, shape):
++        if self._code256_reference is not None:
++            return self._code256_reference.inverse_codes(q, scale, shape, self.hif8_muon_companding_gamma)
++        return dequantize_hif8_momentum(
++            q,
++            scale,
++            shape,
++            companding=self.hif8_muon_companding,
++            gamma=self.hif8_muon_companding_gamma,
++        )
+ 
+     def _update_muon_momentum(self) -> Dict[Tuple[int, int], Dict[torch.nn.Parameter, torch.Tensor]]:
+         """Build Muon NS inputs locally."""
+@@ -332,56 +443,50 @@
+                         ns_input = g_for_ns.bfloat16()
+                         if self._hif8_muon_step == self.hif8_muon_warmup_steps:
+                             with torch.profiler.record_function("HIF8_MUON_WARMUP_SWITCH_QUANT"):
+-                                q, scale = quantize_hif8_momentum(
+-                                    buf, group_size=self.hif8_muon_group_size,
+-                                    companding=self.hif8_muon_companding,
+-                                    gamma=self.hif8_muon_companding_gamma,
+-                                )
++                                q, scale = self._encode_hif8_momentum(buf)
+                             state["muon_buffer_q"] = q
+                             state["muon_buffer_scale"] = scale
+                             del state["muon_buffer"]
+                             del buf, q, scale
+                     else:
+-                        # HiF8 state is uint8 payload + group FP32 scales.
+-                        # The FP32 momentum used during computation is TEMPORARY.
+-                        if "muon_buffer_q" in state:
+-                            if "muon_buffer_scale" not in state:
+-                                raise RuntimeError("Missing muon_buffer_scale in HiF8 state")
+-                            with torch.profiler.record_function("HIF8_MUON_DEQUANT"):
+-                                buf = dequantize_hif8_momentum(
+-                                    state["muon_buffer_q"],
+-                                    state["muon_buffer_scale"],
+-                                    g.shape,
+-                                    companding=self.hif8_muon_companding,
+-                                    gamma=self.hif8_muon_companding_gamma,
++                        ns_input = None
++                        if self._code256_producer_dir and group["nesterov"] and "muon_buffer_q" in state:
++                            ns_input = self._try_code256_producer(state, g_fp32, momentum)
++                        if ns_input is None:
++                            # HiF8 state is uint8 payload + group FP32 scales.
++                            # The FP32 momentum used during computation is TEMPORARY.
++                            if "muon_buffer_q" in state:
++                                if "muon_buffer_scale" not in state:
++                                    raise RuntimeError("Missing muon_buffer_scale in HiF8 state")
++                                with torch.profiler.record_function("HIF8_MUON_DEQUANT"):
++                                    buf = self._decode_hif8_momentum(
++                                        state["muon_buffer_q"],
++                                        state["muon_buffer_scale"],
++                                        g.shape,
++                                    )
++                            elif "muon_buffer" in state:
++                                # Convert old FP32 state on its first HiF8 step.
++                                buf = state["muon_buffer"].float().clone()
++                                del state["muon_buffer"]
++                            else:
++                                buf = torch.zeros_like(g_fp32)
++
++                            with torch.profiler.record_function("HIF8_MUON_MOMENTUM"):
++                                buf.mul_(momentum).add_(g_fp32)
++                                g_for_ns = (
++                                    g_fp32.add(buf, alpha=momentum)
++                                    if group['nesterov'] else buf
+                                 )
+-                        elif "muon_buffer" in state:
+-                            # Convert old FP32 state on its first HiF8 step.
+-                            buf = state["muon_buffer"].float().clone()
+-                            del state["muon_buffer"]
+-                        else:
+-                            buf = torch.zeros_like(g_fp32)
+-
+-                        with torch.profiler.record_function("HIF8_MUON_MOMENTUM"):
+-                            buf.mul_(momentum).add_(g_fp32)
+-                            g_for_ns = (
+-                                g_fp32.add(buf, alpha=momentum)
+-                                if group['nesterov'] else buf
+-                            )
+-                            ns_input = g_for_ns.bfloat16()
+-                        with torch.profiler.record_function("HIF8_MUON_QUANT"):
+-                            q, scale = quantize_hif8_momentum(
+-                                buf, group_size=self.hif8_muon_group_size,
+-                                companding=self.hif8_muon_companding,
+-                                gamma=self.hif8_muon_companding_gamma,
+-                            )
+-                        if "muon_buffer_q" in state:
+-                            state["muon_buffer_q"].copy_(q)
+-                            state["muon_buffer_scale"].copy_(scale)
+-                        else:
+-                            state["muon_buffer_q"] = q
+-                            state["muon_buffer_scale"] = scale
+-                        del buf, q, scale
++                                ns_input = g_for_ns.bfloat16()
++                            with torch.profiler.record_function("HIF8_MUON_QUANT"):
++                                q, scale = self._encode_hif8_momentum(buf)
++                            if "muon_buffer_q" in state:
++                                state["muon_buffer_q"].copy_(q)
++                                state["muon_buffer_scale"].copy_(scale)
++                            else:
++                                state["muon_buffer_q"] = q
++                                state["muon_buffer_scale"] = scale
++                            del buf, q, scale
+                     del g_fp32
+                     # Never preserve the temporary FP32 buffer in self.state[p].
+ 

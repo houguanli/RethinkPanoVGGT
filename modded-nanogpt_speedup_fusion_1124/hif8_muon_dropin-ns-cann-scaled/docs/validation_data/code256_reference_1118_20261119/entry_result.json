@@ -1,0 +1,171 @@
+{
+  "reference_sha256": "43de6394f23350be4eb3dd2f39dcc583607319d1b3242e66bc41d6f60231f378",
+  "before_sha256": "e01a18860eff91f85c731ace1982195b9c38205eb025695290c89879186d10b4",
+  "after_sha256": "3f1619655c9567d720a07cd24df2db77d93efffd18ce8e1bc8b348ac7da3fd02",
+  "script_sha256": "734ac4d3bc324b8d157cad65d4c9b85110c37fda7190e71e2b5a8cac4123223c",
+  "complete": true,
+  "metadata": {
+    "physical_card": 6,
+    "logical_card": 0,
+    "target": "a5pr",
+    "runtime_total_memory": 132096634880,
+    "properties": "_NPUDeviceProperties(name='Ascend950PR_957b', total_memory=125977MB, cube_core_num=28, vector_core_num=56, L2_cache_size=112MB)",
+    "torch": "2.10.0+cpu",
+    "torch_npu": "2.10.0",
+    "eviction_bytes": 268435456,
+    "allow_hf32": false,
+    "precision_scope": "NPU backend smoke, not full Pangu/FSDP training or loss acceptance"
+  },
+  "entry": [
+    {
+      "recipe": "1118",
+      "shape": [
+        16,
+        128
+      ],
+      "warmup": 0,
+      "nesterov": true,
+      "producer_used": true,
+      "max_bit_mismatches": {
+        "q": 0,
+        "scale_fp32": 0,
+        "ns_bf16": 0,
+        "warmup_fp32": 0
+      },
+      "steps": 12
+    },
+    {
+      "recipe": "1118",
+      "shape": [
+        9,
+        128
+      ],
+      "warmup": 2,
+      "nesterov": true,
+      "producer_used": true,
+      "max_bit_mismatches": {
+        "q": 0,
+        "scale_fp32": 0,
+        "ns_bf16": 0,
+        "warmup_fp32": 0
+      },
+      "steps": 12
+    },
+    {
+      "recipe": "1118",
+      "shape": [
+        3,
+        43
+      ],
+      "warmup": 0,
+      "nesterov": true,
+      "producer_used": false,
+      "max_bit_mismatches": {
+        "q": 0,
+        "scale_fp32": 0,
+        "ns_bf16": 0,
+        "warmup_fp32": 0
+      },
+      "steps": 12
+    },
+    {
+      "recipe": "1118",
+      "shape": [
+        8,
+        128
+      ],
+      "warmup": 0,
+      "nesterov": false,
+      "producer_used": false,
+      "max_bit_mismatches": {
+        "q": 0,
+        "scale_fp32": 0,
+        "ns_bf16": 0,
+        "warmup_fp32": 0
+      },
+      "steps": 12
+    },
+    {
+      "recipe": "pangu",
+      "shape": [
+        16,
+        128
+      ],
+      "warmup": 0,
+      "nesterov": true,
+      "producer_used": true,
+      "max_bit_mismatches": {
+        "q": 0,
+        "scale_fp32": 0,
+        "ns_bf16": 0,
+        "warmup_fp32": 0
+      },
+      "steps": 12
+    },
+    {
+      "recipe": "pangu",
+      "shape": [
+        3,
+        43
+      ],
+      "warmup": 0,
+      "nesterov": true,
+      "producer_used": false,
+      "max_bit_mismatches": {
+        "q": 0,
+        "scale_fp32": 0,
+        "ns_bf16": 0,
+        "warmup_fp32": 0
+      },
+      "steps": 12
+    }
+  ],
+  "cube_lut": [
+    {
+      "target": 15.0,
+      "steps": 12,
+      "numel": 65536,
+      "max_bit_mismatches": {
+        "q": 0,
+        "scale_fp32": 0,
+        "ns_bf16": 0
+      }
+    },
+    {
+      "target": 224.0,
+      "steps": 12,
+      "numel": 65536,
+      "max_bit_mismatches": {
+        "q": 0,
+        "scale_fp32": 0,
+        "ns_bf16": 0
+      }
+    }
+  ],
+  "interference": false,
+  "counts": {
+    "entry:table:pangu:flush": 1,
+    "entry:table:pangu:call": 1,
+    "entry:table:reference:flush": 1,
+    "entry:table:reference:call": 1,
+    "entry:native:flush": 72,
+    "entry:native:call": 72,
+    "entry:patched:flush": 72,
+    "entry:patched:call": 72,
+    "entry:compare:flush": 72,
+    "entry:compare:call": 72,
+    "cube:init:flush": 2,
+    "cube:init:call": 2,
+    "cube:1118_native:flush": 24,
+    "cube:1118_native:call": 24,
+    "cube:producer:flush": 24,
+    "cube:producer:call": 24,
+    "cube:compare:flush": 24,
+    "cube:compare:call": 24
+  },
+  "monitor_summary": {
+    "observations": 4,
+    "invalid_samples": 0,
+    "other_process_samples": 0
+  }
+}

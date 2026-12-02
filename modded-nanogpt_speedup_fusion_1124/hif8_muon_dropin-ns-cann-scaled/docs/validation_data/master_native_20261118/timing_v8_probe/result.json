@@ -1,0 +1,6068 @@
+{
+  "complete": true,
+  "hostname": "aa",
+  "args": {
+    "physical_card": 1,
+    "build_dir": "build_v8",
+    "output": "/data/g84409744/master_native_codec_20261118/evidence/paper_master_timing_probe_v8_card1",
+    "steps": 500,
+    "chunk_elements": 16777216,
+    "benchmark": true,
+    "time_reference": false,
+    "numels": [
+      62914560,
+      125829120
+    ],
+    "samples": 3,
+    "warmup": 1,
+    "rounds": 1
+  },
+  "scope": "native HiF8 master codec only; no whole-network loss or communication acceptance",
+  "source_sha256": {
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/master_kernels.py": "53b28c75ccb763e8347e5b709d564f481af79fc29faf587fc6ab0978fd8185db",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/master_codec.py": "a695ad84dce02d8daea9d313a24827e5d1ddbbc4172dfeabc4d12429e80610f1",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/master_reference.py": "96d3946bdc5b179604b679ba47e173f28f10ee039e6177055b734edf18b1fe49",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/master_validate.py": "ca042f9bbe54f25d687b1eb0660e4b9c74931052a9863ce6347e9f9a357e700d",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/master_build.py": "a5acc7f878de9452c1430177bb9d21451ee5d5db509413956ca674fe8cf42c3b",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/delayed_scaling.py": "25b48d268c6400e6c7d62e1fcf05b220cce2ac8df943f54b0691dd83ade4b3ca",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/validate.py": "af4feb4fadfa7fc25c9ab71f3a818da77229ffc41468bf02471f5b8993ebf0ed",
+    "/data/g84409744/master_native_codec_20261118/hif8_muon_dropin/hardware.py": "3471886e16c8e97b5f0724735e92cd48877bda18fd368879656ad4e56165a8e7"
+  },
+  "metadata": {
+    "physical_card": 1,
+    "logical_card": 0,
+    "properties": "_NPUDeviceProperties(name='Ascend950PR_957b', total_memory=125977MB, cube_core_num=28, vector_core_num=56, uuid=0008d80a-d200-0000-0000-000300010000, L2_cache_size=112MB)",
+    "runtime_total_memory": 132096634880,
+    "npu_smi_before": "+-------------------------------------------------------------------------------------------------+\n| npu-smi 25.7.rc1                                 Version: 25.7.rc1                              |\n+--------+------------------+---------------+-----------------------------------------------------+\n| NPU ID | Name             | Health        | Power(W)    Temp(C)           Hugepages-Usage(page) |\n|        |                  | Bus-Id        | NPU Util(%) Memory-Usage(MB)  HBM-Usage(MB)         |\n+========+==================+===============+=====================================================+\n| 0      | Ascend950PR      | OK            | 288.9       77                0     / 0             |\n|        |                  | 0000:01:00.0  | 0           0    / 0          10599 / 114688        |\n+========+==================+===============+=====================================================+\n| 1      | Ascend950PR      | OK            | 189.3       59                0     / 0             |\n|        |                  | 0000:11:00.0  | 0           0    / 0          5447  / 131072        |\n+========+==================+===============+=====================================================+\n| 2      | Ascend950PR      | OK            | 248.7       61                0     / 0             |\n|        |                  | 0000:61:00.0  | 0           0    / 0          18089 / 114688        |\n+========+==================+===============+=====================================================+\n| 3      | Ascend950PR      | OK            | 251.0       60                0     / 0             |\n|        |                  | 0000:71:00.0  | 0           0    / 0          66185 / 114688        |\n+========+==================+===============+=====================================================+\n| 4      | Ascend950PR      | OK            | 239.0       61                0     / 0             |\n|        |                  | 0000:81:00.0  | 0           0    / 0          5214  / 114688        |\n+========+==================+===============+=====================================================+\n| 5      | Ascend950PR      | OK            | 194.9       60                0     / 0             |\n|        |                  | 0000:91:00.0  | 0           0    / 0          4830  / 114688        |\n+========+==================+===============+=====================================================+\n| 6      | Ascend950PR      | OK            | 595.6       99                0     / 0             |\n|        |                  | 0000:E1:00.0  | 100         0    / 0          40768 / 131072        |\n+========+==================+===============+=====================================================+\n| 7      | Ascend950PR      | Alarm         | 410.7       102               0     / 0             |\n|        |                  | 0000:F1:00.0  | 100         0    / 0          67410 / 131072        |\n+========+==================+===============+=====================================================+\n+---------------------------+---------------+-----------------------------------------------------+\n| NPU ID                    | Process id    | Process name             | Process memory(MB)       |\n+===========================+===============+=====================================================+\n| 0                         | 16639         | python3                  | 4448                    |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 1                                                             |\n+===========================+===============+=====================================================+\n| 2                         | 1718960       | python3.11               | 2815                    |\n| 2                         | 1718966       | python3.11               | 833                     |\n| 2                         | 1718948       | python3.11               | 603                     |\n+===========================+===============+=====================================================+\n| 3                         | 1718963       | python3.11               | 579                     |\n| 3                         | 1718969       | python3.11               | 52208                   |\n| 3                         | 1718951       | python3.11               | 517                     |\n+===========================+===============+=====================================================+\n| 4                         | 3999440       | python3                  | 279                     |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 5                                                             |\n+===========================+===============+=====================================================+\n| 6                         | 29569         | python                   | 34180                   |\n+===========================+===============+=====================================================+\n| 7                         | 4067333       | python                   | 61430                   |\n+===========================+===============+=====================================================+\n",
+    "npu_smi_after_context": "+-------------------------------------------------------------------------------------------------+\n| npu-smi 25.7.rc1                                 Version: 25.7.rc1                              |\n+--------+------------------+---------------+-----------------------------------------------------+\n| NPU ID | Name             | Health        | Power(W)    Temp(C)           Hugepages-Usage(page) |\n|        |                  | Bus-Id        | NPU Util(%) Memory-Usage(MB)  HBM-Usage(MB)         |\n+========+==================+===============+=====================================================+\n| 0      | Ascend950PR      | OK            | 289.1       77                0     / 0             |\n|        |                  | 0000:01:00.0  | 0           0    / 0          10599 / 114688        |\n+========+==================+===============+=====================================================+\n| 1      | Ascend950PR      | OK            | 253.7       59                0     / 0             |\n|        |                  | 0000:11:00.0  | 0           0    / 0          5951  / 131072        |\n+========+==================+===============+=====================================================+\n| 2      | Ascend950PR      | OK            | 187.4       61                0     / 0             |\n|        |                  | 0000:61:00.0  | 0           0    / 0          18090 / 114688        |\n+========+==================+===============+=====================================================+\n| 3      | Ascend950PR      | OK            | 251.0       61                0     / 0             |\n|        |                  | 0000:71:00.0  | 0           0    / 0          66185 / 114688        |\n+========+==================+===============+=====================================================+\n| 4      | Ascend950PR      | OK            | 185.0       62                0     / 0             |\n|        |                  | 0000:81:00.0  | 0           0    / 0          5278  / 114688        |\n+========+==================+===============+=====================================================+\n| 5      | Ascend950PR      | OK            | 195.0       61                0     / 0             |\n|        |                  | 0000:91:00.0  | 0           0    / 0          4830  / 114688        |\n+========+==================+===============+=====================================================+\n| 6      | Ascend950PR      | OK            | 599.4       99                0     / 0             |\n|        |                  | 0000:E1:00.0  | 100         0    / 0          40769 / 131072        |\n+========+==================+===============+=====================================================+\n| 7      | Ascend950PR      | Alarm         | 443.6       102               0     / 0             |\n|        |                  | 0000:F1:00.0  | 100         0    / 0          67409 / 131072        |\n+========+==================+===============+=====================================================+\n+---------------------------+---------------+-----------------------------------------------------+\n| NPU ID                    | Process id    | Process name             | Process memory(MB)       |\n+===========================+===============+=====================================================+\n| 0                         | 16639         | python3                  | 4448                    |\n+===========================+===============+=====================================================+\n| 1                         | 117684        | python                   | 536                     |\n+===========================+===============+=====================================================+\n| 2                         | 1718960       | python3.11               | 2815                    |\n| 2                         | 1718966       | python3.11               | 833                     |\n| 2                         | 1718948       | python3.11               | 603                     |\n+===========================+===============+=====================================================+\n| 3                         | 1718963       | python3.11               | 579                     |\n| 3                         | 1718969       | python3.11               | 52208                   |\n| 3                         | 1718951       | python3.11               | 517                     |\n+===========================+===============+=====================================================+\n| 4                         | 3999440       | python3                  | 279                     |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 5                                                             |\n+===========================+===============+=====================================================+\n| 6                         | 29569         | python                   | 34180                   |\n+===========================+===============+=====================================================+\n| 7                         | 4067333       | python                   | 61430                   |\n+===========================+===============+=====================================================+\n",
+    "pid": 117684,
+    "torch": "2.10.0+cpu",
+    "torch_npu": "2.10.0",
+    "eviction_bytes": 268435456,
+    "stream": 106634240461224,
+    "allow_hf32": false,
+    "cube_math_type": "None",
+    "target": "a5pr",
+    "qualification": "current device/stack only",
+    "precision_scope": "NPU backend smoke, not full Pangu/FSDP training or loss acceptance"
+  },
+  "delayed_policies": [
+    {
+      "name": "period10_history1_power1",
+      "samples": 500,
+      "checks": [
+        {
+          "step": 1,
+          "equal": true,
+          "count": 0,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 10,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 20,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 127,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 128,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 129,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 137,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 256,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 500,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        }
+      ],
+      "scope": "controller arithmetic/timing semantics; not backward GEMM or training loss"
+    },
+    {
+      "name": "period20_history1_power1",
+      "samples": 500,
+      "checks": [
+        {
+          "step": 1,
+          "equal": true,
+          "count": 0,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 10,
+          "equal": true,
+          "count": 0,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 20,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 127,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 128,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 129,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 137,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 256,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 500,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        }
+      ],
+      "scope": "controller arithmetic/timing semantics; not backward GEMM or training loss"
+    },
+    {
+      "name": "period10_history1_power0",
+      "samples": 500,
+      "checks": [
+        {
+          "step": 1,
+          "equal": true,
+          "count": 0,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 10,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 20,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 127,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 128,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 129,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 137,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 256,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 500,
+          "equal": true,
+          "count": 1,
+          "cursor": 0,
+          "needs_current_next": false
+        }
+      ],
+      "scope": "controller arithmetic/timing semantics; not backward GEMM or training loss"
+    },
+    {
+      "name": "period1_history128_power0",
+      "samples": 500,
+      "checks": [
+        {
+          "step": 1,
+          "equal": true,
+          "count": 1,
+          "cursor": 1,
+          "needs_current_next": true
+        },
+        {
+          "step": 10,
+          "equal": true,
+          "count": 10,
+          "cursor": 10,
+          "needs_current_next": true
+        },
+        {
+          "step": 20,
+          "equal": true,
+          "count": 20,
+          "cursor": 20,
+          "needs_current_next": true
+        },
+        {
+          "step": 127,
+          "equal": true,
+          "count": 127,
+          "cursor": 127,
+          "needs_current_next": true
+        },
+        {
+          "step": 128,
+          "equal": true,
+          "count": 128,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 129,
+          "equal": true,
+          "count": 128,
+          "cursor": 1,
+          "needs_current_next": false
+        },
+        {
+          "step": 137,
+          "equal": true,
+          "count": 128,
+          "cursor": 9,
+          "needs_current_next": false
+        },
+        {
+          "step": 256,
+          "equal": true,
+          "count": 128,
+          "cursor": 0,
+          "needs_current_next": false
+        },
+        {
+          "step": 500,
+          "equal": true,
+          "count": 128,
+          "cursor": 116,
+          "needs_current_next": false
+        }
+      ],
+      "scope": "controller arithmetic/timing semantics; not backward GEMM or training loss"
+    }
+  ],
+  "margin_search": [
+    {
+      "policy": "period10_history1_power0",
+      "observation": 100,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period10_history1_power0",
+      "observation": 200,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period10_history1_power0",
+      "observation": 300,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period10_history1_power0",
+      "observation": 400,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period10_history1_power0",
+      "observation": 500,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period1_history128_power0",
+      "observation": 100,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period1_history128_power0",
+      "observation": 200,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period1_history128_power0",
+      "observation": 300,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period1_history128_power0",
+      "observation": 400,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    },
+    {
+      "policy": "period1_history128_power0",
+      "observation": 500,
+      "valid": true,
+      "target_amax": 15.0,
+      "candidate_count": 7,
+      "explicit_sync": true
+    }
+  ],
+  "accuracy": [
+    {
+      "kind": "tail",
+      "numel": 0,
+      "state": {
+        "q": {
+          "equal": true,
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "rho": {
+          "equal": true,
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "equal": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 1,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 7,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 63,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 64,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 65,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 127,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 128,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 129,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 8191,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 8192,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 8193,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "tail",
+      "numel": 16385,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    },
+    {
+      "kind": "native_midpoint_golden",
+      "numel": 1016,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      }
+    }
+  ],
+  "domain_rejections": [
+    {
+      "input": "40960.0",
+      "rejected": true
+    },
+    {
+      "input": "inf",
+      "rejected": true
+    },
+    {
+      "input": "nan",
+      "rejected": true
+    }
+  ],
+  "trajectory": [
+    {
+      "step": 1,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "amax_equal": true
+    },
+    {
+      "step": 2,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "amax_equal": true
+    },
+    {
+      "step": 3,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "amax_equal": true
+    },
+    {
+      "step": 20,
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      },
+      "merge": {
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "equal": true
+      },
+      "amax_equal": true
+    }
+  ],
+  "checkpoint": {
+    "q": {
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "equal": true
+    },
+    "rho": {
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "equal": true
+    },
+    "scale": {
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "equal": true
+    }
+  },
+  "scaling_trajectories": {
+    "current": [
+      {
+        "step": 1,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 5.709104016204947e-07,
+          "max_abs": 1.043081283569336e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02636917307972908,
+          "max_abs": 0.0038990750908851624,
+          "equal": false
+        }
+      },
+      {
+        "step": 2,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 6.975312771828612e-07,
+          "max_abs": 1.1920928955078125e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026325779035687447,
+          "max_abs": 0.003796488046646118,
+          "equal": false
+        }
+      },
+      {
+        "step": 3,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 8.148113579409255e-07,
+          "max_abs": 1.7136335372924805e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026306621730327606,
+          "max_abs": 0.0038091838359832764,
+          "equal": false
+        }
+      },
+      {
+        "step": 50,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 2.939480737040867e-06,
+          "max_abs": 6.854534149169922e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026449598371982574,
+          "max_abs": 0.001948568969964981,
+          "equal": false
+        }
+      },
+      {
+        "step": 100,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 4.101827016711468e-06,
+          "max_abs": 6.780028343200684e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02666575461626053,
+          "max_abs": 0.0021074488759040833,
+          "equal": false
+        }
+      },
+      {
+        "step": 150,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 5.0254952839168254e-06,
+          "max_abs": 7.413327693939209e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026714695617556572,
+          "max_abs": 0.0019489265978336334,
+          "equal": false
+        }
+      },
+      {
+        "step": 200,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 5.829092515341472e-06,
+          "max_abs": 6.854534149169922e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026635050773620605,
+          "max_abs": 0.0019520111382007599,
+          "equal": false
+        }
+      },
+      {
+        "step": 250,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 6.458845291490434e-06,
+          "max_abs": 7.636845111846924e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02630164660513401,
+          "max_abs": 0.0019260086119174957,
+          "equal": false
+        }
+      },
+      {
+        "step": 300,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 7.084279786795378e-06,
+          "max_abs": 7.487833499908447e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026437627151608467,
+          "max_abs": 0.0019523948431015015,
+          "equal": false
+        }
+      },
+      {
+        "step": 350,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 7.679948794248048e-06,
+          "max_abs": 6.426125764846802e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026338500902056694,
+          "max_abs": 0.0019041560590267181,
+          "equal": false
+        }
+      },
+      {
+        "step": 400,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 8.17711952549871e-06,
+          "max_abs": 5.457550287246704e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.0264555886387825,
+          "max_abs": 0.0010358057916164398,
+          "equal": false
+        }
+      },
+      {
+        "step": 450,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 8.629501280665863e-06,
+          "max_abs": 5.401670932769775e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02659415453672409,
+          "max_abs": 0.0009747091680765152,
+          "equal": false
+        }
+      },
+      {
+        "step": 500,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 9.091133506444748e-06,
+          "max_abs": 5.550682544708252e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02672223001718521,
+          "max_abs": 0.00097612664103508,
+          "equal": false
+        }
+      }
+    ],
+    "delayed": [
+      {
+        "step": 1,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 5.709104016204947e-07,
+          "max_abs": 1.043081283569336e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02636917307972908,
+          "max_abs": 0.0038990750908851624,
+          "equal": false
+        }
+      },
+      {
+        "step": 2,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 6.975312771828612e-07,
+          "max_abs": 1.1920928955078125e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026325779035687447,
+          "max_abs": 0.003796488046646118,
+          "equal": false
+        }
+      },
+      {
+        "step": 3,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 8.148113579409255e-07,
+          "max_abs": 1.7136335372924805e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026306621730327606,
+          "max_abs": 0.0038091838359832764,
+          "equal": false
+        }
+      },
+      {
+        "step": 50,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 2.939480737040867e-06,
+          "max_abs": 6.854534149169922e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026449598371982574,
+          "max_abs": 0.001948568969964981,
+          "equal": false
+        }
+      },
+      {
+        "step": 100,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 4.101827016711468e-06,
+          "max_abs": 6.780028343200684e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02666575461626053,
+          "max_abs": 0.0021074488759040833,
+          "equal": false
+        }
+      },
+      {
+        "step": 150,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 5.0254952839168254e-06,
+          "max_abs": 7.413327693939209e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026714695617556572,
+          "max_abs": 0.0019489265978336334,
+          "equal": false
+        }
+      },
+      {
+        "step": 200,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 5.829095243825577e-06,
+          "max_abs": 6.854534149169922e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026635050773620605,
+          "max_abs": 0.0019520111382007599,
+          "equal": false
+        }
+      },
+      {
+        "step": 250,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 6.458844836743083e-06,
+          "max_abs": 7.636845111846924e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02630164660513401,
+          "max_abs": 0.0019260086119174957,
+          "equal": false
+        }
+      },
+      {
+        "step": 300,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 7.084274784574518e-06,
+          "max_abs": 7.487833499908447e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026437627151608467,
+          "max_abs": 0.0019523948431015015,
+          "equal": false
+        }
+      },
+      {
+        "step": 350,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 7.679951522732154e-06,
+          "max_abs": 6.426125764846802e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.026338500902056694,
+          "max_abs": 0.0019041560590267181,
+          "equal": false
+        }
+      },
+      {
+        "step": 400,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 8.177120434993412e-06,
+          "max_abs": 5.457550287246704e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.0264555886387825,
+          "max_abs": 0.0010358057916164398,
+          "equal": false
+        }
+      },
+      {
+        "step": 450,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 8.629496733192354e-06,
+          "max_abs": 5.401670932769775e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02659415453672409,
+          "max_abs": 0.0009747091680765152,
+          "equal": false
+        }
+      },
+      {
+        "step": 500,
+        "state": {
+          "q": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "rho": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "scale": {
+            "finite": true,
+            "relative_l2": 0.0,
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "merge": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho_reconstruction_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 9.091123502003029e-06,
+          "max_abs": 5.550682544708252e-07,
+          "equal": false
+        },
+        "q_only_snapshot_vs_fp32_master": {
+          "finite": true,
+          "relative_l2": 0.02672223001718521,
+          "max_abs": 0.00097612664103508,
+          "equal": false
+        }
+      }
+    ]
+  },
+  "runtime": {
+    "format": "hif8-int16-s1-native-v1",
+    "hardware": {
+      "name": "Ascend950PR_957b",
+      "target": "a5pr"
+    },
+    "calls": {
+      "master_history_scale": 625,
+      "scaling.margin_search": 10,
+      "scaling.margin_search.native_quantize": 70,
+      "master_next_scale": 1128,
+      "torch_npu.npu_quantize": 2079,
+      "master_rho": 2079,
+      "master_merge": 44,
+      "master_merge_update": 2060,
+      "update_chunks": 1560,
+      "scaling.current": 2,
+      "scaling.current_update": 500,
+      "scaling.delayed_update": 500
+    },
+    "quantizer": "torch_npu.npu_quantize(FP32,scale,None,hifloat8,axis=-1,div_mode=False)",
+    "chunk_elements": 8192,
+    "qualification": "codec only; framework master ownership/q publication remain caller-owned"
+  },
+  "trajectory_numel": 16385,
+  "timing": [
+    {
+      "numel": 62914560,
+      "backend": "split_delayed_native_fused",
+      "round": 0,
+      "samples_us": [
+        2491.589069366455,
+        2468.0380821228027,
+        2465.496063232422
+      ],
+      "host_wall_samples_us": [
+        2533.059,
+        2497.626,
+        2501.231
+      ],
+      "mean_us": 2475.041071573893,
+      "host_wall_mean_us": 2510.6386666666667,
+      "native_quantization_included": true,
+      "state_bytes": 188743684,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 0,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 62914560,
+      "backend": "split_current_native_fused",
+      "round": 0,
+      "samples_us": [
+        3015.562057495117,
+        3007.8370571136475,
+        3010.020971298218
+      ],
+      "host_wall_samples_us": [
+        3050.315,
+        3040.561,
+        3043.445
+      ],
+      "mean_us": 3011.1400286356607,
+      "host_wall_mean_us": 3044.773666666667,
+      "native_quantization_included": true,
+      "state_bytes": 188743684,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 0,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 62914560,
+      "backend": "merge_fused",
+      "round": 0,
+      "samples_us": [
+        2223.3779430389404,
+        2195.0619220733643,
+        2196.4590549468994
+      ],
+      "host_wall_samples_us": [
+        2256.204,
+        2229.274,
+        2227.972
+      ],
+      "mean_us": 2204.9663066864014,
+      "host_wall_mean_us": 2237.8166666666666,
+      "native_quantization_included": false,
+      "state_bytes": 188743684,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 0,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 62914560,
+      "backend": "update_current_native_fused",
+      "round": 0,
+      "samples_us": [
+        4687.857151031494,
+        4646.897792816162,
+        4651.070117950439
+      ],
+      "host_wall_samples_us": [
+        4721.522,
+        4679.779,
+        4687.691
+      ],
+      "mean_us": 4661.941687266032,
+      "host_wall_mean_us": 4696.330666666667,
+      "native_quantization_included": true,
+      "state_bytes": 188743684,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 251658240,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 62914560,
+      "backend": "update_delayed_native_fused_with_next_scale",
+      "round": 0,
+      "samples_us": [
+        4597.166061401367,
+        4565.303802490234,
+        4567.429065704346
+      ],
+      "host_wall_samples_us": [
+        4634.692,
+        4593.5,
+        4605.719
+      ],
+      "mean_us": 4576.632976531982,
+      "host_wall_mean_us": 4611.303666666667,
+      "native_quantization_included": true,
+      "state_bytes": 188743684,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 67108864,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 62914560,
+      "backend": "torch_fp32_master_update_static_native_quant",
+      "round": 0,
+      "samples_us": [
+        1438.8200044631958,
+        1432.5040578842163,
+        1440.8340454101562
+      ],
+      "host_wall_samples_us": [
+        1475.503,
+        1462.674,
+        1469.554
+      ],
+      "mean_us": 1437.3860359191895,
+      "host_wall_mean_us": 1469.2436666666667,
+      "native_quantization_included": true,
+      "state_bytes": 314572804,
+      "storage_note": "FP32 master+reusable forward q",
+      "workspace_bytes": 0,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 62914560,
+      "backend": "torch_fp32_master_update_current_native_quant",
+      "round": 0,
+      "samples_us": [
+        1997.2939491271973,
+        2002.708911895752,
+        1997.1890449523926
+      ],
+      "host_wall_samples_us": [
+        2037.085,
+        2033.53,
+        2029.864
+      ],
+      "mean_us": 1999.0639686584473,
+      "host_wall_mean_us": 2033.493,
+      "native_quantization_included": true,
+      "state_bytes": 314572804,
+      "storage_note": "FP32 master+reusable forward q",
+      "workspace_bytes": 0,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 62914560,
+      "backend": "next_scale_from_tile_partials",
+      "round": 0,
+      "samples_us": [
+        63.39900195598602,
+        39.33899849653244,
+        41.18200019001961
+      ],
+      "host_wall_samples_us": [
+        99.459,
+        66.39,
+        73.941
+      ],
+      "mean_us": 47.97333354751269,
+      "host_wall_mean_us": 79.93,
+      "native_quantization_included": false,
+      "state_bytes": 188743684,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 0,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 62914560,
+      "backend": "update_delayed_period10_native_fused",
+      "round": 0,
+      "samples_us": [
+        4611.0639572143555,
+        4565.202236175537,
+        4574.598789215088
+      ],
+      "host_wall_samples_us": [
+        4652.438,
+        4596.414,
+        4607.891
+      ],
+      "mean_us": 4583.621660868327,
+      "host_wall_mean_us": 4618.914333333333,
+      "native_quantization_included": true,
+      "state_bytes": 188743684,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 67108864,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 125829120,
+      "backend": "split_delayed_native_fused",
+      "round": 0,
+      "samples_us": [
+        4839.816093444824,
+        4805.679798126221,
+        4801.47123336792
+      ],
+      "host_wall_samples_us": [
+        4880.831,
+        4842.323,
+        4838.047
+      ],
+      "mean_us": 4815.655708312988,
+      "host_wall_mean_us": 4853.733666666667,
+      "native_quantization_included": true,
+      "state_bytes": 377487364,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 0,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 125829120,
+      "backend": "split_current_native_fused",
+      "round": 0,
+      "samples_us": [
+        5890.182971954346,
+        5874.145984649658,
+        5869.5502281188965
+      ],
+      "host_wall_samples_us": [
+        5939.209,
+        5910.326,
+        5903.054
+      ],
+      "mean_us": 5877.959728240967,
+      "host_wall_mean_us": 5917.529666666666,
+      "native_quantization_included": true,
+      "state_bytes": 377487364,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 0,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 125829120,
+      "backend": "merge_fused",
+      "round": 0,
+      "samples_us": [
+        4391.623020172119,
+        4345.771789550781,
+        4349.133014678955
+      ],
+      "host_wall_samples_us": [
+        4444.006,
+        4379.829,
+        4384.997
+      ],
+      "mean_us": 4362.175941467285,
+      "host_wall_mean_us": 4402.944,
+      "native_quantization_included": false,
+      "state_bytes": 377487364,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 0,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 125829120,
+      "backend": "update_current_native_fused",
+      "round": 0,
+      "samples_us": [
+        9290.86971282959,
+        9226.523399353027,
+        9226.3822555542
+      ],
+      "host_wall_samples_us": [
+        9337.145,
+        9257.536,
+        9282.533
+      ],
+      "mean_us": 9247.92512257894,
+      "host_wall_mean_us": 9292.404666666667,
+      "native_quantization_included": true,
+      "state_bytes": 377487364,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 503316480,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 125829120,
+      "backend": "update_delayed_native_fused_with_next_scale",
+      "round": 0,
+      "samples_us": [
+        9152.302742004395,
+        9109.169006347656,
+        9094.721794128418
+      ],
+      "host_wall_samples_us": [
+        9227.211,
+        9154.661,
+        9128.983
+      ],
+      "mean_us": 9118.731180826822,
+      "host_wall_mean_us": 9170.285,
+      "native_quantization_included": true,
+      "state_bytes": 377487364,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 67108864,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 125829120,
+      "backend": "torch_fp32_master_update_static_native_quant",
+      "round": 0,
+      "samples_us": [
+        2830.9381008148193,
+        2846.7459678649902,
+        2805.901050567627
+      ],
+      "host_wall_samples_us": [
+        2902.022,
+        2882.254,
+        2839.299
+      ],
+      "mean_us": 2827.861706415812,
+      "host_wall_mean_us": 2874.525,
+      "native_quantization_included": true,
+      "state_bytes": 629145604,
+      "storage_note": "FP32 master+reusable forward q",
+      "workspace_bytes": 0,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 125829120,
+      "backend": "torch_fp32_master_update_current_native_quant",
+      "round": 0,
+      "samples_us": [
+        3898.205041885376,
+        3889.5339965820312,
+        3887.047052383423
+      ],
+      "host_wall_samples_us": [
+        3944.317,
+        3926.6,
+        3917.906
+      ],
+      "mean_us": 3891.5953636169434,
+      "host_wall_mean_us": 3929.607666666667,
+      "native_quantization_included": true,
+      "state_bytes": 629145604,
+      "storage_note": "FP32 master+reusable forward q",
+      "workspace_bytes": 0,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 125829120,
+      "backend": "next_scale_from_tile_partials",
+      "round": 0,
+      "samples_us": [
+        113.29899728298187,
+        73.34800064563751,
+        44.38399896025658
+      ],
+      "host_wall_samples_us": [
+        211.197,
+        109.364,
+        63.045
+      ],
+      "mean_us": 77.01033229629199,
+      "host_wall_mean_us": 127.86866666666667,
+      "native_quantization_included": false,
+      "state_bytes": 377487364,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 0,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    },
+    {
+      "numel": 125829120,
+      "backend": "update_delayed_period10_native_fused",
+      "round": 0,
+      "samples_us": [
+        9148.93913269043,
+        9131.855010986328,
+        9098.587989807129
+      ],
+      "host_wall_samples_us": [
+        9217.445,
+        9168.542,
+        9139.659
+      ],
+      "mean_us": 9126.460711161295,
+      "host_wall_mean_us": 9175.215333333334,
+      "native_quantization_included": true,
+      "state_bytes": 377487364,
+      "storage_note": "q and rho; q reused for forward",
+      "workspace_bytes": 67108864,
+      "control": "same physical card; Torch FP32 rows are eager controls, not a claim of fastest possible B1",
+      "margin_search_included": false
+    }
+  ],
+  "large_accuracy": [
+    {
+      "numel": 62914560,
+      "mode": "current",
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "numel": 62914560,
+      "mode": "delayed",
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "numel": 125829120,
+      "mode": "current",
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "numel": 125829120,
+      "mode": "delayed",
+      "state": {
+        "q": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "rho": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        },
+        "scale": {
+          "finite": true,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "equal": true
+        }
+      }
+    }
+  ],
+  "timing_runtime": {
+    "format": "hif8-int16-s1-native-v1",
+    "hardware": {
+      "name": "Ascend950PR_957b",
+      "target": "a5pr"
+    },
+    "calls": {
+      "torch_npu.npu_quantize": 136,
+      "master_rho": 136,
+      "master_merge_update": 118,
+      "master_next_scale": 26,
+      "scaling.current_update": 10,
+      "scaling.delayed_update": 18,
+      "update_chunks": 108,
+      "scaling.delayed": 8,
+      "scaling.current": 8,
+      "master_merge": 8
+    },
+    "quantizer": "torch_npu.npu_quantize(FP32,scale,None,hifloat8,axis=-1,div_mode=False)",
+    "chunk_elements": 16777216,
+    "qualification": "codec only; framework master ownership/q publication remain caller-owned"
+  },
+  "counts": {
+    "policy:init:flush": 4,
+    "policy:init:call": 4,
+    "policy:encoding_scale:flush": 2000,
+    "policy:encoding_scale:call": 2000,
+    "policy:encoding_check:flush": 2000,
+    "policy:encoding_check:call": 2000,
+    "policy:observe:flush": 2000,
+    "policy:observe:call": 2000,
+    "policy:future_check:flush": 2000,
+    "policy:future_check:call": 2000,
+    "policy:history_mean_reference:flush": 625,
+    "policy:history_mean_reference:call": 625,
+    "policy:future_reference:flush": 625,
+    "policy:future_reference:call": 625,
+    "policy:checkpoint_save:flush": 4,
+    "policy:checkpoint_save:call": 4,
+    "policy:checkpoint_load:flush": 4,
+    "policy:checkpoint_load:call": 4,
+    "policy:checkpoint_check:flush": 4,
+    "policy:checkpoint_check:call": 4,
+    "policy:margin_search:flush": 10,
+    "policy:margin_search:call": 10,
+    "policy:margin_search_check:flush": 10,
+    "policy:margin_search_check:call": 10,
+    "policy:post_margin_future_reference:flush": 10,
+    "policy:post_margin_future_reference:call": 10,
+    "policy:post_margin_future_check:flush": 10,
+    "policy:post_margin_future_check:call": 10,
+    "policy:warmup_reference:flush": 128,
+    "policy:warmup_reference:call": 128,
+    "master:tail_reference:flush": 13,
+    "master:tail_reference:call": 13,
+    "master:tail_fused:flush": 13,
+    "master:tail_fused:call": 13,
+    "master:tail:q:flush": 13,
+    "master:tail:q:call": 13,
+    "master:tail:rho:flush": 13,
+    "master:tail:rho:call": 13,
+    "master:tail:scale:flush": 13,
+    "master:tail:scale:call": 13,
+    "master:tail_merge:flush": 13,
+    "master:tail_merge:call": 13,
+    "master:tail_merge_reference:flush": 13,
+    "master:tail_merge_reference:call": 13,
+    "master:tail_merge_equal:flush": 13,
+    "master:tail_merge_equal:call": 13,
+    "master:golden_input:flush": 1,
+    "master:golden_input:call": 1,
+    "master:golden_reference:flush": 1,
+    "master:golden_reference:call": 1,
+    "master:golden_fused:flush": 1,
+    "master:golden_fused:call": 1,
+    "master:golden:q:flush": 1,
+    "master:golden:q:call": 1,
+    "master:golden:rho:flush": 1,
+    "master:golden:rho:call": 1,
+    "master:golden:scale:flush": 1,
+    "master:golden:scale:call": 1,
+    "master:golden_merge_ref:flush": 1,
+    "master:golden_merge_ref:call": 1,
+    "master:golden_merge:flush": 1,
+    "master:golden_merge:call": 1,
+    "master:golden_merge_equal:flush": 1,
+    "master:golden_merge_equal:call": 1,
+    "master:invalid_domain:flush": 3,
+    "master:invalid_domain:call": 3,
+    "master:state_scale:flush": 1,
+    "master:state_scale:call": 1,
+    "master:state_init:flush": 1,
+    "master:state_init:call": 1,
+    "master:state_reference_init:flush": 1,
+    "master:state_reference_init:call": 1,
+    "master:state_reference:flush": 20,
+    "master:state_reference:call": 20,
+    "master:state_fused:flush": 20,
+    "master:state_fused:call": 20,
+    "master:state:q:flush": 4,
+    "master:state:q:call": 4,
+    "master:state:rho:flush": 4,
+    "master:state:rho:call": 4,
+    "master:state:scale:flush": 4,
+    "master:state:scale:call": 4,
+    "master:state_merge:flush": 4,
+    "master:state_merge:call": 4,
+    "master:state_merge_ref:flush": 4,
+    "master:state_merge_ref:call": 4,
+    "master:state_merge_equal:flush": 4,
+    "master:state_merge_equal:call": 4,
+    "master:state_amax:flush": 4,
+    "master:state_amax:call": 4,
+    "master:checkpoint_clone:flush": 1,
+    "master:checkpoint_clone:call": 1,
+    "master:checkpoint_restore:flush": 1,
+    "master:checkpoint_restore:call": 1,
+    "master:checkpoint:q:flush": 1,
+    "master:checkpoint:q:call": 1,
+    "master:checkpoint:rho:flush": 1,
+    "master:checkpoint:rho:call": 1,
+    "master:checkpoint:scale:flush": 1,
+    "master:checkpoint:scale:call": 1,
+    "master:current:init:flush": 1,
+    "master:current:init:call": 1,
+    "master:current:reference_init:flush": 1,
+    "master:current:reference_init:call": 1,
+    "master:current:fp32_master_update:flush": 500,
+    "master:current:fp32_master_update:call": 500,
+    "master:current:reference:flush": 500,
+    "master:current:reference:call": 500,
+    "master:current:fused:flush": 500,
+    "master:current:fused:call": 500,
+    "master:current:state:q:flush": 13,
+    "master:current:state:q:call": 13,
+    "master:current:state:rho:flush": 13,
+    "master:current:state:rho:call": 13,
+    "master:current:state:scale:flush": 13,
+    "master:current:state:scale:call": 13,
+    "master:current:merge:flush": 13,
+    "master:current:merge:call": 13,
+    "master:current:merge_reference:flush": 13,
+    "master:current:merge_reference:call": 13,
+    "master:current:merge_equal:flush": 13,
+    "master:current:merge_equal:call": 13,
+    "master:current:rho_vs_fp32:flush": 13,
+    "master:current:rho_vs_fp32:call": 13,
+    "master:current:q_only:flush": 13,
+    "master:current:q_only:call": 13,
+    "master:current:q_only_vs_fp32:flush": 13,
+    "master:current:q_only_vs_fp32:call": 13,
+    "master:delayed:init:flush": 1,
+    "master:delayed:init:call": 1,
+    "master:delayed:reference_init:flush": 1,
+    "master:delayed:reference_init:call": 1,
+    "master:delayed:fp32_master_update:flush": 500,
+    "master:delayed:fp32_master_update:call": 500,
+    "master:delayed:reference:flush": 500,
+    "master:delayed:reference:call": 500,
+    "master:delayed:fused:flush": 500,
+    "master:delayed:fused:call": 500,
+    "master:delayed:future_reference:flush": 500,
+    "master:delayed:future_reference:call": 500,
+    "master:delayed:future_fused:flush": 500,
+    "master:delayed:future_fused:call": 500,
+    "master:delayed:state:q:flush": 13,
+    "master:delayed:state:q:call": 13,
+    "master:delayed:state:rho:flush": 13,
+    "master:delayed:state:rho:call": 13,
+    "master:delayed:state:scale:flush": 13,
+    "master:delayed:state:scale:call": 13,
+    "master:delayed:future_equal:flush": 13,
+    "master:delayed:future_equal:call": 13,
+    "master:delayed:merge:flush": 13,
+    "master:delayed:merge:call": 13,
+    "master:delayed:merge_reference:flush": 13,
+    "master:delayed:merge_reference:call": 13,
+    "master:delayed:merge_equal:flush": 13,
+    "master:delayed:merge_equal:call": 13,
+    "master:delayed:rho_vs_fp32:flush": 13,
+    "master:delayed:rho_vs_fp32:call": 13,
+    "master:delayed:q_only:flush": 13,
+    "master:delayed:q_only:call": 13,
+    "master:delayed:q_only_vs_fp32:flush": 13,
+    "master:delayed:q_only_vs_fp32:call": 13,
+    "master:timing_scale:flush": 2,
+    "master:timing_scale:call": 2,
+    "master:timing_init:flush": 2,
+    "master:timing_init:call": 2,
+    "master:timing_fp32_reference:flush": 2,
+    "master:timing_fp32_reference:call": 2,
+    "master:timing_schedule10_init:flush": 2,
+    "master:timing_schedule10_init:call": 2,
+    "master:large_current_reference:flush": 2,
+    "master:large_current_reference:call": 2,
+    "master:large_current_fused:flush": 2,
+    "master:large_current_fused:call": 2,
+    "master:large:current:q:flush": 2,
+    "master:large:current:q:call": 2,
+    "master:large:current:rho:flush": 2,
+    "master:large:current:rho:call": 2,
+    "master:large:current:scale:flush": 2,
+    "master:large:current:scale:call": 2,
+    "master:large_delayed_reference:flush": 2,
+    "master:large_delayed_reference:call": 2,
+    "master:large_delayed_fused:flush": 2,
+    "master:large_delayed_fused:call": 2,
+    "master:large:delayed:q:flush": 2,
+    "master:large:delayed:q:call": 2,
+    "master:large:delayed:rho:flush": 2,
+    "master:large:delayed:rho:call": 2,
+    "master:large:delayed:scale:flush": 2,
+    "master:large:delayed:scale:call": 2,
+    "master:timing:split_delayed_native_fused:flush": 8,
+    "master:timing:split_delayed_native_fused:call": 8,
+    "master:timing:split_current_native_fused:flush": 8,
+    "master:timing:split_current_native_fused:call": 8,
+    "master:timing:merge_fused:flush": 8,
+    "master:timing:merge_fused:call": 8,
+    "master:timing:update_current_native_fused:flush": 8,
+    "master:timing:update_current_native_fused:call": 8,
+    "master:timing:update_delayed_native_fused_with_next_scale:flush": 8,
+    "master:timing:update_delayed_native_fused_with_next_scale:call": 8,
+    "master:timing:torch_fp32_master_update_static_native_quant:flush": 8,
+    "master:timing:torch_fp32_master_update_static_native_quant:call": 8,
+    "master:timing:torch_fp32_master_update_current_native_quant:flush": 8,
+    "master:timing:torch_fp32_master_update_current_native_quant:call": 8,
+    "master:timing:next_scale_from_tile_partials:flush": 8,
+    "master:timing:next_scale_from_tile_partials:call": 8,
+    "master:timing:update_delayed_period10_native_fused:flush": 8,
+    "master:timing:update_delayed_period10_native_fused:call": 8
+  },
+  "monitors": [
+    {
+      "time": 1794975354.290368,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):556\n\n"
+    },
+    {
+      "time": 1794975354.4021544,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):590\n\n"
+    },
+    {
+      "time": 1794975354.5253146,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):590\n\n"
+    },
+    {
+      "time": 1794975354.6439764,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794975354.766102,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794975354.9750051,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794975355.0997403,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794975355.2248402,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794975355.3876133,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794975355.5266013,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794975355.7019346,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794975355.8511722,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794975356.0719712,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794975356.1988397,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):592\n\n"
+    },
+    {
+      "time": 1794975356.3206851,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975356.4418123,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975356.56975,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975356.757978,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975356.9244998,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975357.0452912,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975357.1750195,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975357.2990854,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975357.447547,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975357.5749743,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975357.705451,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975357.8339682,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975358.0168679,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975358.1417544,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975358.263018,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975358.4005332,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):596\n\n"
+    },
+    {
+      "time": 1794975358.53451,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975358.6838586,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975358.861717,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975359.022745,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975359.15687,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975359.2842753,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975359.414414,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975359.5366378,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975359.6740918,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975359.8051982,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975359.933015,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975360.05149,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975360.1830966,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975360.304819,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975360.428398,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975360.5525289,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975360.676477,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975360.79428,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975360.9233057,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975361.0561354,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975361.181651,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975361.3053741,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):633\n\n"
+    },
+    {
+      "time": 1794975361.4377177,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):5734\n\n"
+    },
+    {
+      "time": 1794975361.5584922,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):5956\n\n"
+    },
+    {
+      "time": 1794975361.7459533,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):6184\n\n"
+    },
+    {
+      "time": 1794975361.877408,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):6543\n\n"
+    },
+    {
+      "time": 1794975361.9895926,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):6619\n\n"
+    },
+    {
+      "time": 1794975362.1099427,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):5912\n\n"
+    },
+    {
+      "time": 1794975362.2391493,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):5853\n\n"
+    },
+    {
+      "time": 1794975362.4422004,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):6073\n\n"
+    },
+    {
+      "time": 1794975362.57124,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):6395\n\n"
+    },
+    {
+      "time": 1794975362.6993904,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):6619\n\n"
+    },
+    {
+      "time": 1794975362.8712444,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):6430\n\n"
+    },
+    {
+      "time": 1794975362.9823983,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):5772\n\n"
+    },
+    {
+      "time": 1794975363.1125176,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):6015\n\n"
+    },
+    {
+      "time": 1794975363.2348905,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):6245\n\n"
+    },
+    {
+      "time": 1794975363.358936,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):6477\n\n"
+    },
+    {
+      "time": 1794975363.5061347,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):6619\n\n"
+    },
+    {
+      "time": 1794975363.6304567,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):6203\n\n"
+    },
+    {
+      "time": 1794975363.7689996,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7179\n\n"
+    },
+    {
+      "time": 1794975363.914137,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7441\n\n"
+    },
+    {
+      "time": 1794975364.0322893,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7694\n\n"
+    },
+    {
+      "time": 1794975364.1578324,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7929\n\n"
+    },
+    {
+      "time": 1794975364.2798252,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8061\n\n"
+    },
+    {
+      "time": 1794975364.4126456,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7430\n\n"
+    },
+    {
+      "time": 1794975364.5372436,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7208\n\n"
+    },
+    {
+      "time": 1794975364.6621673,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7438\n\n"
+    },
+    {
+      "time": 1794975364.7943337,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7679\n\n"
+    },
+    {
+      "time": 1794975364.9204428,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7919\n\n"
+    },
+    {
+      "time": 1794975365.0353384,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8061\n\n"
+    },
+    {
+      "time": 1794975365.1626582,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7557\n\n"
+    },
+    {
+      "time": 1794975365.3333824,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7231\n\n"
+    },
+    {
+      "time": 1794975365.4661129,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7480\n\n"
+    },
+    {
+      "time": 1794975365.64851,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7722\n\n"
+    },
+    {
+      "time": 1794975365.7917879,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8061\n\n"
+    },
+    {
+      "time": 1794975365.9144475,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7825\n\n"
+    },
+    {
+      "time": 1794975366.0530477,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7157\n\n"
+    },
+    {
+      "time": 1794975366.190263,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7414\n\n"
+    },
+    {
+      "time": 1794975366.3171191,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7667\n\n"
+    },
+    {
+      "time": 1794975366.450586,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7864\n\n"
+    },
+    {
+      "time": 1794975366.5840027,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8061\n\n"
+    },
+    {
+      "time": 1794975366.7124352,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7653\n\n"
+    },
+    {
+      "time": 1794975366.8333175,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7205\n\n"
+    },
+    {
+      "time": 1794975366.9613621,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7443\n\n"
+    },
+    {
+      "time": 1794975367.0900362,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7684\n\n"
+    },
+    {
+      "time": 1794975367.2129877,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7913\n\n"
+    },
+    {
+      "time": 1794975367.3561754,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8061\n\n"
+    },
+    {
+      "time": 1794975367.4838197,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7796\n\n"
+    },
+    {
+      "time": 1794975367.6131806,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7189\n\n"
+    },
+    {
+      "time": 1794975367.7429507,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7429\n\n"
+    },
+    {
+      "time": 1794975367.8678744,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7663\n\n"
+    },
+    {
+      "time": 1794975367.999479,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7910\n\n"
+    },
+    {
+      "time": 1794975368.1218913,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8061\n\n"
+    },
+    {
+      "time": 1794975368.2455926,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):7603\n\n"
+    },
+    {
+      "time": 1794975368.3928912,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8571\n\n"
+    },
+    {
+      "time": 1794975368.5588932,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8836\n\n"
+    },
+    {
+      "time": 1794975368.7397602,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9145\n\n"
+    },
+    {
+      "time": 1794975368.8658597,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9476\n\n"
+    },
+    {
+      "time": 1794975369.7420087,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9389\n\n"
+    },
+    {
+      "time": 1794975369.8586683,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8683\n\n"
+    },
+    {
+      "time": 1794975369.9860415,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8726\n\n"
+    },
+    {
+      "time": 1794975370.135313,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8952\n\n"
+    },
+    {
+      "time": 1794975370.415187,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9243\n\n"
+    },
+    {
+      "time": 1794975370.5514455,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9503\n\n"
+    },
+    {
+      "time": 1794975370.6790028,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8543\n\n"
+    },
+    {
+      "time": 1794975370.8013165,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8768\n\n"
+    },
+    {
+      "time": 1794975370.9300432,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9007\n\n"
+    },
+    {
+      "time": 1794975371.0550323,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9242\n\n"
+    },
+    {
+      "time": 1794975371.172787,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9463\n\n"
+    },
+    {
+      "time": 1794975371.293784,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9503\n\n"
+    },
+    {
+      "time": 1794975371.420525,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8549\n\n"
+    },
+    {
+      "time": 1794975371.541679,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8728\n\n"
+    },
+    {
+      "time": 1794975371.664435,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8957\n\n"
+    },
+    {
+      "time": 1794975371.7982273,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9203\n\n"
+    },
+    {
+      "time": 1794975371.9364994,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9460\n\n"
+    },
+    {
+      "time": 1794975372.062257,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9503\n\n"
+    },
+    {
+      "time": 1794975372.1913533,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8554\n\n"
+    },
+    {
+      "time": 1794975372.3158057,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8786\n\n"
+    },
+    {
+      "time": 1794975372.439243,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8958\n\n"
+    },
+    {
+      "time": 1794975372.566689,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9181\n\n"
+    },
+    {
+      "time": 1794975372.6922355,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9417\n\n"
+    },
+    {
+      "time": 1794975372.8091295,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):9503\n\n"
+    },
+    {
+      "time": 1794975372.9310048,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8796\n\n"
+    },
+    {
+      "time": 1794975373.0625188,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):8545\n\n"
+    },
+    {
+      "time": 1794975373.1897907,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):12422\n\n"
+    },
+    {
+      "time": 1794975373.3147285,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):12654\n\n"
+    },
+    {
+      "time": 1794975373.438805,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):12886\n\n"
+    },
+    {
+      "time": 1794975373.5604959,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13114\n\n"
+    },
+    {
+      "time": 1794975373.6840558,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13338\n\n"
+    },
+    {
+      "time": 1794975373.8035243,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13558\n\n"
+    },
+    {
+      "time": 1794975373.9301603,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13790\n\n"
+    },
+    {
+      "time": 1794975374.0516589,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):14020\n\n"
+    },
+    {
+      "time": 1794975374.1647885,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):14228\n\n"
+    },
+    {
+      "time": 1794975374.2775989,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):14325\n\n"
+    },
+    {
+      "time": 1794975374.402544,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):14325\n\n"
+    },
+    {
+      "time": 1794975374.5191858,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13985\n\n"
+    },
+    {
+      "time": 1794975374.6420922,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):12873\n\n"
+    },
+    {
+      "time": 1794975374.7519698,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):12504\n\n"
+    },
+    {
+      "time": 1794975374.8710668,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):12725\n\n"
+    },
+    {
+      "time": 1794975375.003518,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):12962\n\n"
+    },
+    {
+      "time": 1794975375.1220737,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13192\n\n"
+    },
+    {
+      "time": 1794975375.2489648,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13422\n\n"
+    },
+    {
+      "time": 1794975375.375292,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13657\n\n"
+    },
+    {
+      "time": 1794975375.492783,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13795\n\n"
+    },
+    {
+      "time": 1794975375.615353,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):14020\n\n"
+    },
+    {
+      "time": 1794975375.7235348,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):14220\n\n"
+    },
+    {
+      "time": 1794975375.8326666,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):14325\n\n"
+    },
+    {
+      "time": 1794975375.9610777,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):14325\n\n"
+    },
+    {
+      "time": 1794975376.0821354,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13607\n\n"
+    },
+    {
+      "time": 1794975376.2102222,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):12420\n\n"
+    },
+    {
+      "time": 1794975376.3328717,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):12592\n\n"
+    },
+    {
+      "time": 1794975376.4637465,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):12777\n\n"
+    },
+    {
+      "time": 1794975376.5897777,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13009\n\n"
+    },
+    {
+      "time": 1794975376.717196,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13245\n\n"
+    },
+    {
+      "time": 1794975376.8461576,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13482\n\n"
+    },
+    {
+      "time": 1794975376.98272,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13726\n\n"
+    },
+    {
+      "time": 1794975377.1041167,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):13962\n\n"
+    },
+    {
+      "time": 1794975377.226824,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):14187\n\n"
+    },
+    {
+      "time": 1794975377.349026,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):14325\n\n"
+    },
+    {
+      "time": 1794975377.474522,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):14325\n\n"
+    },
+    {
+      "time": 1794975377.5977817,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):14079\n\n"
+    },
+    {
+      "time": 1794975377.7198298,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):12949\n\n"
+    },
+    {
+      "time": 1794975377.8499522,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15330\n\n"
+    },
+    {
+      "time": 1794975377.9723146,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15563\n\n"
+    },
+    {
+      "time": 1794975378.0969722,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15789\n\n"
+    },
+    {
+      "time": 1794975378.2273164,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16032\n\n"
+    },
+    {
+      "time": 1794975378.3506668,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16255\n\n"
+    },
+    {
+      "time": 1794975378.478821,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16486\n\n"
+    },
+    {
+      "time": 1794975378.6081367,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16724\n\n"
+    },
+    {
+      "time": 1794975378.7411041,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16969\n\n"
+    },
+    {
+      "time": 1794975378.8752143,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975379.005197,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975379.1359224,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16791\n\n"
+    },
+    {
+      "time": 1794975379.2671459,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15604\n\n"
+    },
+    {
+      "time": 1794975379.3991542,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15457\n\n"
+    },
+    {
+      "time": 1794975379.5312457,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15625\n\n"
+    },
+    {
+      "time": 1794975379.6589673,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15864\n\n"
+    },
+    {
+      "time": 1794975379.7871714,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16100\n\n"
+    },
+    {
+      "time": 1794975379.9173665,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16338\n\n"
+    },
+    {
+      "time": 1794975380.0452342,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16575\n\n"
+    },
+    {
+      "time": 1794975380.1705985,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16806\n\n"
+    },
+    {
+      "time": 1794975380.2990456,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17038\n\n"
+    },
+    {
+      "time": 1794975380.4298828,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975380.5603704,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975380.6839447,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16942\n\n"
+    },
+    {
+      "time": 1794975380.8008494,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15869\n\n"
+    },
+    {
+      "time": 1794975380.929292,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15366\n\n"
+    },
+    {
+      "time": 1794975381.0500789,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15591\n\n"
+    },
+    {
+      "time": 1794975381.1700382,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15815\n\n"
+    },
+    {
+      "time": 1794975381.2895887,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16033\n\n"
+    },
+    {
+      "time": 1794975381.418203,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16271\n\n"
+    },
+    {
+      "time": 1794975381.5410376,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16447\n\n"
+    },
+    {
+      "time": 1794975381.6598046,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16667\n\n"
+    },
+    {
+      "time": 1794975381.7792761,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16881\n\n"
+    },
+    {
+      "time": 1794975381.9027698,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17114\n\n"
+    },
+    {
+      "time": 1794975382.0256653,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975382.1558897,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975382.28398,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16209\n\n"
+    },
+    {
+      "time": 1794975382.4144425,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15287\n\n"
+    },
+    {
+      "time": 1794975382.5477877,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15497\n\n"
+    },
+    {
+      "time": 1794975382.6655822,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15719\n\n"
+    },
+    {
+      "time": 1794975382.7911768,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15951\n\n"
+    },
+    {
+      "time": 1794975382.9177976,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16179\n\n"
+    },
+    {
+      "time": 1794975383.0369165,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16405\n\n"
+    },
+    {
+      "time": 1794975383.1615977,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16630\n\n"
+    },
+    {
+      "time": 1794975383.2827418,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16861\n\n"
+    },
+    {
+      "time": 1794975383.4006712,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17077\n\n"
+    },
+    {
+      "time": 1794975383.5319781,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975383.6525953,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975383.7764876,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16867\n\n"
+    },
+    {
+      "time": 1794975383.9095023,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15653\n\n"
+    },
+    {
+      "time": 1794975384.0430334,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15448\n\n"
+    },
+    {
+      "time": 1794975384.1747262,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15683\n\n"
+    },
+    {
+      "time": 1794975384.2993915,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15924\n\n"
+    },
+    {
+      "time": 1794975384.4269814,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16115\n\n"
+    },
+    {
+      "time": 1794975384.5493221,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16301\n\n"
+    },
+    {
+      "time": 1794975384.6712432,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16528\n\n"
+    },
+    {
+      "time": 1794975384.8008726,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16769\n\n"
+    },
+    {
+      "time": 1794975384.9276578,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17002\n\n"
+    },
+    {
+      "time": 1794975385.0529437,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975385.1752791,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975385.3002856,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16867\n\n"
+    },
+    {
+      "time": 1794975385.4350855,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15944\n\n"
+    },
+    {
+      "time": 1794975385.5612288,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15328\n\n"
+    },
+    {
+      "time": 1794975385.682661,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15555\n\n"
+    },
+    {
+      "time": 1794975385.8674235,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15784\n\n"
+    },
+    {
+      "time": 1794975385.991321,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16121\n\n"
+    },
+    {
+      "time": 1794975386.1266212,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16362\n\n"
+    },
+    {
+      "time": 1794975386.2518272,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16605\n\n"
+    },
+    {
+      "time": 1794975386.3760247,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16837\n\n"
+    },
+    {
+      "time": 1794975386.5104258,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17029\n\n"
+    },
+    {
+      "time": 1794975386.6407928,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975386.776069,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975386.9014468,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16526\n\n"
+    },
+    {
+      "time": 1794975387.0234687,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15377\n\n"
+    },
+    {
+      "time": 1794975387.1508431,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15318\n\n"
+    },
+    {
+      "time": 1794975387.2776191,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15552\n\n"
+    },
+    {
+      "time": 1794975387.4047897,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15789\n\n"
+    },
+    {
+      "time": 1794975387.5350451,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16027\n\n"
+    },
+    {
+      "time": 1794975387.6607382,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16259\n\n"
+    },
+    {
+      "time": 1794975387.7808404,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16482\n\n"
+    },
+    {
+      "time": 1794975387.8983686,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16699\n\n"
+    },
+    {
+      "time": 1794975388.0161119,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16918\n\n"
+    },
+    {
+      "time": 1794975388.1322525,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17131\n\n"
+    },
+    {
+      "time": 1794975388.2467148,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975388.3714697,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975388.498136,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16678\n\n"
+    },
+    {
+      "time": 1794975388.622854,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15529\n\n"
+    },
+    {
+      "time": 1794975388.7502654,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15466\n\n"
+    },
+    {
+      "time": 1794975388.872959,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15692\n\n"
+    },
+    {
+      "time": 1794975388.9992292,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15927\n\n"
+    },
+    {
+      "time": 1794975389.1289465,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16161\n\n"
+    },
+    {
+      "time": 1794975389.2755315,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16381\n\n"
+    },
+    {
+      "time": 1794975389.4026053,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16670\n\n"
+    },
+    {
+      "time": 1794975389.5253417,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16817\n\n"
+    },
+    {
+      "time": 1794975389.6550052,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17048\n\n"
+    },
+    {
+      "time": 1794975389.7802243,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975389.9058897,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975390.0300164,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16602\n\n"
+    },
+    {
+      "time": 1794975390.1575994,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15415\n\n"
+    },
+    {
+      "time": 1794975390.2866955,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15464\n\n"
+    },
+    {
+      "time": 1794975390.4145517,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15702\n\n"
+    },
+    {
+      "time": 1794975390.538301,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15874\n\n"
+    },
+    {
+      "time": 1794975390.6637435,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16103\n\n"
+    },
+    {
+      "time": 1794975390.7815156,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16319\n\n"
+    },
+    {
+      "time": 1794975390.906168,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16541\n\n"
+    },
+    {
+      "time": 1794975391.0314128,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16782\n\n"
+    },
+    {
+      "time": 1794975391.1582446,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17017\n\n"
+    },
+    {
+      "time": 1794975391.2771072,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975391.3989797,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975391.5249283,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975391.653665,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16096\n\n"
+    },
+    {
+      "time": 1794975391.784586,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15290\n\n"
+    },
+    {
+      "time": 1794975391.9125192,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15529\n\n"
+    },
+    {
+      "time": 1794975392.0375626,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15761\n\n"
+    },
+    {
+      "time": 1794975392.168319,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15999\n\n"
+    },
+    {
+      "time": 1794975392.294824,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16233\n\n"
+    },
+    {
+      "time": 1794975392.4149094,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16459\n\n"
+    },
+    {
+      "time": 1794975392.5420196,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16679\n\n"
+    },
+    {
+      "time": 1794975392.6740792,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16898\n\n"
+    },
+    {
+      "time": 1794975392.7992573,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17147\n\n"
+    },
+    {
+      "time": 1794975392.9247916,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975393.0452256,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975393.172043,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16096\n\n"
+    },
+    {
+      "time": 1794975393.291362,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15335\n\n"
+    },
+    {
+      "time": 1794975393.4069908,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15544\n\n"
+    },
+    {
+      "time": 1794975393.5360005,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15704\n\n"
+    },
+    {
+      "time": 1794975393.658332,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15933\n\n"
+    },
+    {
+      "time": 1794975393.7849383,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16161\n\n"
+    },
+    {
+      "time": 1794975393.9069507,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16388\n\n"
+    },
+    {
+      "time": 1794975394.0309026,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16620\n\n"
+    },
+    {
+      "time": 1794975394.159748,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16856\n\n"
+    },
+    {
+      "time": 1794975394.2840104,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17089\n\n"
+    },
+    {
+      "time": 1794975394.4093595,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975394.5353427,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975394.6645882,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16791\n\n"
+    },
+    {
+      "time": 1794975394.788955,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15642\n\n"
+    },
+    {
+      "time": 1794975394.9132383,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15409\n\n"
+    },
+    {
+      "time": 1794975395.0417824,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15647\n\n"
+    },
+    {
+      "time": 1794975395.158462,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15864\n\n"
+    },
+    {
+      "time": 1794975395.2812717,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16088\n\n"
+    },
+    {
+      "time": 1794975395.4093916,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16324\n\n"
+    },
+    {
+      "time": 1794975395.5413375,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16505\n\n"
+    },
+    {
+      "time": 1794975395.6695044,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16753\n\n"
+    },
+    {
+      "time": 1794975395.796203,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16989\n\n"
+    },
+    {
+      "time": 1794975395.9221537,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975396.0559003,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):17207\n\n"
+    },
+    {
+      "time": 1794975396.1757016,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):16942\n\n"
+    },
+    {
+      "time": 1794975396.338033,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15718\n\n"
+    },
+    {
+      "time": 1794975396.4657862,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15287\n\n"
+    },
+    {
+      "time": 1794975396.5994234,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15287\n\n"
+    },
+    {
+      "time": 1794975396.7342074,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15287\n\n"
+    },
+    {
+      "time": 1794975396.807988,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        117684
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:117684  Process name:python            Process memory(MB):15287\n\n"
+    }
+  ],
+  "interference_detected": false,
+  "flush_call_pairs_equal": true
+}

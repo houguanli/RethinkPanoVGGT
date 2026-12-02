@@ -1,0 +1,13 @@
+{
+  "mode": "smoke",
+  "device": "npu",
+  "state": "hif8",
+  "muon_backend": "native",
+  "companding": true,
+  "gamma": 3.0,
+  "companding_impl": "code256_int32",
+  "group_size": 128,
+  "dst_type_max": 15.0,
+  "warmup_steps": 0,
+  "quant_diag_every": 0
+}

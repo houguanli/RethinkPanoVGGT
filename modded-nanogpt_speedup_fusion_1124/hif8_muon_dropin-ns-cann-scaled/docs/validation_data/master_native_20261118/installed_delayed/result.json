@@ -1,0 +1,116 @@
+{
+  "complete": true,
+  "metadata": {
+    "physical_card": 1,
+    "logical_card": 0,
+    "properties": "_NPUDeviceProperties(name='Ascend950PR_957b', total_memory=125977MB, cube_core_num=28, vector_core_num=56, uuid=0008d80a-d200-0000-0000-000300010000, L2_cache_size=112MB)",
+    "runtime_total_memory": 132096634880,
+    "npu_smi_before": "+-------------------------------------------------------------------------------------------------+\n| npu-smi 25.7.rc1                                 Version: 25.7.rc1                              |\n+--------+------------------+---------------+-----------------------------------------------------+\n| NPU ID | Name             | Health        | Power(W)    Temp(C)           Hugepages-Usage(page) |\n|        |                  | Bus-Id        | NPU Util(%) Memory-Usage(MB)  HBM-Usage(MB)         |\n+========+==================+===============+=====================================================+\n| 0      | Ascend950PR      | OK            | 218.6       70                0     / 0             |\n|        |                  | 0000:01:00.0  | 0           0    / 0          4843  / 114688        |\n+========+==================+===============+=====================================================+\n| 1      | Ascend950PR      | OK            | 189.2       59                0     / 0             |\n|        |                  | 0000:11:00.0  | 0           0    / 0          5448  / 131072        |\n+========+==================+===============+=====================================================+\n| 2      | Ascend950PR      | OK            | 248.8       61                0     / 0             |\n|        |                  | 0000:61:00.0  | 0           0    / 0          18090 / 114688        |\n+========+==================+===============+=====================================================+\n| 3      | Ascend950PR      | OK            | 250.9       61                0     / 0             |\n|        |                  | 0000:71:00.0  | 0           0    / 0          69259 / 114688        |\n+========+==================+===============+=====================================================+\n| 4      | Ascend950PR      | OK            | 245.0       57                0     / 0             |\n|        |                  | 0000:81:00.0  | 0           0    / 0          5508  / 114688        |\n+========+==================+===============+=====================================================+\n| 5      | Ascend950PR      | OK            | 195.1       61                0     / 0             |\n|        |                  | 0000:91:00.0  | 0           0    / 0          4831  / 114688        |\n+========+==================+===============+=====================================================+\n| 6      | Ascend950PR      | OK            | 253.4       91                0     / 0             |\n|        |                  | 0000:E1:00.0  | 0           0    / 0          19275 / 131072        |\n+========+==================+===============+=====================================================+\n| 7      | Ascend950PR      | OK            | 453.1       100               0     / 0             |\n|        |                  | 0000:F1:00.0  | 100         0    / 0          67409 / 131072        |\n+========+==================+===============+=====================================================+\n+---------------------------+---------------+-----------------------------------------------------+\n| NPU ID                    | Process id    | Process name             | Process memory(MB)       |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 0                                                             |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 1                                                             |\n+===========================+===============+=====================================================+\n| 2                         | 1718960       | python3.11               | 2807                    |\n| 2                         | 1718966       | python3.11               | 603                     |\n| 2                         | 1718948       | python3.11               | 543                     |\n+===========================+===============+=====================================================+\n| 3                         | 1718963       | python3.11               | 4893                    |\n| 3                         | 1718969       | python3.11               | 52208                   |\n| 3                         | 1718951       | python3.11               | 441                     |\n+===========================+===============+=====================================================+\n| 4                         | 3999440       | python3                  | 279                     |\n| 4                         | 4183640       | python                   | 291                     |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 5                                                             |\n+===========================+===============+=====================================================+\n| 6                         | 3866316       | python                   | 6624                    |\n+===========================+===============+=====================================================+\n| 7                         | 4067333       | python                   | 61450                   |\n+===========================+===============+=====================================================+\n",
+    "npu_smi_after_context": "+-------------------------------------------------------------------------------------------------+\n| npu-smi 25.7.rc1                                 Version: 25.7.rc1                              |\n+--------+------------------+---------------+-----------------------------------------------------+\n| NPU ID | Name             | Health        | Power(W)    Temp(C)           Hugepages-Usage(page) |\n|        |                  | Bus-Id        | NPU Util(%) Memory-Usage(MB)  HBM-Usage(MB)         |\n+========+==================+===============+=====================================================+\n| 0      | Ascend950PR      | OK            | 218.8       71                0     / 0             |\n|        |                  | 0000:01:00.0  | 0           0    / 0          4845  / 114688        |\n+========+==================+===============+=====================================================+\n| 1      | Ascend950PR      | OK            | 253.8       60                0     / 0             |\n|        |                  | 0000:11:00.0  | 0           0    / 0          5948  / 131072        |\n+========+==================+===============+=====================================================+\n| 2      | Ascend950PR      | OK            | 248.8       62                0     / 0             |\n|        |                  | 0000:61:00.0  | 0           0    / 0          18089 / 114688        |\n+========+==================+===============+=====================================================+\n| 3      | Ascend950PR      | OK            | 251.0       62                0     / 0             |\n|        |                  | 0000:71:00.0  | 0           0    / 0          69258 / 114688        |\n+========+==================+===============+=====================================================+\n| 4      | Ascend950PR      | OK            | 245.2       57                0     / 0             |\n|        |                  | 0000:81:00.0  | 0           0    / 0          5597  / 114688        |\n+========+==================+===============+=====================================================+\n| 5      | Ascend950PR      | OK            | 195.1       61                0     / 0             |\n|        |                  | 0000:91:00.0  | 0           0    / 0          4830  / 114688        |\n+========+==================+===============+=====================================================+\n| 6      | Ascend950PR      | OK            | 235.9       90                0     / 0             |\n|        |                  | 0000:E1:00.0  | 0           0    / 0          12852 / 131072        |\n+========+==================+===============+=====================================================+\n| 7      | Ascend950PR      | OK            | 426.5       100               0     / 0             |\n|        |                  | 0000:F1:00.0  | 100         0    / 0          67409 / 131072        |\n+========+==================+===============+=====================================================+\n+---------------------------+---------------+-----------------------------------------------------+\n| NPU ID                    | Process id    | Process name             | Process memory(MB)       |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 0                                                             |\n+===========================+===============+=====================================================+\n| 1                         | 4189792       | python                   | 536                     |\n+===========================+===============+=====================================================+\n| 2                         | 1718960       | python3.11               | 2807                    |\n| 2                         | 1718966       | python3.11               | 603                     |\n| 2                         | 1718948       | python3.11               | 543                     |\n+===========================+===============+=====================================================+\n| 3                         | 1718963       | python3.11               | 4893                    |\n| 3                         | 1718969       | python3.11               | 52208                   |\n| 3                         | 1718951       | python3.11               | 441                     |\n+===========================+===============+=====================================================+\n| 4                         | 3999440       | python3                  | 279                     |\n| 4                         | 4183640       | python                   | 291                     |\n+===========================+===============+=====================================================+\n| No running processes found in NPU 5                                                             |\n+===========================+===============+=====================================================+\n| 6                         | 3866316       | python                   | 582                     |\n+===========================+===============+=====================================================+\n| 7                         | 4067333       | python                   | 61450                   |\n+===========================+===============+=====================================================+\n",
+    "pid": 4189792,
+    "torch": "2.10.0+cpu",
+    "torch_npu": "2.10.0",
+    "eviction_bytes": 268435456,
+    "stream": 97352482482408,
+    "allow_hf32": false,
+    "cube_math_type": "None",
+    "target": "a5pr",
+    "qualification": "current device/stack only",
+    "precision_scope": "NPU backend smoke, not full Pangu/FSDP training or loss acceptance"
+  },
+  "scope": "standalone codec example, not whole-network training",
+  "source_sha256": {
+    "/data/g84409744/master_native_codec_20261118/examples/master_weight_fused.py": "629944d6d107ca88634b1d05b20199da4ce169c43ca966a2123ec0035fee7b5d",
+    "/data/g84409744/hif8_gamma3_fused_20261117/venv/lib/python3.10/site-packages/hif8_muon_dropin/master_codec.py": "a695ad84dce02d8daea9d313a24827e5d1ddbbc4172dfeabc4d12429e80610f1",
+    "/data/g84409744/hif8_gamma3_fused_20261117/venv/lib/python3.10/site-packages/hif8_muon_dropin/master_kernels.py": "53b28c75ccb763e8347e5b709d564f481af79fc29faf587fc6ab0978fd8185db",
+    "/data/g84409744/hif8_gamma3_fused_20261117/venv/lib/python3.10/site-packages/hif8_muon_dropin/master_build.py": "a5acc7f878de9452c1430177bb9d21451ee5d5db509413956ca674fe8cf42c3b",
+    "/data/g84409744/hif8_gamma3_fused_20261117/venv/lib/python3.10/site-packages/hif8_muon_dropin/delayed_scaling.py": "25b48d268c6400e6c7d62e1fcf05b220cce2ac8df943f54b0691dd83ade4b3ca"
+  },
+  "runtime": {
+    "format": "hif8-int16-s1-native-v1",
+    "hardware": {
+      "name": "Ascend950PR_957b",
+      "target": "a5pr"
+    },
+    "calls": {
+      "scaling.delayed": 1,
+      "torch_npu.npu_quantize": 151,
+      "master_rho": 151,
+      "master_merge": 2,
+      "scaling.delayed_update": 30,
+      "master_merge_update": 150,
+      "update_chunks": 150,
+      "master_history_scale": 3
+    },
+    "quantizer": "torch_npu.npu_quantize(FP32,scale,None,hifloat8,axis=-1,div_mode=False)",
+    "chunk_elements": 8192,
+    "qualification": "codec only; framework master ownership/q publication remain caller-owned"
+  },
+  "checkpoint_equal": true,
+  "version": 30,
+  "scaling": "delayed",
+  "interval": 10,
+  "storage_bytes": 98692,
+  "workspace_bytes": 32768,
+  "q_dtype": "torch.uint8",
+  "rho_dtype": "torch.int16",
+  "scale_dtype": "torch.float32",
+  "counts": {
+    "example:scale_calibration:flush": 1,
+    "example:scale_calibration:call": 1,
+    "example:split_delayed:flush": 1,
+    "example:split_delayed:call": 1,
+    "example:schedule_init:flush": 1,
+    "example:schedule_init:call": 1,
+    "example:merge:flush": 1,
+    "example:merge:call": 1,
+    "example:fused_update_and_scale_schedule:flush": 30,
+    "example:fused_update_and_scale_schedule:call": 30,
+    "example:explicit_status_check:flush": 1,
+    "example:explicit_status_check:call": 1,
+    "example:save_checkpoint:flush": 1,
+    "example:save_checkpoint:call": 1,
+    "example:load_checkpoint:flush": 1,
+    "example:load_checkpoint:call": 1,
+    "example:checkpoint_equal:flush": 1,
+    "example:checkpoint_equal:call": 1,
+    "example:load_scale_schedule:flush": 1,
+    "example:load_scale_schedule:call": 1,
+    "example:schedule_checkpoint_equal:flush": 1,
+    "example:schedule_checkpoint_equal:call": 1
+  },
+  "monitors": [
+    {
+      "time": 1794975141.5288322,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4189792
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4189792 Process name:python            Process memory(MB):558\n\n"
+    },
+    {
+      "time": 1794975141.6572354,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4189792
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4189792 Process name:python            Process memory(MB):586\n\n"
+    },
+    {
+      "time": 1794975141.7994585,
+      "physical_card": 1,
+      "valid": true,
+      "pids": [
+        4189792
+      ],
+      "other_pids": [],
+      "raw": "\tNPU ID                         : 1\n\tProcess id:4189792 Process name:python            Process memory(MB):586\n\n"
+    }
+  ],
+  "interference_detected": false,
+  "flush_call_pairs_equal": true
+}

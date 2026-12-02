@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-11",
+  "scope": "Read-only snapshots for master-weight integration review; not wired into the installed package",
+  "files": [
+    {
+      "path": "clean_muon/master_weight.py",
+      "original_workspace_path": "moun_companding/clean_muon/master_weight.py",
+      "sha256": "c68d23836d263151c5b6fcf38028a257b0518f680319cd6106dbb4a7410e73fd"
+    },
+    {
+      "path": "clean_muon/hif8.py",
+      "original_workspace_path": "moun_companding/clean_muon/hif8.py",
+      "sha256": "c37f64671d2ff5a23ca0c6f449065de553cea19ee824f941acc1c49f62f53b4c"
+    },
+    {
+      "path": "easyasc_kernels/master_weight.py",
+      "original_workspace_path": "moun_companding/easyasc_kernels/master_weight.py",
+      "sha256": "40e7ef4054040273b7143ebd91437dab9cad55147871fcad454fa25da00f323a"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "official profiler analysis addon in the isolated task CANN root only; system CANN/driver unchanged",
+  "source": "bundled component of the already verified official CANN9.2 toolkit",
+  "method": "noexec component extraction, copy analysis wrappers and pip --no-deps --target into the isolated profiler_tool folder; script executable permission corrected",
+  "files": {
+    "/data/g84409744/cann_ops_nn_install_20261104/extract_toolkit/run_package/mindstudio-profiler_26.2.0_x86_64.run": {
+      "sha256": "2ac922e8674a5779359aaf62c062e160a0bc297a0f10e12d189ab0fc369d2f40",
+      "mode": "0o771"
+    },
+    "/data/g84409744/cann_ops_nn_install_20261104/components/mindstudio-profiler/msprof-26.2.0-py3-none-any.whl": {
+      "sha256": "67d97e5884c77944c7d7ec0ad4c3390ab29a566ac8a9cef0984cd549a5344926",
+      "mode": "0o644"
+    },
+    "/data/g84409744/cann_ops_nn_install_20261104/cann920/tools/profiler/profiler_tool/analysis/msprof/msprof.py": {
+      "sha256": "f110cac92111fb3bb36904422f6e66469d434f9dc13f57b41c892caa941d8bdb",
+      "mode": "0o755"
+    },
+    "/data/g84409744/cann_ops_nn_install_20261104/cann920/tools/profiler/bin/msprof": {
+      "sha256": "5c8a0737cf8b49a6a986bc56c84c48179eeebcb3d20e03ffa33c15371505a0de",
+      "mode": "0o755"
+    }
+  }
+}

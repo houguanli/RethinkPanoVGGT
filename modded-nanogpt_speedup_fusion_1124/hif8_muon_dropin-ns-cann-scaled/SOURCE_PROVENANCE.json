@@ -1,0 +1,63 @@
+{
+  "user_optimizer_file": "upstream/moun_companding_complete.py",
+  "user_optimizer_sha256": "23b087b30e8152327b488f76291b21856f7b1d133d739b87cc4c10d5e6aaf539",
+  "easyasc_repository": "ddddwee1/easyascv2",
+  "easyasc_commit": "a32ba2bab233678a42b371364a448dbc97d60097",
+  "easyasc_source_changes": [],
+  "kernel_sources": {
+    "muon_producer.py": "8467f1dbe31ab73331ade5dcd7d3093adcf351089971a99076256b98c2cb39f0",
+    "muon_fp32.py": "2ed65022863a83e8584d78af6cae70e72aa3dd9b2d461e84c83fb8d3568a3857",
+    "_api.py": "a8c0b29185fd7cb493eb2e47602a17595a71cc39d9d3bdfd8803d642c49a2a8a"
+  },
+  "scope": "Muon/FsdpMuon momentum and BF16 NS; plain-Muon opt-in bucket pipeline experimental; FP32 master unchanged; no private HCCL binary",
+  "kernel_origin_sources": {
+    "muon_producer.py": "178a62cde22a929bfb50279c225875073c351d5a938ef1e6636b7d3b055b7a65",
+    "muon_fp32.py": "d0d624c4abcee6c695de829d419d34cfcc5c148d7968e7b1d39e595b52ee3dbc"
+  },
+  "release_version": "0.2.2",
+  "base_release_commit": "fe7a9fc36a91d0aa8aaa75346cbdc2108bbd7051",
+  "release_status": "experimental candidate; local NS pipeline failed zero-overhead target; A5/CANN9.2/torch2.12 training loss and AllToAll acceptance pending",
+  "profiles": {
+    "a5": {
+      "api": "easyasc.a5",
+      "device_type": "950",
+      "cube_cores": 32,
+      "vector_cores": 64
+    },
+    "a5pr": {
+      "api": "easyasc.a5pr",
+      "device_type": "950pr",
+      "cube_cores": 28,
+      "vector_cores": 56
+    }
+  },
+  "reported_target_stack": {
+    "source": "user report 2026-11-03",
+    "hardware": "A5, exact device name pending runtime check",
+    "CANN": "9.2.0",
+    "torch": "2.12.0",
+    "torch_npu": "2.12.0",
+    "gamma": 2.5,
+    "symptom": "NaN at approximately step 3; FP32 normal"
+  },
+  "previous_diagnostic_commit": "47df2bbc84e766685b071cc15adc93cd421a5631",
+  "supplied_scaled_ns": {
+    "source": "user message 2026-11-04",
+    "file": "upstream/pangu_scaled_ns.py",
+    "sha256": "2549b67f929e37b0955ae5c0fd6ec95e5ec44f269e951ba0179640e976bd6860",
+    "backend": "cann_scaled",
+    "qualification": "arithmetic aligned and actual CANN9.2 vendor NS checked on 950PR; A5 and real-training acceptance pending"
+  },
+  "integration_base_commit": "85ed0db2a751124e9aac149a82e6e785be4410dd",
+  "previous_ns_alignment_commit": "6e581960909e9a9e44a05cd1c9af9d168abee4cc",
+  "queue_binding_source": {
+    "file": "hif8_muon_dropin/queued_launch.py",
+    "sha256": "004869ba0c19eefbe15f5d4a9226c054e94b93674af0eb53ea744c958d422015",
+    "qualification": "first-party opt-in native OpCommand bridge; kernel math unchanged; default direct"
+  },
+  "pipeline_source": {
+    "file": "hif8_muon_dropin/pipeline.py",
+    "sha256": "6abeed053534192db9fc4c0b07f73e9715a9a8024c140f0ff9ddc1868724e5ea",
+    "qualification": "default off; same-backend local 500-step equality; local NS did not hide overhead; no HCCL acceptance"
+  }
+}

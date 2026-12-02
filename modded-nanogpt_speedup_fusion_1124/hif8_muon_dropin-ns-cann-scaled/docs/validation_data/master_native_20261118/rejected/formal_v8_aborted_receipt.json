@@ -1,0 +1,8 @@
+{
+  "pid": 3396985,
+  "cwd": "/data/g84409744/master_native_codec_20261118",
+  "command": "/data/g84409744/hif8_gamma3_fused_20261117/venv/bin/python -m hif8_muon_dropin.master_validate --physical-card 1 --build-dir build_v8 --output evidence/paper_master_formal_v8_card1 --steps 2000 --benchmark --numels 62914560 125829120 --samples 31 --warmup 10 --rounds 3 ",
+  "time": 1794974654.2522535,
+  "timing_valid": false,
+  "reason": "own GDB stack diagnosis perturbed timing; no per-arm progress; rerun numerical and timing reports separately"
+}

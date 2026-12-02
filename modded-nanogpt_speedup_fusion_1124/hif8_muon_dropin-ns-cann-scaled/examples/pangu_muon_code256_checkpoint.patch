@@ -1,0 +1,54 @@
+--- a/PanGu/optimizer/muon.py
++++ b/PanGu/optimizer/muon.py
+@@ -277,6 +277,51 @@
+         self.tp_group = tp_group
+         self.dist_metas = dist_metas
+         self.gbuf_bucket_boundary_map = gbuf_bucket_boundary_map
++
++    def load_state_dict(self, state_dict):
++        if not self.use_hif8_muon_state:
++            return super().load_state_dict(state_dict)
++
++        protected = {}
++
++        def protect_momentum(optimizer, checkpoint):
++            states = checkpoint["state"].copy()
++            q_key, scale_key = "muon_buffer_q", "muon_buffer_scale"
++            for saved, current in zip(checkpoint["param_groups"], optimizer.param_groups):
++                if not saved.get("use_muon", current.get("use_muon", False)):
++                    continue
++                for index, parameter in zip(saved["params"], current["params"]):
++                    state = states.get(index, {})
++                    if q_key in state or scale_key in state:
++                        if q_key not in state or scale_key not in state:
++                            raise ValueError("HiF8 Muon checkpoint requires both codes and scale")
++                        q, scale = (to_local_if_dtensor(state[key]) for key in (q_key, scale_key))
++                        if q.dtype != torch.uint8 or scale.dtype != torch.float32:
++                            raise TypeError("HiF8 Muon checkpoint requires uint8 codes and FP32 scale")
++                        tensors = {q_key: q, scale_key: scale}
++                    elif "muon_buffer" in state:
++                        tensors = {"muon_buffer": to_local_if_dtensor(state["muon_buffer"]).float()}
++                    else:
++                        continue
++                    device = to_local_if_dtensor(parameter).device
++                    protected[parameter] = {
++                        key: value.to(device=device, copy=True) for key, value in tensors.items()
++                    }
++                    states[index] = {key: value for key, value in state.items() if key not in tensors}
++            return {**checkpoint, "state": states}
++
++        def restore_momentum(optimizer):
++            for parameter, state in protected.items():
++                optimizer.state[parameter].update(state)
++
++        # Protect momentum from PyTorch's parameter-dtype casting during checkpoint load.
++        pre = self.register_load_state_dict_pre_hook(protect_momentum)
++        post = self.register_load_state_dict_post_hook(restore_momentum, prepend=True)
++        try:
++            return super().load_state_dict(state_dict)
++        finally:
++            pre.remove()
++            post.remove()
+ 
+     def _try_code256_producer(self, state, gradient, momentum):
+         q = state["muon_buffer_q"]

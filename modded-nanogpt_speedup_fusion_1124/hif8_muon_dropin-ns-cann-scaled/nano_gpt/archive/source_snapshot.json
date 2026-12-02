@@ -1,0 +1,70 @@
+{
+  "scope": "original user inputs and historical backups preserved before integration",
+  "files": [
+    {
+      "original": "muon_npu.py",
+      "preserved": "archive/input_20261123/muon_npu.py",
+      "sha256": "44aed9348b9001adf8ee2fd2d405a97276ba27a9809966c87624f33e23428448"
+    },
+    {
+      "original": "hif8_codec.py",
+      "preserved": "archive/input_20261123/hif8_codec.py",
+      "sha256": "13a46378e073f79c7321cc5fdc93882d320f0a723a64ed9838140a6890a6836b"
+    },
+    {
+      "original": "companding_accel.py",
+      "preserved": "archive/input_20261123/companding_accel.py",
+      "sha256": "cdbfcf361425668e0e7d707f03b78fab570a9998961446d57c2fcecd4e82d754"
+    },
+    {
+      "original": "train_gpt_npu.py",
+      "preserved": "archive/input_20261123/train_gpt_npu.py",
+      "sha256": "0238d5c869a36a6e7c3548e208e25b404a8d0f464ceb958ce01dfdab17dbd2ab"
+    },
+    {
+      "original": "muon_mechanism_diag.py",
+      "preserved": "archive/input_20261123/muon_mechanism_diag.py",
+      "sha256": "1fb366639c8941f3694537d48639f2fc258d3a82926c7bea39f887be329e6188"
+    },
+    {
+      "original": "companding_accel.py.before_code256",
+      "preserved": "archive/history/companding_accel.py.before_code256",
+      "sha256": "658f69d874e756c09322fb75c906d4f491dd55ea888068127d8479883c449360"
+    },
+    {
+      "original": "companding_cube_lut_manifest.json.before_code256",
+      "preserved": "archive/history/companding_cube_lut_manifest.json.before_code256",
+      "sha256": "e594dbe13ce73f2eb3adc3e4eefcde3737707bed94461c7a85c94301b476fa04"
+    },
+    {
+      "original": "hif8_codec.py.before_code256",
+      "preserved": "archive/history/hif8_codec.py.before_code256",
+      "sha256": "4c09ad937d7879f014e48c09424adf78aea4c77cb7bd1edfb5b835808c3a1892"
+    },
+    {
+      "original": "hif8_codec.py.before_cube_lut",
+      "preserved": "archive/history/hif8_codec.py.before_cube_lut",
+      "sha256": "0c74e2f2481fa3876e3ee42d5017b4cad79192f23ce295563e88540be3e61eed"
+    },
+    {
+      "original": "muon_npu.py.before_mechanism_probe",
+      "preserved": "archive/history/muon_npu.py.before_mechanism_probe",
+      "sha256": "66e45ffee7222ce4283ff18f919f499405f0a80b739ec210a4cd6cf57fb292f6"
+    },
+    {
+      "original": "train_gpt_npu.py.before_log_only_patch",
+      "preserved": "archive/history/train_gpt_npu.py.before_log_only_patch",
+      "sha256": "ce1ce485033ec117e144022f5eee62cf45630a0c27978e43879a1ba63ffcf567"
+    },
+    {
+      "original": "train_gpt_npu.py.before_mechanism_probe",
+      "preserved": "archive/history/train_gpt_npu.py.before_mechanism_probe",
+      "sha256": "7a8b0f9c0beabcf13e5d0e75dff4dd198d04fd6511cc1d4be028987f94bc462e"
+    },
+    {
+      "original": "train_gpt_npu.py.before_mechanism_v2",
+      "preserved": "archive/history/train_gpt_npu.py.before_mechanism_v2",
+      "sha256": "d76620d1814e1f0cfd868cce7829ba7f981c8b1a9b274c129a19a3d51547e4cf"
+    }
+  ]
+}

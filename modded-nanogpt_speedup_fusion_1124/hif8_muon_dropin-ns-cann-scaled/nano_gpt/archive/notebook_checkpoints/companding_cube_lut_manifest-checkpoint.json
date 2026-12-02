@@ -1,0 +1,7 @@
+{
+  "original_sha256": "0c74e2f2481fa3876e3ee42d5017b4cad79192f23ce295563e88540be3e61eed",
+  "patched_sha256": "4c09ad937d7879f014e48c09424adf78aea4c77cb7bd1edfb5b835808c3a1892",
+  "helper_sha256": "658f69d874e756c09322fb75c906d4f491dd55ea888068127d8479883c449360",
+  "source": "muon_mechanism_v2_step0_1000",
+  "optimizer_trainer_unchanged": true
+}
